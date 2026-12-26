@@ -80,7 +80,7 @@ async function goToSlide(next) {
   if (index === slide) return;
   if (!cover.complete || !cover.naturalWidth) {
     const name = cover.dataset.art;
-    if (name && !cover.hasAttribute('src')) {
+    if (name && (!cover.hasAttribute('src') || (cover.complete && !cover.naturalWidth))) {
       cover.srcset = 'media/scene/' + name + '-1080.webp 1080w, media/scene/' + name + '.webp 1672w';
       cover.src = 'media/scene/' + name + '.webp';
     }
@@ -150,6 +150,7 @@ function swipe(element, move) {
   element.addEventListener('touchstart', event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, {passive:true});
+  element.addEventListener('touchcancel', () => { start = null; }, {passive:true});
   element.addEventListener('touchend', event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
@@ -162,7 +163,7 @@ function swipe(element, move) {
   }, {passive:false});
 }
 swipe($('.hero'), step => goToSlide(pending + step));
-all('.game-shot').forEach(element => swipe(element, showShot));
+all('.shot, #viewer .game-shot').forEach(element => swipe(element, showShot));
 
 // Sound is opt-in for this visit. Opening the trailer pauses the theme.
 const theme = $('#theme');
@@ -177,6 +178,7 @@ function updateMusic() {
     theme.pause();
     return;
   }
+  if (theme.error) theme.load();
   theme.play().catch(error => {
     if (error.name === 'AbortError') return;
     musicOn = false;
@@ -210,6 +212,7 @@ for (const opener of all('[data-dialog]')) {
     if (dialog === film) {
       updateMusic();
       // Browsers that block playback still show native video controls.
+      if (trailer.error) trailer.load();
       trailer.play().catch(() => {});
     }
   });

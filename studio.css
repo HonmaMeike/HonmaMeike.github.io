@@ -149,7 +149,8 @@ picture .landscape { object-position:32% 36% }
 .feature .text-link { margin-top:23px }
 .shot { width:100%; display:block; position:relative; overflow:hidden; border-radius:6px; box-shadow:0 18px 52px #0004; cursor:zoom-in; background:#243145 }
 .shot::after { content:""; position:absolute; inset:0; border:1px solid #ffffff38; border-radius:inherit }
-.game-shot { aspect-ratio:16/9; width:100%; object-fit:contain; touch-action:pan-y pinch-zoom }
+.game-shot { aspect-ratio:16/9; width:100%; object-fit:contain }
+.shot, .game-shot { touch-action:pan-y pinch-zoom }
 .shot .game-shot { transition:transform .48s }
 .shot:hover .game-shot { transform:scale(1.025) }
 .shot-type,.expand { position:absolute; background:#070d18cc; backdrop-filter:blur(6px); border:1px solid #fff3; border-radius:4px }
