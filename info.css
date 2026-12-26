@@ -1,0 +1,37 @@
+/* Long-form pages use the site's shared header, type and colors. */
+.info { background:radial-gradient(ellipse at 50% 0,#1b2b3e,transparent 960px),var(--ink) }
+.info .bar, .info .wrap, .policy { width:min(89%,1110px); margin-inline:auto }
+.policy { padding:calc(var(--bar) + clamp(38px,5vw,80px)) 0 100px }
+.policy > .text-link, .info .language-link { color:#ffb46f }
+.policy h1 { font-size:clamp(35px,4vw,62px); line-height:1.14; margin:24px 0 16px }
+.updated { color:var(--muted); font-size:14px }
+.reading { display:grid; grid-template-columns:193px minmax(0,1fr); gap:8%; align-items:start; margin-top:48px; padding-top:46px; border-top:1px solid var(--hairline) }
+.reading nav { display:flex; flex-direction:column; position:sticky; top:calc(var(--bar) + 32px); border-left:1px solid var(--hairline) }
+.reading nav a { padding:8px 22px; border-left:2px solid transparent; color:#c0cfe0; font-size:15px; margin-left:-1px }
+.reading nav a:hover, .reading nav a:focus-visible { color:var(--amber); border-color:var(--amber) }
+.reading article { color:#c9d5e2; line-height:1.9; overflow-wrap:anywhere }
+.reading :is(h2,h3) { margin:2em 0 .75em; color:white; line-height:1.38; scroll-margin-top:28px }
+.reading h2 { font-size:clamp(23px,2.2vw,29px) }
+.reading h2:first-child { margin-top:0 }
+.reading h3 { font-size:21px }
+.reading :is(h2,h3):target { color:#ffb875 }
+.reading :is(p,li) { margin:0 0 1em }
+.reading :is(ul,ol) { padding-left:1.36em }
+.reading li::marker, .reading strong { color:var(--paper) }
+.reading article a { color:#ffb874; text-decoration:underline; text-underline-offset:.22em }
+.reading article a:hover { color:#fff }
+.info .foot .to-top { margin-left:auto }
+.missing { display:flex; flex-direction:column; align-items:start; justify-content:center; min-height:100svh; gap:18px; padding-block:120px 55px; position:relative; z-index:1 }
+.missing .mini-title { font-size:20px }
+.missing h1 { font-size:clamp(31px,4vw,64px); line-height:1.3 }
+.missing p { max-width:36em; color:#ced8e3; text-shadow:0 1px 5px #000 }
+.missing .button { margin-top:18px }
+.lost { background:linear-gradient(90deg,#060c16f2,#060c16b3 46%,#060c1640),url("media/scene/hunt.webp") center / cover no-repeat }
+@media(max-width:780px) {
+  .reading { grid-template-columns:1fr; gap:30px; margin-top:28px; padding-top:20px }
+  .reading nav { position:static; flex-direction:row; flex-wrap:wrap; gap:8px 19px; border:0 }
+  .reading nav a { padding:5px 0; font-size:14px; color:#ffb46f }
+  .reading article { font-size:15px }
+  .policy { padding-bottom:70px }
+  .lost { background-position:65% center }
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+play/index.html -text -diff
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.mp3 binary

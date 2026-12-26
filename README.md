@@ -1,0 +1,46 @@
+# HonmaMeike Studio
+
+[![末日列车 · Last Train](media/share.jpg)](https://honmameike.github.io/)
+
+[访问官网](https://honmameike.github.io/)　·　[在线试玩](https://honmameike.github.io/play/)　·　[游戏与更新](https://github.com/HonmaMeike/Goyyui)　·　[玩家反馈](https://github.com/HonmaMeike/Goyyui/issues)　·　[隐私政策](https://honmameike.github.io/privacy/)　·　[Privacy](https://honmameike.github.io/privacy/en/)
+
+这里是 HonmaMeike Studio 的官方网站。首发作品《末日列车》是一款 3D 放置塔防游戏。从三节车厢、六名幸存者出发，改装列车、探索铁路、迎战熔炉巨像。
+
+## 试玩和下载
+
+- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 27 MB 的游戏。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
+- [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.0.1/Last-Train-1.0.1.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
+- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.0.1/Last-Train-1.0.1-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
+- [实机预告](https://honmameike.github.io/media/trailer.mp4)　·　[1.0.1 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.0.1)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.0.1/Last-Train-1.0.1-SHA256SUMS.txt)
+
+## 站点维护
+
+站点使用原生 HTML、CSS 和 JavaScript。GitHub Pages 从 `main` 分支的根目录发布，`.nojekyll` 保留目录和资源原样。首页语言可切换为英文，游戏界面仍为简体中文。
+
+在仓库根目录运行以下命令。站点本身无需安装依赖，检查脚本使用 Node.js 20 或更高版本。
+
+```sh
+node --check site.js
+node test/check.mjs
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+打开 [本地首页](http://127.0.0.1:8080/)。在手机、桌面和窄屏横向窗口检查以下流程。
+
+1. 切换原画、语言和配乐。打开预告时配乐暂停，关闭后恢复之前的选择。首次加载首页不应下载预告、配乐或游戏文件。
+2. 下载面板里的 APK、ZIP 和校验文件始终指向同一正式版本。用键盘左右键或触屏滑动浏览实机截图。
+3. 从首页进入车站，加载完毕后断网进入竞技场。在独立浏览器环境测试，避免清除现有玩家存档。
+4. 检查新手指南、更新链接、中英文隐私说明和缺失页面的返回入口。
+
+更新游戏时，先核对正式发布的文件名和 SHA-256，将 ZIP 内的 `Rail.html` 原样复制到 `play/index.html`，同时替换预告、下载地址、版本号、页面说明和 `test/check.mjs` 中的校验值。不要将 AdTest、签名文件或未公开的游戏素材部署到官网。
+
+## 商店和广告资料
+
+- 开发者网站为 `https://honmameike.github.io/`。简体中文隐私政策为 `https://honmameike.github.io/privacy/`，英文为 `https://honmameike.github.io/privacy/en/`。
+- 官网及《末日列车》1.0.1 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
+- 尚未声明任何授权广告卖方。启用真实 AdMob 前，在控制台复制该账号提供的完整授权行，保存为站点根目录的 `app-ads.txt`，发布后验证 `https://honmameike.github.io/app-ads.txt` 直接返回 HTTP 200 和纯文本原文。填写开发者网站并在 AdMob 中核对抓取结果。请勿用应用 ID、广告单元 ID 或测试编号替代发布商编号。
+- 正式投放前按实际 SDK、地区和受众复核同意流程、商店数据安全表单和两种语言的隐私政策。
+
+## 署名
+
+© 2026 HonmaMeike Studio。网站主视觉、游戏和配乐由工作室项目提供。游戏保留 Three.js、Noto 等第三方声明，详见[许可说明](https://github.com/HonmaMeike/Goyyui/blob/main/docs/OPEN_SOURCE.md)。

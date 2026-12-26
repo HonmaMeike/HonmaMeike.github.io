@@ -1,0 +1,272 @@
+'use strict';
+
+// Navigation and UI language are independent of the game's own save.
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const header = $('.site-header');
+const menu = $('#menu');
+const language = $('#language');
+const locales = $('#locales');
+const nav = all('#nav a');
+const zhTitle = document.title;
+let english = false;
+let statusTimeout;
+const say = (zh, en) => english ? en : zh;
+function notify(zh, en) {
+  $('#status').textContent = say(zh, en);
+  clearTimeout(statusTimeout);
+  statusTimeout = setTimeout(() => { $('#status').textContent = ''; }, 3200);
+}
+
+function toggleMenu(open) {
+  header.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+function toggleLanguages(open) {
+  locales.hidden = !open;
+  language.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', event => {
+  toggleMenu(!header.classList.contains('open'));
+  if (event.detail === 0 && header.classList.contains('open')) nav[0].focus();
+});
+language.addEventListener('click', () => toggleLanguages(locales.hidden));
+document.addEventListener('click', event => {
+  if (!event.target.closest('#menu')) toggleMenu(false);
+  if (!event.target.closest('.languages')) toggleLanguages(false);
+});
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) toggleMenu(false);
+  if (!$('.languages').contains(event.relatedTarget)) toggleLanguages(false);
+});
+const narrow = matchMedia('(max-width:990px)');
+narrow.addEventListener('change', () => toggleMenu(false));
+
+function updateNav() {
+  header.classList.toggle('stuck', scrollY > 26);
+  const cutoff = Math.max(innerHeight * .36, header.offsetHeight + 15);
+  let active = nav[0];
+  for (const link of nav) if ($(link.hash).getBoundingClientRect().top <= cutoff) active = link;
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = nav.at(-1);
+  for (const a of nav) {
+    if (a === active) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', updateNav, {passive:true});
+addEventListener('resize', updateNav);
+addEventListener('pageshow', updateNav);
+
+// No timer advances the cover or changes the player's reading position.
+const covers = all('.landscape');
+const taglines = [
+  ['载着最后的希望，驶向下一个黎明。', 'Carry hope into the next dawn.'],
+  ['当双轨交汇，守住身后的每节车厢。', 'Side by side. Defend every car.'],
+  ['只要餐车的灯还亮着，这里就是家。', 'A warm meal. A home on rails.'],
+];
+let slide = 0;
+let pending = 0;
+const padded = number => String(number).padStart(2, '0');
+function paintSlide() {
+  covers.forEach((cover,i) => cover.classList.toggle('chosen',i === slide));
+  all('[data-slide]').forEach((button, i) => button.setAttribute('aria-pressed', String(i === slide)));
+  $('#slide-no').textContent = padded(slide+1);
+  $('.counter i').style.transform = 'translateX(' + slide*100 + '%)';
+  $('#motto').textContent = say(...taglines[slide]);
+}
+async function goToSlide(next) {
+  const index = pending = (next + covers.length) % covers.length;
+  const cover = covers[index];
+  if (index === slide) return;
+  if (!cover.complete || !cover.naturalWidth) {
+    const name = cover.dataset.art;
+    if (name && !cover.hasAttribute('src')) {
+      cover.srcset = 'media/scene/' + name + '-1080.webp 1080w, media/scene/' + name + '.webp 1672w';
+      cover.src = 'media/scene/' + name + '.webp';
+    }
+    try { await cover.decode(); }
+    catch {
+      if (pending === index) {
+        pending = slide;
+        notify('画面加载失败，请稍后重试。','Could not load artwork. Please retry.');
+      }
+      return;
+    }
+  }
+  if (index !== pending) return;
+  slide = index;
+  paintSlide();
+}
+all('[data-hero-step]').forEach(button => {
+  button.addEventListener('click', () => goToSlide(pending + Number(button.dataset.heroStep)));
+});
+all('[data-slide]').forEach(button => {
+  button.addEventListener('click', () => goToSlide(Number(button.dataset.slide)));
+});
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sparks = $('.sparks');
+  for (let i=0; i<16; i++) {
+    const spark = document.createElement('i');
+    spark.style.left = ((i*47) % 92) + '%';
+    spark.style.top = (49 + ((i*31) % 56)) + '%';
+    spark.style.setProperty('--size', (2 + (i*17)%7) + 'px');
+    spark.style.setProperty('--duration', (6 + (i*5)%7) + 's');
+    spark.style.setProperty('--delay', (-i*.93) + 's');
+    sparks.append(spark);
+  }
+}
+
+// Both views of the screenshots share a single current image.
+const gallery = [
+  ['arena-station','中央车站','Central Station'],
+  ['garage','车库改装','In the garage'],
+  ['arena-duel','并轨排位','Parallel duel'],
+  ['arena-titan','熔炉巨像','The Colossus'],
+  ['frontier-snow','穿越雪原','Snow crossing'],
+  ['home-decor','乘客宿舍','Crew quarters'],
+];
+let shot = 0;
+const viewer = $('#viewer');
+function showShot(delta=0) {
+  shot = (shot + delta + gallery.length) % gallery.length;
+  const [file, zh, en] = gallery[shot];
+  const caption = say(zh, en);
+  const src = 'media/gallery/' + file + '.webp';
+  for (const img of all('.game-shot')) {
+    if (viewer.contains(img) && !viewer.open) continue;
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.alt = caption;
+  }
+  all('.caption').forEach(el => { el.textContent = caption; });
+  all('.image-num').forEach(el => { el.textContent = padded(shot+1) + ' / ' + padded(gallery.length); });
+}
+all('[data-shot]').forEach(button => {
+  button.addEventListener('click', () => showShot(Number(button.dataset.shot)));
+});
+
+function swipe(element, move) {
+  let start;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (event.cancelable) event.preventDefault();
+      move(dx > 0 ? -1 : 1);
+    }
+  }, {passive:false});
+}
+swipe($('.hero'), step => goToSlide(pending + step));
+all('.game-shot').forEach(element => swipe(element, showShot));
+
+// Sound is opt-in for this visit. Opening the trailer pauses the theme.
+const theme = $('#theme');
+const sound = $('#sound');
+const film = $('#film');
+const trailer = $('#trailer');
+let musicOn = false;
+theme.volume = .44;
+function updateMusic() {
+  sound.setAttribute('aria-pressed', String(musicOn));
+  if (!musicOn || document.hidden || film.open) {
+    theme.pause();
+    return;
+  }
+  theme.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    musicOn = false;
+    sound.setAttribute('aria-pressed','false');
+    notify('暂时无法播放配乐，请重试。','Could not play the music. Please retry.');
+  });
+}
+sound.addEventListener('click', () => {
+  musicOn = !musicOn;
+  updateMusic();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) trailer.pause();
+  updateMusic();
+});
+film.addEventListener('close', () => {
+  trailer.pause();
+  if (trailer.readyState) trailer.currentTime = 0;
+  updateMusic();
+});
+for (const opener of all('[data-dialog]')) {
+  const dialog = document.getElementById(opener.dataset.dialog);
+  if (!dialog.showModal) continue; // links still go to the underlying release or file
+  opener.setAttribute('aria-haspopup', 'dialog');
+  opener.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (dialog === viewer) showShot();
+    if (dialog === film) {
+      updateMusic();
+      // Browsers that block playback still show native video controls.
+      trailer.play().catch(() => {});
+    }
+  });
+}
+all('dialog').forEach(dialog => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === 'Escape' && !$('dialog[open]')) {
+    if (!locales.hidden) {
+      toggleLanguages(false);
+      language.focus();
+    } else if (header.classList.contains('open')) {
+      toggleMenu(false);
+      menu.focus();
+    }
+    return;
+  }
+  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!step) return;
+  if (viewer.open || event.target.closest('.gallery')) showShot(step);
+  else if (!$('dialog[open]') && $('#home').getBoundingClientRect().bottom > innerHeight*.55) goToSlide(pending + step);
+  else return;
+  event.preventDefault();
+});
+
+// Keep translated copy alongside the default, indexable Chinese HTML.
+const translations = all('[data-en]').map(node => [node, node.textContent, node.dataset.en]);
+const labels = all('[data-label]').map(node => [node, node.getAttribute('aria-label'), node.dataset.label]);
+function localize(locale) {
+  english = locale === 'en';
+  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.title = say(zhTitle, 'HonmaMeike Studio · Last Train');
+  for (const [node,zh,en] of translations) node.textContent = say(zh,en);
+  for (const [node,zh,en] of labels) node.setAttribute('aria-label', say(zh,en));
+  for (const node of all('[data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === document.documentElement.lang));
+  for (const a of all('a[href^="privacy/"]')) a.href = say('privacy/', 'privacy/en/');
+  sound.title = sound.getAttribute('aria-label');
+  paintSlide();
+  showShot();
+  updateNav();
+}
+all('[data-lang]').forEach(option => {
+  option.addEventListener('click', () => {
+    localize(option.dataset.lang);
+    toggleLanguages(false);
+    language.focus();
+    try { localStorage.setItem('hm-studio-language', option.dataset.lang); } catch {}
+  });
+});
+let savedLocale;
+try { savedLocale = localStorage.getItem('hm-studio-language'); } catch {}
+localize(savedLocale);
