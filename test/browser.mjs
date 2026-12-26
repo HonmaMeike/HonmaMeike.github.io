@@ -36,6 +36,9 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
   assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
+  for (const name of ['Last-Train-1.2.0.apk','Last-Train-1.2.0-Play.zip']) {
+    assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
+  }
   await p.keyboard.press('Escape');
   await p.click('#sound');
   await p.waitForFunction(() => document.querySelector('#theme').currentTime > 0);
@@ -61,7 +64,7 @@ async function desktop() {
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
   await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Train inspection');
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Train upgrades');
   await p.keyboard.press('Escape');
   await p.click('[data-dialog=support]');
   await p.click('#support .close');
@@ -99,7 +102,7 @@ async function gestures() {
   await p.tap('#nav [href="#games"]');
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '列车检阅');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '一键升级');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -107,14 +110,23 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '并轨排位');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '并轨迎击');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
   await game.waitForSelector('[data-ui=arena]', {timeout:60000});
   await p.context().setOffline(true);
+  game.setDefaultTimeout(45000);
+  await game.tap('.st-controls [data-ui="st-work"]');
+  await game.tap('[data-ui=rapid]');
+  await game.tap('[data-ui=rapid-bank2]');
+  assert.match(await game.locator('.quBuy').innerText(),/526/);
+  await game.tap('[data-ui=rapid-apply]');
+  await game.waitForSelector('.st-drawer .st-pair b:has-text("Lv.4")');
+  await game.tap('[data-ui=st-close]');
   await game.tap('[data-ui=arena]');
-  await game.waitForSelector('[data-ar="pick:head"]',{timeout:45000});
+  await game.waitForSelector('.ar-consist [data-ar="garage:engine"]');
+  assert.equal(await game.locator('.ar-consist .ar-car').count(),3);
   await p.context().close();
 }
 

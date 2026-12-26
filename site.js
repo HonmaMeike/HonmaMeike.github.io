@@ -119,13 +119,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
-  ['arena-station','中央车站','Central Station'],
+  ['journey-station','中央车站','Central Station'],
+  ['upgrade','一键升级','Train upgrades'],
+  ['intercept','并轨迎击','Rail interception'],
+  ['phoenix','丹凤朝阳','Solar Phoenix'],
+  ['ring','熔炉巨像','The Colossus'],
+  ['peak','巅峰争霸','Peak League'],
   ['inspection','列车检阅','Train inspection'],
-  ['arena-duel','并轨排位','Parallel duel'],
-  ['arena-titan','熔炉巨像','The Colossus'],
-  ['radar','雷达侦察车','Radar car'],
-  ['rockets','多管火箭巢','Rocket battery'],
-  ['pursuit','钢铁追猎','Steel Pursuit'],
   ['home-decor','乘客宿舍','Crew quarters'],
 ];
 let shot = 0;

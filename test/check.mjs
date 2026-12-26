@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const origin = 'https://honmameike.github.io';
-const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/';
+const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.2.0/';
 const read = path => readFileSync(path, 'utf8');
 const check = path => assert.ok(statSync(path).size, path + ' should not be empty');
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -49,15 +49,21 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-for (const asset of ['Last-Train-1.1.0.apk','Last-Train-1.1.0-Play.zip','Last-Train-1.1.0-SHA256SUMS.txt','Last-Train-1.1.0-Workshop.zip']) {
+for (const asset of ['Last-Train-1.2.0.apk','Last-Train-1.2.0-Play.zip','Last-Train-1.2.0-SHA256SUMS.txt']) {
   assert.ok(index.includes('href="' + stable + asset + '"'), 'Missing stable asset ' + asset);
 }
+for (const file of ['Workshop.zip','Engine-Room.mp3']) {
+  assert.ok(index.includes('Last-Train-1.1.0-' + file), 'Missing 1.1.0 asset ' + file);
+}
+for (const lang of ['','en/']) {
+  assert.ok(read('privacy/' + lang + 'index.html').includes('1.2.0'));
+}
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
-assert.equal(digest('play/index.html'),'cc5c2c3e8373844b4352f8157374a697e1fe9c3f99e8654e228a613bb677abcd');
+assert.equal(digest('play/index.html'),'ea64a7f9183ac6b49735a0a68aa247930263abbeb481ae4ea327890475909827');
 assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe516122fc6c9102182ed692f1e52129208f4327');
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
-assert.equal(digest('media/trailer.mp4'),'9d73f91db7e4e5bfc8071d82d09acda62e7564988d0f6f39246414770588be2f');
+assert.equal(digest('media/trailer.mp4'),'8086fd4025420c1c537c24236bae62870fd89271d1c3fbd0acb31ab2f307ce70');
 check('media/share.jpg');
 check('robots.txt');
 console.log('OK: ' + links.size + ' static targets, gallery, stable release URLs, game and trailer digests');
