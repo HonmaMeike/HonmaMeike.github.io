@@ -60,6 +60,10 @@ for (const lang of ['','en/']) {
 }
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
 assert.equal(digest('play/index.html'),'ea64a7f9183ac6b49735a0a68aa247930263abbeb481ae4ea327890475909827');
+assert.ok(index.includes('href="trials/firepower/"'));
+const report = read('trials/firepower/index.html');
+assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
+assert.ok(report.includes('Last-Train-1.2.0-Main-Guns.mp4'));
 assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe516122fc6c9102182ed692f1e52129208f4327');
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);

@@ -146,8 +146,10 @@ picture .landscape { object-position:32% 36% }
 .note { color:var(--muted); font-size:13px }
 .text-link { display:inline-flex; align-items:center; gap:.65em; color:#e2ebf7; font-size:14px; font-weight:600; transition:color .25s }
 .text-link .icon:last-child,footer .links svg { width:1.1em; height:1.1em }
-.feature .text-link { margin-top:23px }
-.feature [data-dialog="listen"] { color:#ffb772; margin-inline-end:20px }
+.game-tools { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:15px }
+.game-tools .text-link { min-height:40px; white-space:nowrap }
+.game-tools .text-link[href="trials/firepower/"] { color:#81e5d4 }
+.feature [data-dialog="listen"] { color:#ffb772 }
 .shot { width:100%; display:block; position:relative; overflow:hidden; border-radius:6px; box-shadow:0 18px 52px #0004; cursor:zoom-in; background:#243145 }
 .shot::after { content:""; position:absolute; inset:0; border:1px solid #ffffff38; border-radius:inherit }
 .game-shot { aspect-ratio:16/9; width:100%; object-fit:contain }
@@ -274,7 +276,7 @@ html[lang=en] .feature-text { padding:0 }
   .feature-text { padding:0 }
   .intro { font-size:16px }
   .feature .actions { margin-top:26px }
-  .feature .text-link { margin-top:16px }
+  .game-tools { margin-top:8px; column-gap:15px }
   .game-identity { margin-bottom:22px }
   #studio p { max-width:62% }
   .foot { gap:22px }

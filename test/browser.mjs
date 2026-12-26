@@ -23,7 +23,7 @@ async function visit(mobile) {
   p.setDefaultTimeout(12000);
   await p.goto(base);
   await p.waitForFunction(() => document.querySelector('.chosen').naturalWidth);
-  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/compare\/)$/.test(url)), 'Unexpected media preload');
+  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/(?:compare|firepower)\/)$/.test(url)), 'Unexpected media preload');
   assert.equal(await p.locator('.chosen').evaluate(el => el.currentSrc.endsWith('spark-tall.webp')), mobile);
   return p;
 }
@@ -159,6 +159,29 @@ async function layout() {
   console.log('OK: ' + sizes.length*2 + ' language and viewport combinations');
 }
 
+async function firepower() {
+  const page = await visit(true);
+  await page.tap('.feature a[href="trials/firepower/"]');
+  await page.waitForURL(new URL('trials/firepower/',base).href);
+  await page.waitForSelector('#engine button[aria-pressed="true"]');
+  await page.context().setOffline(true);
+  assert.equal(await page.locator('#engine button').count(),8);
+  assert.equal(await page.locator('#reserves button').count(),6);
+  assert.equal(await page.locator('#coins').textContent(),'526');
+  assert.equal(await page.locator('#current').textContent(),'334');
+  const damage = page.locator('.bar.orange strong');
+  assert.equal(await damage.textContent(),'12,418');
+  await page.tap('#mode button:last-child');
+  assert.equal(await damage.textContent(),'15,771');
+  await page.tap('#engine button:nth-child(3)');
+  assert.equal(await damage.textContent(),'16,801');
+  await page.tap('#reserves button:first-child');
+  assert.equal(await damage.textContent(),'11,863');
+  await page.setViewportSize({width:320,height:568});
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),320);
+  await page.context().close();
+}
+
 async function compare() {
   const page = await visit(true);
   await page.tap('[data-dialog=listen]');
@@ -183,6 +206,8 @@ try {
   console.log('OK: audio, effects reel and cue selection, trailer, downloads, keyboard, language, support and privacy');
   await gestures();
   console.log('OK: touch, retry, landscape viewer and offline game');
+  await firepower();
+  console.log('OK: firepower, budget and ring comparisons offline');
   await compare();
   console.log('OK: comparison link, touch controls and offline sound');
   await layout();
