@@ -120,10 +120,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Both views of the screenshots share a single current image.
 const gallery = [
   ['arena-station','中央车站','Central Station'],
-  ['garage','车库改装','In the garage'],
+  ['inspection','列车检阅','Train inspection'],
   ['arena-duel','并轨排位','Parallel duel'],
   ['arena-titan','熔炉巨像','The Colossus'],
-  ['frontier-snow','穿越雪原','Snow crossing'],
+  ['radar','雷达侦察车','Radar car'],
+  ['rockets','多管火箭巢','Rocket battery'],
+  ['pursuit','钢铁追猎','Steel Pursuit'],
   ['home-decor','乘客宿舍','Crew quarters'],
 ];
 let shot = 0;
@@ -165,16 +167,58 @@ function swipe(element, move) {
 swipe($('.hero'), step => goToSlide(pending + step));
 all('.shot, #viewer .game-shot').forEach(element => swipe(element, showShot));
 
-// Sound is opt-in for this visit. Opening the trailer pauses the theme.
+// Sound is opt-in for this visit. The trailer and sound effects each get a clear audio channel.
 const theme = $('#theme');
 const sound = $('#sound');
 const film = $('#film');
 const trailer = $('#trailer');
+const listening = $('#listen');
+const reel = $('#reel');
+const cues = all('[data-cue]');
+function showCue() {
+  const current = cues.filter(item => Number(item.dataset.cue) <= reel.currentTime).pop();
+  for (const item of cues) {
+    if (current === item && !reel.ended) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  }
+}
+// Some static servers ignore byte ranges. A local blob lets the native
+// controls seek to each cannon even on those hosts. Fetch only on request.
+const directReel = reel.src;
+let reelData, playRequest = 0;
+async function loadReel() {
+  if (!/^https?:$/.test(location.protocol)) return directReel;
+  try {
+    const response = await fetch(directReel);
+    if (!response.ok) throw Error(response.status);
+    return URL.createObjectURL(await response.blob());
+  } catch {
+    reelData = undefined;
+    return directReel;
+  }
+}
+async function playCue(seconds) {
+  const request = ++playRequest;
+  reel.setAttribute('aria-busy','true');
+  const source = await (reelData ||= loadReel());
+  if (request !== playRequest) return;
+  reel.removeAttribute('aria-busy');
+  if (!listening.open || document.hidden) return;
+  if (reel.src !== source) reel.src = source;
+  else if (reel.error) reel.load();
+  reel.currentTime = seconds;
+  reel.play().catch(error => {
+    if (error.name !== 'AbortError' && request === playRequest && listening.open)
+      notify('请用播放器重试或下载试听。','Try the player again or download the MP3.');
+  });
+}
+cues.forEach(item => item.addEventListener('click', () => playCue(Number(item.dataset.cue))));
+for (const event of ['playing','seeked','timeupdate','ended']) reel.addEventListener(event,showCue);
 let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open) {
+  if (!musicOn || document.hidden || film.open || listening.open) {
     theme.pause();
     return;
   }
@@ -191,14 +235,20 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) trailer.pause();
+  if (document.hidden) { trailer.pause(); reel.pause(); }
   updateMusic();
 });
-film.addEventListener('close', () => {
-  trailer.pause();
-  if (trailer.readyState) trailer.currentTime = 0;
-  updateMusic();
-});
+for (const [dialog,media] of [[film,trailer],[listening,reel]]) {
+  dialog.addEventListener('close', () => {
+    if (media === reel) {
+      playRequest++;
+      reel.removeAttribute('aria-busy');
+    }
+    media.pause();
+    if (media.readyState) media.currentTime = 0;
+    updateMusic();
+  });
+}
 for (const opener of all('[data-dialog]')) {
   const dialog = document.getElementById(opener.dataset.dialog);
   if (!dialog.showModal) continue; // links still go to the underlying release or file
@@ -209,6 +259,10 @@ for (const opener of all('[data-dialog]')) {
     dialog.showModal();
     dialog.scrollTop = 0;
     if (dialog === viewer) showShot();
+    if (dialog === listening) {
+      updateMusic();
+      playCue(0);
+    }
     if (dialog === film) {
       updateMusic();
       // Browsers that block playback still show native video controls.

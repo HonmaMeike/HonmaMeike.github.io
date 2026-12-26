@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const origin = 'https://honmameike.github.io';
-const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.0.1/';
+const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/';
 const read = path => readFileSync(path, 'utf8');
 const check = path => assert.ok(statSync(path).size, path + ' should not be empty');
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -49,12 +49,14 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-for (const asset of ['Last-Train-1.0.1.apk','Last-Train-1.0.1-Play.zip','Last-Train-1.0.1-SHA256SUMS.txt']) {
+for (const asset of ['Last-Train-1.1.0.apk','Last-Train-1.1.0-Play.zip','Last-Train-1.1.0-SHA256SUMS.txt','Last-Train-1.1.0-Workshop.zip']) {
   assert.ok(index.includes('href="' + stable + asset + '"'), 'Missing stable asset ' + asset);
 }
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
-assert.equal(digest('play/index.html'),'e5d41f4c83b0eb9856bcb936c99dfcc20b1951298c615db6bd728d0b662d1477');
-assert.equal(digest('media/trailer.mp4'),'0641986c37665ba296741505c7363f987a85ff05a66f25ff2f4d86951aaab45f');
+assert.equal(digest('play/index.html'),'cc5c2c3e8373844b4352f8157374a697e1fe9c3f99e8654e228a613bb677abcd');
+assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
+assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
+assert.equal(digest('media/trailer.mp4'),'9d73f91db7e4e5bfc8071d82d09acda62e7564988d0f6f39246414770588be2f');
 check('media/share.jpg');
 check('robots.txt');
 console.log('OK: ' + links.size + ' static targets, gallery, stable release URLs, game and trailer digests');

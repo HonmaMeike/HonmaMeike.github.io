@@ -44,6 +44,14 @@ async function desktop() {
   assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
   await p.click('#film .close');
   await p.waitForFunction(() => document.querySelector('#trailer').paused && !document.querySelector('#theme').paused);
+  await p.click('[data-dialog=listen]');
+  await p.waitForFunction(() => document.querySelector('#reel').currentTime > .15);
+  assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  await p.click('[data-cue="11"]');
+  await p.waitForSelector('[data-cue="11"][aria-current="true"]');
+  assert.ok(await p.locator('#reel').evaluate(a => a.currentTime >= 11 && !a.paused));
+  await p.click('#listen .close');
+  await p.waitForFunction(() => document.querySelector('#reel').paused && !document.querySelector('#theme').paused);
   await p.click('#sound');
   await p.click('#language');
   await p.click('[data-lang=en]');
@@ -52,7 +60,7 @@ async function desktop() {
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
   await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'In the garage');
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Train inspection');
   await p.keyboard.press('Escape');
   await p.click('[data-dialog=support]');
   await p.click('#support .close');
@@ -90,7 +98,7 @@ async function gestures() {
   await p.tap('#nav [href="#games"]');
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '车库改装');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '列车检阅');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -140,7 +148,7 @@ async function layout() {
 
 try {
   await desktop();
-  console.log('OK: audio, trailer, downloads, keyboard, language, support and privacy');
+  console.log('OK: audio, effects reel and cue selection, trailer, downloads, keyboard, language, support and privacy');
   await gestures();
   console.log('OK: touch, retry, landscape viewer and offline game');
   await layout();
