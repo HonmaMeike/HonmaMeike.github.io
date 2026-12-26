@@ -6,3 +6,4 @@ play/index.html -text -diff
 *.mp4 binary
 *.mp3 binary
 trials/spark/index.html -text -diff linguist-generated=true
+trials/compare/index.html -text -diff linguist-generated=true

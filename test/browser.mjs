@@ -23,7 +23,7 @@ async function visit(mobile) {
   p.setDefaultTimeout(12000);
   await p.goto(base);
   await p.waitForFunction(() => document.querySelector('.chosen').naturalWidth);
-  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/)$/.test(url)), 'Unexpected media preload');
+  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/compare\/)$/.test(url)), 'Unexpected media preload');
   assert.equal(await p.locator('.chosen').evaluate(el => el.currentSrc.endsWith('spark-tall.webp')), mobile);
   return p;
 }
@@ -50,6 +50,7 @@ async function desktop() {
   await p.click('[data-cue="11"]');
   await p.waitForSelector('[data-cue="11"][aria-current="true"]');
   assert.ok(await p.locator('#reel').evaluate(a => a.currentTime >= 11 && !a.paused));
+  assert.equal(await p.locator('#listen a[href="trials/compare/"]').count(),1);
   await p.click('#listen .close');
   await p.waitForFunction(() => document.querySelector('#reel').paused && !document.querySelector('#theme').paused);
   await p.click('#sound');
@@ -146,11 +147,32 @@ async function layout() {
   console.log('OK: ' + sizes.length*2 + ' language and viewport combinations');
 }
 
+async function compare() {
+  const page = await visit(true);
+  await page.tap('[data-dialog=listen]');
+  await page.waitForSelector('#listen[open]');
+  await page.tap('#listen a[href="trials/compare/"]', {timeout:45000});
+  await page.waitForURL(new URL('trials/compare/',base).href, {timeout:45000});
+  await page.waitForSelector('#strip button', {timeout:45000});
+  assert.equal(await page.locator('#failure').isVisible(),false);
+  await page.context().setOffline(true);
+  await page.tap('#next');
+  assert.equal(await page.locator('#model').textContent(),'磐石号');
+  await page.locator('.listen').last().tap();
+  await page.waitForSelector('.listen.playing');
+  await page.locator('#tabs button').nth(2).tap();
+  assert.equal(await page.locator('#strip button').count(),16);
+  assert.equal(await page.locator('.listen.playing').count(),0);
+  await page.context().close();
+}
+
 try {
   await desktop();
   console.log('OK: audio, effects reel and cue selection, trailer, downloads, keyboard, language, support and privacy');
   await gestures();
   console.log('OK: touch, retry, landscape viewer and offline game');
+  await compare();
+  console.log('OK: comparison link, touch controls and offline sound');
   await layout();
   assert.deepEqual(errors,[]);
 } finally {

@@ -54,6 +54,7 @@ for (const asset of ['Last-Train-1.1.0.apk','Last-Train-1.1.0-Play.zip','Last-Tr
 }
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
 assert.equal(digest('play/index.html'),'cc5c2c3e8373844b4352f8157374a697e1fe9c3f99e8654e228a613bb677abcd');
+assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe516122fc6c9102182ed692f1e52129208f4327');
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
 assert.equal(digest('media/trailer.mp4'),'9d73f91db7e4e5bfc8071d82d09acda62e7564988d0f6f39246414770588be2f');

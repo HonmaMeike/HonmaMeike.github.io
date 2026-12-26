@@ -11,6 +11,7 @@
 - [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 38 MB 的游戏。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
 - [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/Last-Train-1.1.0.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
 - [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/Last-Train-1.1.0-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
+- [对照 1.0.1 和 1.1.0 的机械与声音](https://honmameike.github.io/trials/compare/)　·　可同步旋转 59 个型号、分段听主炮。对照页单独加载，不写入进度。
 - [听 45 秒游戏音效](https://honmameike.github.io/media/audio/engine-room.mp3)　·　[装备图鉴 PDF](https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/Last-Train-1.1.0-Field-Guide.pdf)　·　[Blender 工程与无损音效](https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/Last-Train-1.1.0-Workshop.zip)。进入游戏后点「编组 → 检阅」可逐台试射。
 - [实机预告](https://honmameike.github.io/media/trailer.mp4)　·　[1.1.0 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.1.0)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.1.0/Last-Train-1.1.0-SHA256SUMS.txt)
 
@@ -28,7 +29,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 打开 [本地首页](http://127.0.0.1:4173/)。在手机、桌面和窄屏横向窗口检查以下流程。
 
-1. 切换原画、语言和配乐。打开预告或音效试听时配乐暂停，关闭后恢复之前的选择。检查 12 个试听位置能否跳转，尤其是八门主炮。首次加载首页不应下载预告、试听、配乐或游戏文件。
+1. 切换原画、语言和配乐。打开预告或音效试听时配乐暂停，关闭后恢复之前的选择。检查 12 个试听位置能否跳转，尤其是八门主炮，再通过「新旧对照」进入双视图。首次加载首页不应下载预告、试听、配乐或游戏文件。
 2. 下载面板里的 APK、ZIP 和校验文件始终指向同一正式版本。用键盘左右键或触屏滑动浏览实机截图。
 3. 从首页进入车站，加载完毕后断网进入竞技场。在独立浏览器环境测试，避免清除现有玩家存档。
 4. 检查新手指南、更新链接、中英文隐私说明和缺失页面的返回入口。
