@@ -5,3 +5,4 @@ play/index.html -text -diff
 *.webp binary
 *.mp4 binary
 *.mp3 binary
+trials/spark/index.html -text -diff linguist-generated=true
