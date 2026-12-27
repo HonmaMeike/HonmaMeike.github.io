@@ -63,6 +63,7 @@ const taglines = [
   ['载着最后的希望，驶向下一个黎明。', 'Carry hope into the next dawn.'],
   ['当双轨交汇，守住身后的每节车厢。', 'Side by side. Defend every car.'],
   ['只要餐车的灯还亮着，这里就是家。', 'A warm meal. A home on rails.'],
+  ['六点零二分，第一班车准时过桥。', 'At 6:02, the first train crossed the bridge.'],
 ];
 let slide = 0;
 let pending = 0;
@@ -119,6 +120,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['revival-yard','晨钟高架通车','Dawn Bell Viaduct'],
+  ['revival-table','转动轨道','Track puzzle'],
+  ['revival-map','专线行程','Express route'],
+  ['revival-launch','星火号出发','Spark departs'],
+  ['revival-guard','工务车护盾','Freight shield'],
+  ['revival-polar','极光天堑','Aurora Crossing'],
+  ['revival-canopy','云冠栈道','Canopy Trestle'],
+  ['revival-album','十五枚印章','Fifteen stamps'],
   ['meridian-atlas','五境总览','Five lands'],
   ['meridian-net','全线图','Railway map'],
   ['meridian-ice','霜冠山脊','Frostcrest Ridge'],
@@ -189,7 +198,7 @@ const sound = $('#sound');
 const film = $('#film');
 const boarding = $('#boarding');
 const boardingTour = $('#boarding-tour');
-const meridian = $('#meridian');
+const revival = $('#revival');
 const railTour = $('#rail-tour');
 const roundhouse = $('#roundhouse');
 const garageTour = $('#garage-tour');
@@ -298,7 +307,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || roundhouse.open || meridian.open || boarding.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || revival.open || boarding.open || listening.open) {
     theme.pause();
     return;
   }
@@ -318,7 +327,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { trailer.pause(); garageTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[meridian,railTour],[boarding,boardingTour],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -343,7 +352,7 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film || dialog === roundhouse || dialog === meridian || dialog === boarding) {
+    if (dialog === film || dialog === roundhouse || dialog === revival || dialog === boarding) {
       const video = dialog.querySelector('video');
       updateMusic();
       // Browsers that block playback still show native video controls.

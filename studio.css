@@ -71,6 +71,7 @@ img, video { max-width:100%; height:auto; display:block }
 .scenery { z-index:-2 }
 .landscape { width:100%; height:100%; object-fit:cover; object-position:52% 44%; opacity:0; transition:opacity .73s ease; user-select:none }
 picture .landscape { object-position:32% 36% }
+.landscape[data-art="dawn"] { object-position:60% 48% }
 .landscape.chosen { opacity:1 }
 .scenery::after {
   content:"";
@@ -115,12 +116,12 @@ picture .landscape { object-position:32% 36% }
 .counter { margin-left:12px; gap:16px; font-size:14px; font-weight:500; font-variant-numeric:tabular-nums; color:#c4c5c9 }
 .counter strong { font-size:clamp(22px,1.75vw,32px); font-weight:600; color:white }
 .counter span { display:block; height:2px; width:clamp(82px,7.6vw,180px); background:#ffffff4d }
-.counter i { display:block; background:var(--amber); width:33.33333%; height:100%; transition:transform .32s ease }
+.counter i { display:block; background:var(--amber); width:25%; height:100%; transition:transform .32s ease }
 .scroll { display:flex; flex-direction:column; align-items:center; gap:9px; position:absolute; left:50%; bottom:0; transform:translateX(-50%); color:#ffffffe0; font:600 11px/1 var(--body); letter-spacing:.25em }
 .scroll .icon { height:24px; width:24px; stroke-width:1.5; transition:transform .2s }
 .scroll:hover .icon { transform:translateY(5px); color:var(--amber) }
 .thumbs { gap:clamp(10px,.95vw,18px) }
-.thumbs button { width:clamp(94px,8vw,162px); aspect-ratio:1.78; border:1px solid #ffffff69; background:#121e2d; padding:0; border-radius:4px; position:relative }
+.thumbs button { width:clamp(76px,8vw,162px); aspect-ratio:1.78; border:1px solid #ffffff69; background:#121e2d; padding:0; border-radius:4px; position:relative }
 .thumbs img { width:100%; height:100%; object-fit:cover; border-radius:3px; opacity:.68; transition:opacity .2s }
 .thumbs button[aria-pressed=true] { border-color:var(--amber); box-shadow:0 0 0 1px var(--amber),0 4px 24px #fe822322 }
 .thumbs [aria-pressed=true]::after { content:""; position:absolute; bottom:-9px; left:43%; width:14%; height:2px; background:var(--amber) }
@@ -335,7 +336,7 @@ html[lang=en] .feature-text { padding:0 }
   .hero-footer { width:88% }
   .pager .circle { width:40px }
   .thumbs { gap:8px }
-  .thumbs button { width:clamp(55px,17vw,87px); border-radius:3px }
+  .thumbs button { width:clamp(46px,15.2vw,87px); border-radius:3px }
   .counter { display:none }
   .thumbs [aria-pressed=true]::after { bottom:-7px }
   .wrap { width:88% }
@@ -390,7 +391,7 @@ html[lang=en] .feature-text { padding:0 }
   .hero-copy .button { min-height:48px; font-size:15px; padding-inline:1.22em }
   .hero-footer .pager { gap:7px }
   .hero-footer .pager .circle { width:37px }
-  .thumbs button { width:16vw }
+  .thumbs button { width:14.5vw }
   .thumbs { gap:6px }
   .feature .button { padding-inline:.8em }
   .game-identity p { font-size:11px }
@@ -483,7 +484,7 @@ html[lang=en] .feature-text { padding:0 }
 
 /* Keep chapter and subtitle selection available when a mobile player
    collapses its own controls. */
-:is(#film,#roundhouse,#meridian,#boarding) .close { width:44px; height:44px }
+:is(#film,#roundhouse,#revival,#boarding) .close { width:44px; height:44px }
 :is(#trailer,#garage-tour,#rail-tour,#boarding-tour) { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
 .film-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px }
 .film-tools select {
@@ -504,8 +505,8 @@ html[lang=en] .feature-text { padding:0 }
   :is(#trailer,#garage-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 176px) }
 }
 @media (max-height:600px) and (min-aspect-ratio:6/5) {
-  :is(#film,#roundhouse,#meridian,#boarding) { padding-right:50px; width:min(96vw,151svh + 50px) }
-  :is(#film,#roundhouse,#meridian,#boarding) .close { right:0 }
+  :is(#film,#roundhouse,#revival,#boarding) { padding-right:50px; width:min(96vw,151svh + 50px) }
+  :is(#film,#roundhouse,#revival,#boarding) .close { right:0 }
   :is(#trailer,#garage-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 78px) }
   .film-tools { margin-top:6px }
   .film-tools .fallback { width:auto }

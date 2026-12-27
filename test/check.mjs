@@ -52,12 +52,12 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-const preview = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.4.0-preview.1/';
-for (const asset of ['Last-Train-1.4.0-preview.apk','Last-Train-1.4.0-Play.zip','Last-Train-1.4.0-SHA256SUMS.txt']) {
+const preview = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.5.0-preview.1/';
+for (const asset of ['Last-Train-1.5.0-preview.apk','Last-Train-1.5.0-Play.zip','Last-Train-1.5.0-SHA256SUMS.txt']) {
   assert.ok(index.includes('href="' + preview + asset + '"'), 'Missing web or parallel build ' + asset);
 }
-assert.ok(!index.includes('Last-Train-1.4.0.apk'));
-for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.4.0'));
+assert.ok(!index.includes('Last-Train-1.5.0.apk'));
+for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.5.0'));
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
@@ -74,8 +74,11 @@ assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
 assert.equal(new Set([...index.matchAll(/href="trials\/giants\/#([a-z]+)"/g)].map(m=>m[1])).size,6);
 assert.doesNotMatch(read('trials/giants/index.html'),/\b(?:localStorage|sessionStorage|indexedDB)\b|<script\s+src=|<iframe\b/);
 assert.equal(digest('trials/giants/index.html'),'2bfc74b10f63439b2049bd1873107fc7e35a12499ca53351e158dac8e8a92eee');
-assert.equal(digest('play/gallery/index.html'),'b72a7b2005f6c6b860241b147681cafe1fe1bff82edf8d5ae2fee4e99c0c628e');
-assert.equal(digest('play/index.html'),'ac4b4afb6bd7192d3eb76f881850633e6102aacc91e10e52178ccc39d13d49df');
+assert.match(read('play/gallery/index.html'), /href="towns\.html"/);
+assert.equal(digest('play/gallery/towns.html'),'2399379521104f03b9b525dbf1a4585980e908e3c3f45462321f844780bae398');
+assert.doesNotMatch(read('play/gallery/towns.html'), /\b(?:localStorage|sessionStorage|indexedDB|fetch)\b|<script\s+src=|<iframe\b/);
+assert.equal(digest('play/gallery/index.html'),'6d1d9843952ab4463ab8a8a5ef5eca1de1726de8de6d9d06952fbf125550e653');
+assert.equal(digest('play/index.html'),'2f4671789c552dd8f7466079e00d25b6d13d65dbd123dd88cbdc4315c11ca934');
 assert.ok(index.includes('href="trials/firepower/"'));
 const report = read('trials/firepower/index.html');
 assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
@@ -83,8 +86,10 @@ assert.ok(report.includes('Last-Train-1.2.0-Main-Guns.mp4'));
 assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe516122fc6c9102182ed692f1e52129208f4327');
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
-assert.equal(digest('media/railway.pdf'),'7df910fa2cee0ef1647fa96ec091419f664f870347f9860ca6037b097d8f9afc');
+assert.equal(digest('media/first-trips.pdf'),'82bb2c740128e4eb5bea175c6853fc606da3c44693af372158b77bd307b2dbb1');
+assert.equal(digest('media/railway.pdf'),'4d9ac07843e3895bbc06fc55bd23d2d52697b08b9e086a0d5a4b7ccd31e35c1a');
 assert.equal(digest('media/boarding.mp4'),'c7c2e791d52a7f4c8b07cc123288fc015f0853a6f22ea5f616994eaafceae061');
+assert.equal(digest('media/revival.mp4'),'878ac60addfba339e9786b46f8784a1f4424751c029dd524db12920f4db664aa');
 assert.equal(digest('media/meridian.mp4'),'bb5d6ead1aa6e5aae3e728a0d7a64f2324aa179aea0ad7e53eea007c3b0113ce');
 assert.equal(digest('media/roundhouse.mp4'),'80acd913e46311e9a6aa00c4cd2df02213072b2c3f00eaea6b1eb6b46f5fde13');
 assert.equal(digest('media/trailer.mp4'),'495b9d8cecd25a88d669a68f46c948d53f3b211843c7dcf13ad1f3b916188c3f');
