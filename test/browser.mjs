@@ -36,7 +36,7 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
   assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
-  for (const name of ['Last-Train-1.3.1.apk','Last-Train-1.3.1-Play.zip']) {
+  for (const name of ['Last-Train-1.3.2.apk','Last-Train-1.3.2-Play.zip']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
