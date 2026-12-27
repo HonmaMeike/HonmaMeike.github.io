@@ -36,7 +36,7 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
   assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
-  for (const name of ['Last-Train-1.3.0.apk','Last-Train-1.3.0-Play.zip']) {
+  for (const name of ['Last-Train-1.3.1.apk','Last-Train-1.3.1-Play.zip']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -162,7 +162,7 @@ async function gestures() {
   await game.tap('.st-controls [data-ui="st-work"]');
   await game.tap('[data-ui=rapid]');
   await game.tap('[data-ui=rapid-bank2]');
-  assert.match(await game.locator('.quBuy').innerText(),/526/);
+  assert.match(await game.locator('.quBuy').innerText(),/651/);
   await game.tap('[data-ui=rapid-apply]');
   await game.waitForSelector('.st-drawer .st-pair b:has-text("Lv.4")');
   await game.tap('[data-ui=st-close]');
