@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const origin = 'https://honmameike.github.io';
-const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.2.0/';
+const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/';
 const read = path => readFileSync(path, 'utf8');
 const check = path => assert.ok(statSync(path).size, path + ' should not be empty');
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -21,7 +21,10 @@ function checkLink(value, page) {
   check(path);
   if (url.hash) {
     const id = decodeURIComponent(url.hash.slice(1));
-    assert.ok(read(path).includes('id="' + id + '"'), path + ' missing #' + id);
+    if (path === 'trials/giants/index.html') {
+      assert.match(id,/^(?:strider|drake|maw|weaver|citadel|arbiter)$/);
+      assert.ok(read(path).includes('"giant-' + id + '.near"'));
+    } else assert.ok(read(path).includes('id="' + id + '"'), path + ' missing #' + id);
   }
   links.add(path);
 }
@@ -49,17 +52,20 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-for (const asset of ['Last-Train-1.2.0.apk','Last-Train-1.2.0-Play.zip','Last-Train-1.2.0-SHA256SUMS.txt']) {
+for (const asset of ['Last-Train-1.3.0-Field-Guide.pdf','Last-Train-1.3.0-Workshop.zip','Last-Train-1.3.0.apk','Last-Train-1.3.0-Play.zip','Last-Train-1.3.0-SHA256SUMS.txt']) {
   assert.ok(index.includes('href="' + stable + asset + '"'), 'Missing stable asset ' + asset);
 }
-for (const file of ['Workshop.zip','Engine-Room.mp3']) {
+for (const file of ['Engine-Room.mp3']) {
   assert.ok(index.includes('Last-Train-1.1.0-' + file), 'Missing 1.1.0 asset ' + file);
 }
 for (const lang of ['','en/']) {
-  assert.ok(read('privacy/' + lang + 'index.html').includes('1.2.0'));
+  assert.ok(read('privacy/' + lang + 'index.html').includes('1.3.0'));
 }
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
-assert.equal(digest('play/index.html'),'ea64a7f9183ac6b49735a0a68aa247930263abbeb481ae4ea327890475909827');
+assert.equal(new Set([...index.matchAll(/href="trials\/giants\/#([a-z]+)"/g)].map(m=>m[1])).size,6);
+assert.doesNotMatch(read('trials/giants/index.html'),/\b(?:localStorage|sessionStorage|indexedDB)\b|<script\s+src=|<iframe\b/);
+assert.equal(digest('trials/giants/index.html'),'91c52e93886db5ea3b2bfdca8a3c3e0e5231b063cceb2e20c61e4469ca25acbe');
+assert.equal(digest('play/index.html'),'a4f96ae30369f8147daecb834106cb982e333f833549f53e70d9c8a680235baf');
 assert.ok(index.includes('href="trials/firepower/"'));
 const report = read('trials/firepower/index.html');
 assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
@@ -67,7 +73,7 @@ assert.ok(report.includes('Last-Train-1.2.0-Main-Guns.mp4'));
 assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe516122fc6c9102182ed692f1e52129208f4327');
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
-assert.equal(digest('media/trailer.mp4'),'8086fd4025420c1c537c24236bae62870fd89271d1c3fbd0acb31ab2f307ce70');
+assert.equal(digest('media/trailer.mp4'),'495b9d8cecd25a88d669a68f46c948d53f3b211843c7dcf13ad1f3b916188c3f');
 check('media/share.jpg');
 check('robots.txt');
 console.log('OK: ' + links.size + ' static targets, gallery, stable release URLs, game and trailer digests');

@@ -438,3 +438,75 @@ html[lang=en] .feature-text { padding:0 }
   *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important }
   .sparks { display:none }
 }
+
+/* The fixed portraits are small local renders. Load the interactive model on request. */
+.giants { margin-top:clamp(35px,4vw,76px); border-top:1px solid var(--hairline); padding-top:clamp(22px,2vw,38px) }
+.giants-head { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 20px; margin-bottom:21px }
+.giants-head h3 { font-size:clamp(19px,1.42vw,28px); line-height:1.35; font-weight:700; letter-spacing:.04em }
+.giants-head > span { text-wrap:balance; color:#b1c1d4; font-size:clamp(14px,1vw,18px) }
+.giants-head .tactics { min-height:44px; color:var(--amber); margin-left:auto; white-space:nowrap; gap:.4em }
+.giants-head .tactics:hover { text-decoration:underline; text-underline-offset:4px }
+@media (max-width:1000px) {
+  .giants-head { align-items:center; column-gap:8px }
+  .giants-head > span { order:3; flex:1 0 100% }
+  .giants-head .tactics { font-size:13px }
+}
+.lineup { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(8px,1vw,20px) }
+.lineup a { display:flex; position:relative; flex-direction:column; gap:5px; justify-content:space-between; min-width:0; padding:12px 2px 14px; text-align:center; background:linear-gradient(175deg,#142132,#101923); border-block-end:2px solid #334050; isolation:isolate }
+.lineup a::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 70% 60% at 50% 46%,var(--signal),transparent 88%); opacity:.17; pointer-events:none }
+.lineup a::after { content:""; position:absolute; top:0; right:0; width:11px; height:11px; border-top:1px solid var(--signal); border-right:1px solid var(--signal); opacity:.68 }
+.lineup small { position:absolute; top:5px; left:10px; font:600 clamp(10px,.8vw,14px)/1.4 "Courier New",monospace; color:var(--signal); letter-spacing:.04em }
+.lineup img { width:100%; height:auto; margin:auto; pointer-events:none; transition:transform .25s ease }
+.lineup span { font-size:clamp(14px,1.05vw,18px); font-weight:600; line-height:1.4 }
+.lineup a:is(:focus-visible,:active) { color:var(--signal); border-color:var(--signal) }
+@media (hover:hover) {
+  .lineup a:hover { color:var(--signal); border-color:var(--signal) }
+  .lineup a:hover::before { opacity:.28 }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .lineup a:hover img { transform:translateY(-5px) scale(1.09) }
+}
+@media (max-width:990px) {
+  .lineup { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+  .lineup img { max-width:216px }
+  .giants-head span { font-size:14px }
+}
+@media (max-width:580px) {
+  .lineup { gap:6px }
+  .lineup a { gap:4px; padding:16px 0 10px }
+  .lineup small { left:6px }
+  .lineup span { font-size:clamp(12px,3.35vw,14px) }
+  [lang=en] .lineup span { font-size:12px; display:grid; place-items:center; padding-inline:5px; min-height:2.8em }
+  .giants-head { margin-bottom:16px }
+}
+
+/* Keep chapter and subtitle selection available when a mobile player
+   collapses its own controls. */
+#film .close { width:44px; height:44px }
+#trailer { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
+.film-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px }
+.film-tools select {
+  font:600 14px var(--body); padding:0 10px; min-height:44px; min-width:0; max-width:100%;
+  border:1px solid #465368; border-radius:8px; color:var(--paper); background:var(--panel); cursor:pointer
+}
+.film-tools select:hover,.film-tools select:focus-visible { border-color:var(--amber) }
+.film-tools select:focus-visible { outline:2px solid var(--amber); outline-offset:2px }
+.film-tools .fallback { margin:0 0 0 auto; padding-inline:8px; min-height:44px; display:inline-flex; align-items:center; color:#ffbf85 }
+@media (max-width:560px) {
+  .film-tools { gap:6px }
+  .film-tools select { font-size:13px; flex:1; padding:0 6px }
+  #film-chapter { flex-grow:1.38 }
+  .film-tools .fallback { padding:0 2px; font-size:12px }
+}
+@media (max-width:455px) {
+  .film-tools .fallback { justify-content:center; width:100% }
+  #trailer { max-height:calc(100svh - 176px) }
+}
+@media (max-height:600px) and (min-aspect-ratio:6/5) {
+  #film { padding-right:50px; width:min(96vw,151svh + 50px) }
+  #film .close { right:0 }
+  #trailer { max-height:calc(100svh - 78px) }
+  .film-tools { margin-top:6px }
+  .film-tools .fallback { width:auto }
+  .film-tools select { font-size:13px; padding-inline:5px }
+}

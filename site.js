@@ -119,13 +119,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
-  ['journey-station','中央车站','Central Station'],
-  ['upgrade','一键升级','Train upgrades'],
-  ['intercept','并轨迎击','Rail interception'],
-  ['phoenix','丹凤朝阳','Solar Phoenix'],
-  ['ring','熔炉巨像','The Colossus'],
-  ['peak','巅峰争霸','Peak League'],
-  ['inspection','列车检阅','Train inspection'],
+  ['storm-station','中央车站','Central Station'],
+  ['storm-bridge','断桥伏击','Bridge ambush'],
+  ['storm-drake','天穹龙皇','The Sky Drake'],
+  ['storm-cast','车头觉醒','Engine awakening'],
+  ['storm-deep','深渊封锁','Abyss armor seal'],
+  ['storm-loot','传奇组件','Legendary components'],
+  ['storm-aim','巨兽检阅','Giant inspection'],
+  ['storm-boss','环轨世界 BOSS','Ring boss'],
+  ['storm-peak','巅峰争霸','Peak League'],
   ['home-decor','乘客宿舍','Crew quarters'],
 ];
 let shot = 0;
@@ -173,6 +175,59 @@ const sound = $('#sound');
 const film = $('#film');
 const trailer = $('#trailer');
 const listening = $('#listen');
+// The chapter times are the same edit points as the downloadable MP4.
+// Keep native pause, fullscreen and language controls in sync with the bar.
+const chapters = $('#film-chapter');
+const captionMenu = $('#film-captions');
+const captionFiles = all('#trailer track');
+function showScene() {
+  const current = Array.from(chapters.options).filter(option => Number(option.value) <= trailer.currentTime).pop();
+  if (current && !current.selected) current.selected = true;
+}
+// Some local servers cannot seek. They still get a live scene index.
+function updateSceneAccess() {
+  const ranges = trailer.seekable;
+  const last = Number(chapters.lastElementChild.value);
+  chapters.disabled = !(ranges.length === 1 && ranges.start(0) <= 0 && ranges.end(0) > last);
+}
+chapters.addEventListener('change', () => {
+  updateSceneAccess();
+  if (chapters.disabled) return showScene();
+  // Seek just inside the first frame so a paused cut has a single subtitle.
+  trailer.currentTime = Number(chapters.value) + 0.012;
+});
+chapters.addEventListener('blur', showScene);
+for (const event of ['loadedmetadata','progress','canplay','durationchange','emptied']) {
+  trailer.addEventListener(event, updateSceneAccess);
+}
+trailer.addEventListener('loadedmetadata', showScene);
+trailer.addEventListener('timeupdate', () => {
+  if (document.activeElement !== chapters) showScene();
+});
+trailer.addEventListener('seeked', showScene);
+function readCaptions() {
+  const selected = Array.from(trailer.textTracks).find(track => track.mode === 'showing');
+  const code = selected?.language?.toLowerCase() || '';
+  captionMenu.value = code.startsWith('zh') ? 'zh-CN' : code.startsWith('en') ? 'en' : '';
+}
+captionMenu.addEventListener('change', () => {
+  const active = captionFiles.find(file => file.srclang === captionMenu.value);
+  for (const track of trailer.textTracks) {
+    if (track.kind === 'subtitles' || track.kind === 'captions') {
+      track.mode = active?.track === track ? 'showing' : 'disabled';
+    }
+  }
+});
+trailer.textTracks.addEventListener('change', readCaptions);
+for (const track of captionFiles) {
+  track.addEventListener('error', () => {
+    track.track.mode = 'disabled';
+    readCaptions();
+    notify('字幕加载失败，仍可继续播放。', 'Subtitles unavailable. Playback can continue.');
+  });
+}
+
+
 const reel = $('#reel');
 const cues = all('[data-cue]');
 function showCue() {
@@ -311,6 +366,9 @@ function localize(locale) {
   for (const [node,zh,en] of labels) node.setAttribute('aria-label', say(zh,en));
   for (const node of all('[data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === document.documentElement.lang));
   for (const a of all('a[href^="privacy/"]')) a.href = say('privacy/', 'privacy/en/');
+  for (const link of all('.lineup a')) {
+    link.search = say('', '?lang=en');
+  }
   sound.title = sound.getAttribute('aria-label');
   paintSlide();
   showShot();

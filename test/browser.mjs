@@ -23,7 +23,7 @@ async function visit(mobile) {
   p.setDefaultTimeout(12000);
   await p.goto(base);
   await p.waitForFunction(() => document.querySelector('.chosen').naturalWidth);
-  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/(?:compare|firepower)\/)$/.test(url)), 'Unexpected media preload');
+  assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/(?:compare|firepower|giants)\/)$/.test(url)), 'Unexpected media preload');
   assert.equal(await p.locator('.chosen').evaluate(el => el.currentSrc.endsWith('spark-tall.webp')), mobile);
   return p;
 }
@@ -36,7 +36,7 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
   assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
-  for (const name of ['Last-Train-1.2.0.apk','Last-Train-1.2.0-Play.zip']) {
+  for (const name of ['Last-Train-1.3.0.apk','Last-Train-1.3.0-Play.zip']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -45,6 +45,48 @@ async function desktop() {
   await p.click('[data-dialog=film]');
   await p.waitForFunction(() => document.querySelector('#trailer').currentTime > .2);
   assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  const video = p.locator('#trailer');
+  const languages = ['zh-CN','en'];
+  assert.deepEqual(await video.locator('track').evaluateAll(tt => tt.map(t => t.srclang)), languages);
+  const captions = p.locator('#film-captions');
+  const chapters = p.locator('#film-chapter');
+  await video.evaluate(node => node.pause());
+  const points = await chapters.locator('option').evaluateAll(list => list.map(option => Number(option.value)));
+  assert.equal(points.length,7);
+  assert.equal(points[0],0);
+  assert(points.every((t,i) => !i || t > points[i - 1]));
+  const enabled = await video.evaluate((v, last) => v.seekable.length === 1 && v.seekable.start(0) === 0 && v.seekable.end(0) > last,points.at(-1));
+  assert.equal(await chapters.isEnabled(),enabled);
+  for (const lang of languages) {
+    await captions.selectOption(lang);
+    assert.equal(await video.evaluate(node => [...node.textTracks].filter(t => t.mode === 'showing').length),1);
+    await p.waitForFunction(selected => [...document.querySelectorAll('#trailer track')].some(t =>
+      t.srclang === selected && t.track.mode === 'showing' && t.readyState === 2 && t.track.cues?.length > 0),lang);
+    const cues = await video.evaluate((node, selected) => {
+      const track = [...node.querySelectorAll('track')].find(t => t.srclang === selected);
+      return {
+        duration: node.duration,
+        list: [...track.track.cues].map(c => [c.startTime,c.endTime,c.text]),
+      };
+    },lang);
+    assert(cues.list.length >= 6);
+    assert.equal(cues.list[0][0],0);
+    assert(Math.abs(cues.list.at(-1)[1] - cues.duration) < .05);
+    for (const [i,[start,end,text]] of cues.list.entries()) {
+      assert(end > start && text.length);
+      if (i) assert.equal(cues.list[i-1][1],start);
+    }
+  }
+  if (enabled) {
+    await chapters.selectOption({index:2});
+    await p.waitForFunction(t => {
+      const v = document.querySelector('#trailer');
+      return !v.seeking && v.paused && Math.abs(v.currentTime - t) < .04;
+    },points[2]);
+  }
+  await captions.selectOption('');
+  assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
+  console.log('OK: seven trailer chapters, optional Chinese and English subtitles, pause and seek support');
   await p.click('#film .close');
   await p.waitForFunction(() => document.querySelector('#trailer').paused && !document.querySelector('#theme').paused);
   await p.click('[data-dialog=listen]');
@@ -64,7 +106,7 @@ async function desktop() {
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
   await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Train upgrades');
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Bridge ambush');
   await p.keyboard.press('Escape');
   await p.click('[data-dialog=support]');
   await p.click('#support .close');
@@ -102,7 +144,7 @@ async function gestures() {
   await p.tap('#nav [href="#games"]');
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '一键升级');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '断桥伏击');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -110,7 +152,7 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '并轨迎击');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '天穹龙皇');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
@@ -150,6 +192,10 @@ async function layout() {
         if (rect('.pager').right > rect('.thumbs').left) bad.push('pager overlap');
         if (rect('.hero-copy').bottom > rect('.hero-footer').top) bad.push('cover overlap');
         if (rect('.feature .ghost').right > innerWidth) bad.push('download overflow');
+        for (const item of document.querySelectorAll('.lineup a')) {
+          const {left,right,width,height} = item.getBoundingClientRect();
+          if (left<0 || right>innerWidth || width<42 || height<42 || item.scrollWidth>width+1) bad.push(item.href);
+        }
         return bad;
       });
       assert.deepEqual(problems,[],lang + ' ' + pair);
@@ -182,6 +228,36 @@ async function firepower() {
   await page.context().close();
 }
 
+async function giants() {
+  const ids = ['strider','drake','maw','weaver','citadel','arbiter'];
+  for (const en of [false, true]) {
+    const page = await visit(true);
+    if (en) {
+      await page.tap('#language');
+      await page.tap('[data-lang=en]');
+    }
+    const links = page.locator('.lineup a');
+    const suffix = en ? '?lang=en' : '';
+    assert.deepEqual(await links.evaluateAll(list => list.map(a => a.href)),
+      ids.map(id => new URL('trials/giants/' + suffix + '#' + id,base).href));
+    const index = en ? 5 : 1;
+    await links.nth(index).tap();
+    await page.waitForURL(new URL('trials/giants/' + suffix + '#' + ids[index],base).href);
+    await page.waitForSelector('#targets button[aria-pressed=true]', {timeout:45000});
+    assert.equal(await page.locator('#name').textContent(),en ? 'The Last Arbiter' : '天穹龙皇');
+    assert.equal(await page.locator('html').getAttribute('lang'),en ? 'en' : 'zh-CN');
+    await page.context().setOffline(true);
+    await page.locator('#parts button').nth(1).tap();
+    assert.equal(await page.locator('#hp').textContent(),'80%');
+    assert.equal(await page.locator('#audio button').nth(1).isDisabled(),true);
+    await page.tap('#repair');
+    assert.equal(await page.locator('#hp').textContent(),'100%');
+    assert.equal(await page.locator('#audio button').nth(1).isDisabled(),false);
+    await page.context().close();
+  }
+}
+
+
 async function compare() {
   const page = await visit(true);
   await page.tap('[data-dialog=listen]');
@@ -208,6 +284,8 @@ try {
   console.log('OK: touch, retry, landscape viewer and offline game');
   await firepower();
   console.log('OK: firepower, budget and ring comparisons offline');
+  await giants();
+  console.log('OK: six links, English and Chinese, touch, offline part break and restore');
   await compare();
   console.log('OK: comparison link, touch controls and offline sound');
   await layout();
