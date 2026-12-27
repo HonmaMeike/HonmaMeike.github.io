@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const origin = 'https://honmameike.github.io';
-const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.2/';
+const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/';
 const read = path => readFileSync(path, 'utf8');
 const check = path => assert.ok(statSync(path).size, path + ' should not be empty');
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -55,20 +55,20 @@ const index = read('index.html');
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
-for (const asset of ['Last-Train-1.3.2.apk','Last-Train-1.3.2-Play.zip','Last-Train-1.3.2-SHA256SUMS.txt']) {
+for (const asset of ['Last-Train-1.3.3.apk','Last-Train-1.3.3-Play.zip','Last-Train-1.3.3-SHA256SUMS.txt']) {
   assert.ok(index.includes('href="' + stable + asset + '"'), 'Missing stable asset ' + asset);
 }
 for (const file of ['Engine-Room.mp3']) {
   assert.ok(index.includes('Last-Train-1.1.0-' + file), 'Missing 1.1.0 asset ' + file);
 }
 for (const lang of ['','en/']) {
-  assert.ok(read('privacy/' + lang + 'index.html').includes('1.3.2'));
+  assert.ok(read('privacy/' + lang + 'index.html').includes('1.3.3'));
 }
 assert.doesNotMatch(index,/AdTest|ca-app-pub-|googletagmanager|adsbygoogle/i);
 assert.equal(new Set([...index.matchAll(/href="trials\/giants\/#([a-z]+)"/g)].map(m=>m[1])).size,6);
 assert.doesNotMatch(read('trials/giants/index.html'),/\b(?:localStorage|sessionStorage|indexedDB)\b|<script\s+src=|<iframe\b/);
 assert.equal(digest('trials/giants/index.html'),'91c52e93886db5ea3b2bfdca8a3c3e0e5231b063cceb2e20c61e4469ca25acbe');
-assert.equal(digest('play/index.html'),'1239b8a1184326cafce6175b0663b3fcfce8679f2e053067b27f44c3c3fc20d6');
+assert.equal(digest('play/index.html'),'dcfa4767ce00b9ede4eb703fec6b6f2f7023898e472512e6bca0a2e8f19a2076');
 assert.ok(index.includes('href="trials/firepower/"'));
 const report = read('trials/firepower/index.html');
 assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);

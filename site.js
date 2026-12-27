@@ -119,6 +119,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['workshop-garage','整备车库','Roundhouse'],
+  ['workshop-index','车辆一览','Vehicle index'],
+  ['workshop-assembly','列车编组','Train formation'],
+  ['workshop-forecast','升级预览','Upgrade preview'],
   ['storm-station','中央车站','Central Station'],
   ['storm-bridge','断桥伏击','Bridge ambush'],
   ['storm-drake','天穹龙皇','The Sky Drake'],

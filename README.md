@@ -4,18 +4,18 @@
 
 [访问官网](https://honmameike.github.io/)　·　[在线试玩](https://honmameike.github.io/play/)　·　[游戏与更新](https://github.com/HonmaMeike/Goyyui)　·　[玩家反馈](https://github.com/HonmaMeike/Goyyui/issues)　·　[隐私政策](https://honmameike.github.io/privacy/)　·　[Privacy](https://honmameike.github.io/privacy/en/)
 
-这里是 HonmaMeike Studio 的官方网站。首发作品《末日列车》是一款 3D 放置塔防游戏。1.3.2「机械天灾」采用八节编组，支持换车和一键配装。进车站点「机械天灾 → 追踪这只巨兽」，出发后在第三程拆甲，决战时就能少挨一招。
+这里是 HonmaMeike Studio 的官方网站。首发作品《末日列车》是一款 3D 放置塔防游戏。1.3.3「机械天灾」加入黄昏机务段。点「编组 → 进车库」查看车体，在「一键升级」预览战力与预算。进车站点「机械天灾 → 追踪这只巨兽」，出发后在第三程拆甲，决战时就能少挨一招。
 
 ## 试玩和下载
 
-- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 42 MB 的游戏。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
-- [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.2/Last-Train-1.3.2.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
-- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.2/Last-Train-1.3.2-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
+- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 47 MB 的游戏。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
+- [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
+- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
 - [巨兽拆解图鉴](https://honmameike.github.io/trials/giants/)可旋转六台巨兽、试拆十二处部件、试听吼声与招式。页面提供中英文切换，独立于游戏存档。可直接打开[终末审判者](https://honmameike.github.io/trials/giants/?lang=en#arbiter)的英文图鉴。
 - [主炮与一键升级实测](https://honmameike.github.io/trials/firepower/)可以切换八款车头、六种预算与两种驾驶方式。对照数据取自 1.2.0 的 192 场固定条件挑战。页面独立加载，不读写存档。
 - [对照 1.0.1 和 1.1.0 的机械与声音](https://honmameike.github.io/trials/compare/)　·　可同步旋转 59 个型号、分段听主炮。对照页单独加载，不写入进度。
 - [听 45 秒游戏音效](https://honmameike.github.io/media/audio/engine-room.mp3)　·　[七页战术与装备图鉴 PDF](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Field-Guide.pdf)　·　[Blender 工程与无损音效](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Workshop.zip)。进入游戏后点「编组 → 检阅」可逐台试射。
-- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.3.2 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.2)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.2/Last-Train-1.3.2-SHA256SUMS.txt)
+- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
 
 ## 站点维护
 
@@ -44,7 +44,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## 商店和广告资料
 
 - 开发者网站为 `https://honmameike.github.io/`。简体中文隐私政策为 `https://honmameike.github.io/privacy/`，英文为 `https://honmameike.github.io/privacy/en/`。
-- 官网及《末日列车》1.3.2 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
+- 官网及《末日列车》1.3.3 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
 - 尚未声明任何授权广告卖方。启用真实 AdMob 前，在控制台复制该账号提供的完整授权行，保存为站点根目录的 `app-ads.txt`，发布后验证 `https://honmameike.github.io/app-ads.txt` 直接返回 HTTP 200 和纯文本原文。填写开发者网站并在 AdMob 中核对抓取结果。请勿用应用 ID、广告单元 ID 或测试编号替代发布商编号。
 - 正式投放前按实际 SDK、地区和受众复核同意流程、商店数据安全表单和两种语言的隐私政策。
 

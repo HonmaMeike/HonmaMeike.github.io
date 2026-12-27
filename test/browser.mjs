@@ -36,7 +36,7 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
   assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
-  for (const name of ['Last-Train-1.3.2.apk','Last-Train-1.3.2-Play.zip']) {
+  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.3.3-Play.zip']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -105,8 +105,12 @@ async function desktop() {
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
-  await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Bridge ambush');
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Roundhouse');
+  for (const title of ['Vehicle index','Train formation','Upgrade preview','Central Station','Bridge ambush']) {
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.locator('#viewer .caption').textContent(),title);
+    await p.locator('#viewer .game-shot').evaluate(el => el.decode());
+  }
   await p.keyboard.press('Escape');
   await p.click('[data-dialog=support]');
   await p.click('#support .close');
@@ -144,7 +148,7 @@ async function gestures() {
   await p.tap('#nav [href="#games"]');
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '断桥伏击');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '车辆一览');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -152,7 +156,7 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '天穹龙皇');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '列车编组');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
