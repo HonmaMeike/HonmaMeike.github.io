@@ -119,20 +119,30 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
-  ['workshop-garage','整备车库','Roundhouse'],
-  ['workshop-index','车辆一览','Vehicle index'],
-  ['workshop-assembly','列车编组','Train formation'],
-  ['workshop-forecast','升级预览','Upgrade preview'],
-  ['storm-station','中央车站','Central Station'],
-  ['storm-bridge','断桥伏击','Bridge ambush'],
-  ['storm-drake','天穹龙皇','The Sky Drake'],
-  ['storm-cast','车头觉醒','Engine awakening'],
-  ['storm-deep','深渊封锁','Abyss armor seal'],
-  ['storm-loot','传奇组件','Legendary components'],
-  ['storm-aim','巨兽检阅','Giant inspection'],
-  ['storm-boss','环轨世界 BOSS','Ring boss'],
-  ['storm-peak','巅峰争霸','Peak League'],
-  ['home-decor','乘客宿舍','Crew quarters'],
+  ['meridian-atlas','五境总览','Five lands'],
+  ['meridian-net','全线图','Railway map'],
+  ['meridian-ice','霜冠山脊','Frostcrest Ridge'],
+  ['meridian-post','雪宁的手记','Xuening’s notes'],
+  ['meridian-station','中央车站','Central Station'],
+  ['meridian-cruise','雪线巡航','On the snow line'],
+  ['meridian-chase','双车追猎','Parallel pursuit'],
+  ['meridian-peak','巅峰争霸','Peak League'],
+  ['meridian-boss','环轨世界 BOSS','Ring boss'],
+  ['meridian-score','战斗结算','Battle results'],
+  ['meridian-radio','招募广播台','Radio desk'],
+  ['meridian-arrival','钟楼站进站','Clock tower arrival'],
+  ['meridian-tickets','星火号车票','Ember tickets'],
+  ['meridian-guest','日冕车票','Sunburst ticket'],
+  ['meridian-crew','乘务排班','Crew assignments'],
+  ['meridian-assembly','列车编组','Train formation'],
+  ['meridian-garage','整备车库','Roundhouse'],
+  ['meridian-index','车辆一览','Vehicle index'],
+  ['meridian-forecast','升级预览','Upgrade preview'],
+  ['meridian-lounge','乘客宿舍','Crew quarters'],
+  ['meridian-sunset','日落橙 · 界面配色','Sunset controls'],
+  ['meridian-orchid','紫晶 · 招募','Orchid recruitment'],
+  ['meridian-carbon','炭黑 · 巡航','Charcoal cruise'],
+  ['meridian-guide','巨兽拆解','Giant inspection'],
 ];
 let shot = 0;
 const viewer = $('#viewer');
@@ -177,6 +187,10 @@ all('.shot, #viewer .game-shot').forEach(element => swipe(element, showShot));
 const theme = $('#theme');
 const sound = $('#sound');
 const film = $('#film');
+const boarding = $('#boarding');
+const boardingTour = $('#boarding-tour');
+const meridian = $('#meridian');
+const railTour = $('#rail-tour');
 const roundhouse = $('#roundhouse');
 const garageTour = $('#garage-tour');
 const trailer = $('#trailer');
@@ -234,6 +248,8 @@ function setupCaptions(video, captionMenu) {
   }
 }
 setupCaptions(trailer, $('#film-captions'));
+setupCaptions(boardingTour, $('#boarding-captions'));
+setupCaptions(railTour, $('#rail-captions'));
 setupCaptions(garageTour, $('#garage-captions'));
 
 
@@ -282,7 +298,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || roundhouse.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || meridian.open || boarding.open || listening.open) {
     theme.pause();
     return;
   }
@@ -299,10 +315,10 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); garageTour.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[meridian,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -327,8 +343,8 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film || dialog === roundhouse) {
-      const video = dialog === film ? trailer : garageTour;
+    if (dialog === film || dialog === roundhouse || dialog === meridian || dialog === boarding) {
+      const video = dialog.querySelector('video');
       updateMusic();
       // Browsers that block playback still show native video controls.
       if (video.error) video.load();

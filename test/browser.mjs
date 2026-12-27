@@ -35,8 +35,10 @@ async function desktop() {
   await p.keyboard.press('ArrowLeft');
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '01');
   await p.click('.hero [data-dialog=download]');
-  assert.equal(await p.locator('#download[open] .downloads a').count(), 3);
-  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.3.3-Play.zip']) {
+  assert.match(await p.locator('#download .panel').innerText(),/Separate save|独立存档/);
+  assert.equal(await p.locator('a[href="media/railway.pdf"]').count(),1);
+  assert.equal(await p.locator('#download[open] .downloads a').count(), 4);
+  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.4.0-Play.zip','Last-Train-1.4.0-preview.apk']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -89,6 +91,46 @@ async function desktop() {
   console.log('OK: seven trailer chapters, optional Chinese and English subtitles, pause and seek support');
   await p.click('#film .close');
   await p.waitForFunction(() => document.querySelector('#trailer').paused && !document.querySelector('#theme').paused);
+  await p.click('[data-dialog=meridian]');
+  await p.waitForFunction(() => document.querySelector('#rail-tour').currentTime > .15);
+  const railMovie = p.locator('#rail-tour');
+  assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  assert.ok(await railMovie.evaluate(v => Math.abs(v.duration - 30) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
+  await railMovie.evaluate(v => v.pause());
+  for (const lang of languages) {
+    await p.selectOption('#rail-captions', lang);
+    await p.waitForFunction(selected => [...document.querySelector('#rail-tour').textTracks].some(t =>
+      t.language === selected && t.mode === 'showing' && t.cues?.length === 10),lang);
+    const lines = await railMovie.evaluate(v => [...[...v.textTracks].find(t => t.mode === 'showing').cues]
+      .map(t => ({start:t.startTime, end:t.endTime, text:t.text})));
+    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 30 && (!i || lines[i - 1].end <= c.start)));
+    assert.ok(lines[1].text.includes('52') && lines[3].text.includes('684') && lines[7].text.includes('25%'));
+    assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
+  }
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => document.querySelector('#rail-tour').paused &&
+    document.querySelector('#rail-tour').currentTime < .1 && !document.querySelector('#theme').paused);
+  console.log('OK: 30-second railway journey, both subtitle tracks, isolated audio and Escape');
+  await p.click('[data-dialog=boarding]');
+  await p.waitForFunction(() => document.querySelector('#boarding-tour').currentTime > .15);
+  const drawMovie = p.locator('#boarding-tour');
+  assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  assert.ok(await drawMovie.evaluate(v => Math.abs(v.duration - 20) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
+  await drawMovie.evaluate(v => v.pause());
+  for (const lang of languages) {
+    await p.selectOption('#boarding-captions', lang);
+    await p.waitForFunction(selected => [...document.querySelector('#boarding-tour').textTracks].some(t =>
+      t.language === selected && t.mode === 'showing' && t.cues?.length === 8),lang);
+    const lines = await drawMovie.evaluate(v => [...[...v.textTracks].find(t => t.mode === 'showing').cues]
+      .map(t => ({start:t.startTime, end:t.endTime, text:t.text})));
+    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 20 && (!i || lines[i - 1].end <= c.start)));
+    assert.ok(lines[2].text.includes('112%') && lines[3].text.includes('118%') && lines[4].text.includes('124%'));
+    assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
+  }
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => document.querySelector('#boarding-tour').paused &&
+    document.querySelector('#boarding-tour').currentTime < .1 && !document.querySelector('#theme').paused);
+  console.log('OK: 20-second recruitment, both subtitle tracks, isolated audio and Escape');
   await p.click('[data-dialog=roundhouse]');
   await p.waitForFunction(() => document.querySelector('#garage-tour').currentTime > .15);
   const tour = p.locator('#garage-tour');
@@ -125,8 +167,8 @@ async function desktop() {
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Roundhouse');
-  for (const title of ['Vehicle index','Train formation','Upgrade preview','Central Station','Bridge ambush']) {
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Five lands');
+  for (const title of ['Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#viewer .caption').textContent(),title);
     await p.locator('#viewer .game-shot').evaluate(el => el.decode());
@@ -166,6 +208,30 @@ async function gestures() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '03');
   await p.tap('#menu');
   await p.tap('#nav [href="#games"]');
+  await p.tap('[data-dialog=meridian]');
+  await p.waitForFunction(() => document.querySelector('#rail-tour').currentTime > .15);
+  await p.setViewportSize({width:568,height:320});
+  await p.selectOption('#rail-captions','zh-CN');
+  await p.waitForFunction(() => document.querySelector('#rail-tour').textTracks[0].mode === 'showing');
+  for (const sel of ['#rail-tour','#rail-captions','#meridian .close']) {
+    const box = await p.locator(sel).boundingBox();
+    assert.ok(box && box.x >= -.5 && box.y >= -.5 && box.x + box.width <= 568.5 && box.y + box.height <= 320.5,sel);
+  }
+  await p.tap('#meridian .close');
+  await p.waitForFunction(() => document.querySelector('#rail-tour').paused);
+  await p.setViewportSize({width:390,height:844});
+  await p.tap('[data-dialog=boarding]');
+  await p.waitForFunction(() => document.querySelector('#boarding-tour').currentTime > .15);
+  await p.setViewportSize({width:568,height:320});
+  await p.selectOption('#boarding-captions','zh-CN');
+  await p.waitForFunction(() => document.querySelector('#boarding-tour').textTracks[0].mode === 'showing');
+  for (const sel of ['#boarding-tour','#boarding-captions','#boarding .close']) {
+    const box = await p.locator(sel).boundingBox();
+    assert.ok(box && box.x >= -.5 && box.y >= -.5 && box.x + box.width <= 568.5 && box.y + box.height <= 320.5,sel);
+  }
+  await p.tap('#boarding .close');
+  await p.waitForFunction(() => document.querySelector('#boarding-tour').paused);
+  await p.setViewportSize({width:390,height:844});
   await p.tap('[data-dialog=roundhouse]');
   await p.waitForFunction(() => document.querySelector('#garage-tour').currentTime > .15);
   await p.setViewportSize({width:568,height:320});
@@ -180,7 +246,7 @@ async function gestures() {
   await p.setViewportSize({width:390,height:844});
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '车辆一览');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '全线图');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -188,7 +254,7 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '列车编组');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '霜冠山脊');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
@@ -208,6 +274,43 @@ async function gestures() {
   await p.context().close();
 }
 
+async function gallery() {
+  const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  try {
+    const p = await context.newPage();
+    const calls = [];
+    context.on('page', q => q.on('pageerror', e => errors.push(e.message)));
+    context.on('request', r => calls.push(r.url()));
+    await p.goto(base);
+    assert(!calls.some(link => link.includes('/play/gallery/')));
+    const [g] = await Promise.all([
+      context.waitForEvent('page'),
+      p.tap('a[href="play/gallery/"]'),
+    ]);
+    await g.waitForLoadState('load');
+    assert.equal(g.url(),new URL('play/gallery/',base).href);
+    await context.setOffline(true);
+    assert.equal(await g.locator('#count').innerText(),'120');
+    const tabs = g.locator('nav button');
+    assert.equal(await tabs.count(),12);
+    let n=0;
+    for (let i=0;i<12;i++) {
+      await tabs.nth(i).tap();
+      n+=await g.locator('article button').count();
+    }
+    assert.equal(n,120);
+    await g.locator('article button').first().tap();
+    const title=g.locator('dialog[open] strong');
+    const first=await title.innerText();
+    await g.tap('#next');
+    assert.notEqual(await title.innerText(),first);
+    await g.locator('dialog img').evaluate(img => img.decode());
+    await g.tap('#close');
+    assert.equal(await g.locator('dialog[open]').count(),0);
+  } finally {
+    await context.close();
+  }
+}
 async function layout() {
   const p = await visit(false);
   const sizes = '320x568 344x882 360x640 375x667 390x844 412x915 430x932 500x780 540x540 600x1024 690x420 700x920 710x640 720x1280 768x1024 800x800 810x1080 820x1180 834x1194 900x650 970x700 980x740 991x740 1000x920 1024x768 1024x600 1080x1920 1180x820 1200x900 1280x1024 1280x720 1366x768 1440x900 1536x864 1680x1050 1920x1080 2560x1440 2560x1080 3440x1440 3840x2160 568x320 640x360 667x375 740x360 844x390 902x412 932x430'.split(' ');
@@ -324,6 +427,8 @@ try {
   console.log('OK: six links, English and Chinese, touch, offline part break and restore');
   await compare();
   console.log('OK: comparison link, touch controls and offline sound');
+  await gallery();
+  console.log('OK: separate 120-screen album, twelve sections, offline touch and zoom view');
   await layout();
   assert.deepEqual(errors,[]);
 } finally {
