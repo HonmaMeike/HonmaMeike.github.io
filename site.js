@@ -177,13 +177,13 @@ all('.shot, #viewer .game-shot').forEach(element => swipe(element, showShot));
 const theme = $('#theme');
 const sound = $('#sound');
 const film = $('#film');
+const roundhouse = $('#roundhouse');
+const garageTour = $('#garage-tour');
 const trailer = $('#trailer');
 const listening = $('#listen');
 // The chapter times are the same edit points as the downloadable MP4.
 // Keep native pause, fullscreen and language controls in sync with the bar.
 const chapters = $('#film-chapter');
-const captionMenu = $('#film-captions');
-const captionFiles = all('#trailer track');
 function showScene() {
   const current = Array.from(chapters.options).filter(option => Number(option.value) <= trailer.currentTime).pop();
   if (current && !current.selected) current.selected = true;
@@ -209,27 +209,32 @@ trailer.addEventListener('timeupdate', () => {
   if (document.activeElement !== chapters) showScene();
 });
 trailer.addEventListener('seeked', showScene);
-function readCaptions() {
-  const selected = Array.from(trailer.textTracks).find(track => track.mode === 'showing');
-  const code = selected?.language?.toLowerCase() || '';
-  captionMenu.value = code.startsWith('zh') ? 'zh-CN' : code.startsWith('en') ? 'en' : '';
-}
-captionMenu.addEventListener('change', () => {
-  const active = captionFiles.find(file => file.srclang === captionMenu.value);
-  for (const track of trailer.textTracks) {
-    if (track.kind === 'subtitles' || track.kind === 'captions') {
-      track.mode = active?.track === track ? 'showing' : 'disabled';
-    }
+function setupCaptions(video, captionMenu) {
+  const captionFiles = [...video.querySelectorAll('track')];
+  function readCaptions() {
+    const selected = Array.from(video.textTracks).find(track => track.mode === 'showing');
+    const code = selected?.language?.toLowerCase() || '';
+    captionMenu.value = code.startsWith('zh') ? 'zh-CN' : code.startsWith('en') ? 'en' : '';
   }
-});
-trailer.textTracks.addEventListener('change', readCaptions);
-for (const track of captionFiles) {
-  track.addEventListener('error', () => {
-    track.track.mode = 'disabled';
-    readCaptions();
-    notify('字幕加载失败，仍可继续播放。', 'Subtitles unavailable. Playback can continue.');
+  captionMenu.addEventListener('change', () => {
+    const active = captionFiles.find(file => file.srclang === captionMenu.value);
+    for (const track of video.textTracks) {
+      if (track.kind === 'subtitles' || track.kind === 'captions') {
+        track.mode = active?.track === track ? 'showing' : 'disabled';
+      }
+    }
   });
+  video.textTracks.addEventListener('change', readCaptions);
+  for (const track of captionFiles) {
+    track.addEventListener('error', () => {
+      track.track.mode = 'disabled';
+      readCaptions();
+      notify('字幕加载失败，仍可继续播放。', 'Subtitles unavailable. Playback can continue.');
+    });
+  }
 }
+setupCaptions(trailer, $('#film-captions'));
+setupCaptions(garageTour, $('#garage-captions'));
 
 
 const reel = $('#reel');
@@ -277,7 +282,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || listening.open) {
     theme.pause();
     return;
   }
@@ -294,10 +299,10 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -322,11 +327,12 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film) {
+    if (dialog === film || dialog === roundhouse) {
+      const video = dialog === film ? trailer : garageTour;
       updateMusic();
       // Browsers that block playback still show native video controls.
-      if (trailer.error) trailer.load();
-      trailer.play().catch(() => {});
+      if (video.error) video.load();
+      video.play().catch(() => {});
     }
   });
 }

@@ -89,6 +89,26 @@ async function desktop() {
   console.log('OK: seven trailer chapters, optional Chinese and English subtitles, pause and seek support');
   await p.click('#film .close');
   await p.waitForFunction(() => document.querySelector('#trailer').paused && !document.querySelector('#theme').paused);
+  await p.click('[data-dialog=roundhouse]');
+  await p.waitForFunction(() => document.querySelector('#garage-tour').currentTime > .15);
+  const tour = p.locator('#garage-tour');
+  assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  assert.ok(await tour.evaluate(v => Math.abs(v.duration - 22) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
+  await tour.evaluate(v => v.pause());
+  for (const lang of languages) {
+    await p.selectOption('#garage-captions', lang);
+    await p.waitForFunction(selected => [...document.querySelector('#garage-tour').textTracks].some(t =>
+      t.language === selected && t.mode === 'showing' && t.cues?.length === 8),lang);
+    const lines = await tour.evaluate(v => [...[...v.textTracks].find(t => t.mode === 'showing').cues]
+      .map(t => ({start:t.startTime, end:t.endTime, text:t.text})));
+    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 22 && (!i || lines[i - 1].end <= c.start)));
+    assert.ok(lines[6].text.includes('25%') && lines[6].text.includes('999') && lines[7].text.includes('651'));
+    assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
+  }
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => document.querySelector('#garage-tour').paused &&
+    document.querySelector('#garage-tour').currentTime < .1 && !document.querySelector('#theme').paused);
+  console.log('OK: 22-second garage tour, both subtitle tracks, isolated audio and Escape');
   await p.click('[data-dialog=listen]');
   await p.waitForFunction(() => document.querySelector('#reel').currentTime > .15);
   assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
@@ -146,6 +166,18 @@ async function gestures() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '03');
   await p.tap('#menu');
   await p.tap('#nav [href="#games"]');
+  await p.tap('[data-dialog=roundhouse]');
+  await p.waitForFunction(() => document.querySelector('#garage-tour').currentTime > .15);
+  await p.setViewportSize({width:568,height:320});
+  await p.selectOption('#garage-captions','zh-CN');
+  await p.waitForFunction(() => document.querySelector('#garage-tour').textTracks[0].mode === 'showing');
+  for (const sel of ['#garage-tour','#garage-captions','#roundhouse .close']) {
+    const box = await p.locator(sel).boundingBox();
+    assert.ok(box && box.x >= -.5 && box.y >= -.5 && box.x + box.width <= 568.5 && box.y + box.height <= 320.5,sel);
+  }
+  await p.tap('#roundhouse .close');
+  await p.waitForFunction(() => document.querySelector('#garage-tour').paused);
+  await p.setViewportSize({width:390,height:844});
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
   await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '车辆一览');

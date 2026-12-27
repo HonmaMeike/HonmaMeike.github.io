@@ -15,6 +15,7 @@
 - [主炮与一键升级实测](https://honmameike.github.io/trials/firepower/)可以切换八款车头、六种预算与两种驾驶方式。对照数据取自 1.2.0 的 192 场固定条件挑战。页面独立加载，不读写存档。
 - [对照 1.0.1 和 1.1.0 的机械与声音](https://honmameike.github.io/trials/compare/)　·　可同步旋转 59 个型号、分段听主炮。对照页单独加载，不写入进度。
 - [听 45 秒游戏音效](https://honmameike.github.io/media/audio/engine-room.mp3)　·　[七页战术与装备图鉴 PDF](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Field-Guide.pdf)　·　[Blender 工程与无损音效](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Workshop.zip)。进入游戏后点「编组 → 检阅」可逐台试射。
+- [22 秒车库实录](https://honmameike.github.io/media/roundhouse.mp4)　·　从编组到一键升级，进入官网「游戏」区点「车库实录」可选中英字幕。
 - [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
 
 ## 站点维护
