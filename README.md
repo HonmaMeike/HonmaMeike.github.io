@@ -4,29 +4,30 @@
 
 [访问官网](https://honmameike.github.io/)　·　[在线试玩](https://honmameike.github.io/play/)　·　[游戏与更新](https://github.com/HonmaMeike/Goyyui)　·　[玩家反馈](https://github.com/HonmaMeike/Goyyui/issues)　·　[隐私政策](https://honmameike.github.io/privacy/)　·　[Privacy](https://honmameike.github.io/privacy/en/)
 
-这里是 HonmaMeike Studio 的官方网站。首发作品《末日列车》是一款 3D 放置塔防游戏。1.6.0「末日狂潮」加入五档怪潮、主动鸣笛和三阶段断轨巨神。车站点「末日狂潮」即可用已有车队出击。40 座车站共有 52 条常规线和 5 条专线。
+这里是 HonmaMeike Studio 的官方网站。首发作品《末日列车》是一款 3D 放置塔防游戏。1.6.1 加入汐月的七节新手实操。点站台底部或战斗左上角的关卡号就能查看首领、试算余血、选择固定难度或逐关前进。五档怪潮也都能直接挑战。
 
 ## 试玩和下载
 
-- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 62.8 MB 的游戏文件。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
+- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 63.6 MB 的游戏文件。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
 - 从车站或巡航右上角的齿轮进入「设置与存档 → 界面配色」。默认珍珠白配日落橙，另有樱花粉配紫晶和瓷白配炭黑，本机保存偏好。
 - [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
-- [安卓并装预览版 1.6.0](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.0/Last-Train-1.6.0-preview.apk)可与 1.5.0 预览版及 1.3.3 正式版并装，使用独立存档。需要接续进度时先在旧版导出完整备份，再手动导入副本。
-- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.0/Last-Train-1.6.0-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
+- [安卓并装预览版 1.6.1](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-preview.apk)可与 1.6.0 预览版及 1.3.3 正式版并装，使用独立存档。需要接续进度时先在旧版导出完整备份，再手动导入副本。
+- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
 - [巨兽拆解图鉴](https://honmameike.github.io/trials/giants/)可旋转六台巨兽、试拆十二处部件、试听吼声与招式。页面提供中英文切换，独立于游戏存档。可直接打开[终末审判者](https://honmameike.github.io/trials/giants/?lang=en#arbiter)的英文图鉴。
 - [主炮与一键升级实测](https://honmameike.github.io/trials/firepower/)可以切换八款车头、六种预算与两种驾驶方式。对照数据取自 1.2.0 的 192 场固定条件挑战。页面独立加载，不读写存档。
 - [对照 1.0.1 和 1.1.0 的机械与声音](https://honmameike.github.io/trials/compare/)　·　可同步旋转 59 个型号、分段听主炮。对照页单独加载，不写入进度。
 - [听 45 秒游戏音效](https://honmameike.github.io/media/audio/engine-room.mp3)　·　[七页战术与装备图鉴 PDF](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Field-Guide.pdf)　·　[Blender 工程与无损音效](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Workshop.zip)。进入游戏后点「编组 → 检阅」可逐台试射。
 - [五境通车路线卡](https://honmameike.github.io/media/first-trips.pdf)含 5 页带书签的手机路线图，可离线查看四程开局、桥头站和各站支援。
 - [五境今昔](https://honmameike.github.io/play/gallery/towns.html)收录五境十幅站镇原画。拖动分界线或按方向键，看看脚手架拆掉后钟楼、工坊和铁路的变化。支持中英文，页面单独加载，约 4.7 MB。
-- [180 张实机图册](https://honmameike.github.io/play/gallery/)分成 18 组，可横滑、按方向键翻页或点按放大。图册是独立网页，约 28.4 MB，打开首页不会预载。
+- [200 张实机图册](https://honmameike.github.io/play/gallery/)分成 20 组，可横滑、按方向键翻页或点按放大。图册是独立网页，约 31.4 MB，打开首页不会预载。
 - [20 秒招募实录](https://honmameike.github.io/media/boarding.mp4)展示列车进站、三档乘客演出和一键排班。选用了一次刚好抽齐三档的实机十连，结果不代表出率。
 - [狂潮速查卡](https://honmameike.github.io/media/tide-guide.pdf)是四页手机 PDF，列出五档威胁、十种怪物的弱点和终结巨神的时机。
+- [44 秒新手实录](https://honmameike.github.io/media/coach.mp4)从升级、发车和开炮讲到预览第 25 关、转战第 2 关。可在[游戏介绍](https://honmameike.github.io/#games)切换中英字幕。
 - [50 秒狂潮实录](https://honmameike.github.io/media/tide.mp4)展示已养成的八节列车、三次鸣笛和核心终结。官网提供中英字幕。也可以单听[28 秒巨神音效](https://honmameike.github.io/media/audio/tide.mp3)。
 - [36 秒护送实录](https://honmameike.github.io/media/revival.mp4)　·　[中英字幕](https://honmameike.github.io/#games)　·　[五境全线图 A3 PDF](https://honmameike.github.io/media/railway.pdf)　·　[1.5.0 更新说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.5.0)
 - [五境回响铁路实录](https://honmameike.github.io/media/meridian.mp4)　·　[1.4.0 说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.4.0-preview.1)
 - [22 秒车库实录](https://honmameike.github.io/media/roundhouse.mp4)　·　从编组到一键升级，进入官网「游戏」区点「车库实录」可选中英字幕。
-- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.6.0 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.6.0)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
+- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.6.1 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.6.1)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
 
 ## 站点维护
 
@@ -55,7 +56,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## 商店和广告资料
 
 - 开发者网站为 `https://honmameike.github.io/`。简体中文隐私政策为 `https://honmameike.github.io/privacy/`，英文为 `https://honmameike.github.io/privacy/en/`。
-- 官网及《末日列车》1.6.0 网页版、安卓预览版和 1.3.3 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
+- 官网及《末日列车》1.6.1 网页版、安卓预览版和 1.3.3 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
 - 尚未声明任何授权广告卖方。启用真实 AdMob 前，在控制台复制该账号提供的完整授权行，保存为站点根目录的 `app-ads.txt`，发布后验证 `https://honmameike.github.io/app-ads.txt` 直接返回 HTTP 200 和纯文本原文。填写开发者网站并在 AdMob 中核对抓取结果。请勿用应用 ID、广告单元 ID 或测试编号替代发布商编号。
 - 正式投放前按实际 SDK、地区和受众复核同意流程、商店数据安全表单和两种语言的隐私政策。
 

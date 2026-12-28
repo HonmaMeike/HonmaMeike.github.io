@@ -120,6 +120,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['coach-welcome','跟汐月出发','First departure'],
+  ['coach-book','实操选课','Choose a lesson'],
+  ['coach-engine','升级车头','Engine upgrade'],
+  ['coach-first-shot','手动开炮','Fire the main gun'],
+  ['coach-jump','自由选关','Choose a stage'],
+  ['coach-arrival','首通记录','First clear'],
   ['tide-railbreaker','断轨巨神','The Railbreaker'],
   ['tide-order','狂潮出击','Evacuation order'],
   ['tide-field','怪物图鉴','Field guide'],
@@ -206,6 +212,8 @@ const sound = $('#sound');
 const film = $('#film');
 const boarding = $('#boarding');
 const boardingTour = $('#boarding-tour');
+const coach = $('#coach');
+const coachTour = $('#coach-tour');
 const tide = $('#tide');
 const tideTour = $('#tide-tour');
 const revival = $('#revival');
@@ -268,6 +276,7 @@ function setupCaptions(video, captionMenu) {
 }
 setupCaptions(trailer, $('#film-captions'));
 setupCaptions(boardingTour, $('#boarding-captions'));
+setupCaptions(coachTour, $('#coach-captions'));
 setupCaptions(tideTour, $('#tide-captions'));
 setupCaptions(railTour, $('#rail-captions'));
 setupCaptions(garageTour, $('#garage-captions'));
@@ -318,7 +327,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || roundhouse.open || tide.open || revival.open || boarding.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || coach.open || tide.open || revival.open || boarding.open || listening.open) {
     theme.pause();
     return;
   }
@@ -335,10 +344,10 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); garageTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -363,7 +372,7 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film || dialog === roundhouse || dialog === tide || dialog === revival || dialog === boarding) {
+    if (dialog === film || dialog === roundhouse || dialog === coach || dialog === tide || dialog === revival || dialog === boarding) {
       const video = dialog.querySelector('video');
       updateMusic();
       // Browsers that block playback still show native video controls.

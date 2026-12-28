@@ -44,7 +44,7 @@ async function desktop() {
   assert(await p.locator('a[href="media/first-trips.pdf"]').isVisible());
   assert.equal(await p.locator('a[href="media/railway.pdf"]').count(),1);
   assert.equal(await p.locator('#download[open] .downloads a').count(), 4);
-  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.6.0-Play.zip','Last-Train-1.6.0-preview.apk']) {
+  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-preview.apk']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -97,6 +97,26 @@ async function desktop() {
   console.log('OK: seven trailer chapters, optional Chinese and English subtitles, pause and seek support');
   await p.click('#film .close');
   await p.waitForFunction(() => document.querySelector('#trailer').paused && !document.querySelector('#theme').paused);
+  await p.click('[data-dialog=coach]');
+  await p.waitForFunction(() => document.querySelector('#coach-tour').currentTime > .15);
+  const coachMovie = p.locator('#coach-tour');
+  assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
+  assert.ok(await coachMovie.evaluate(v => Math.abs(v.duration - 44) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
+  await coachMovie.evaluate(v => v.pause());
+  for (const lang of languages) {
+    await p.selectOption('#coach-captions', lang);
+    await p.waitForFunction(selected => [...document.querySelector('#coach-tour').textTracks].some(t =>
+      t.language === selected && t.mode === 'showing' && t.cues?.length === 16),lang);
+    const lines = await coachMovie.evaluate(v => [...[...v.textTracks].find(t => t.mode === 'showing').cues]
+      .map(t => ({start:t.startTime, end:t.endTime, text:t.text})));
+    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 44 && (!i || lines[i - 1].end <= c.start)));
+    assert.ok(lines[2].text.includes('120') && lines[6].text.includes('Q') && lines[9].text.includes('25') && lines[10].text.includes('2') && lines[15].text.includes('3'));
+    assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
+  }
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => document.querySelector('#coach-tour').paused &&
+    document.querySelector('#coach-tour').currentTime < .1 && !document.querySelector('#theme').paused);
+  console.log('OK: 44-second first departure, both subtitle tracks, isolated audio and Escape');
   await p.click('[data-dialog=tide]');
   await p.waitForFunction(() => document.querySelector('#tide-tour').currentTime > .15);
   const tideMovie = p.locator('#tide-tour');
@@ -193,8 +213,8 @@ async function desktop() {
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'The Railbreaker');
-  for (const title of ['Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
+  assert.equal(await p.locator('#viewer .caption').textContent(),'First departure');
+  for (const title of ['Choose a lesson', 'Engine upgrade', 'Fire the main gun', 'Choose a stage', 'First clear', 'The Railbreaker', 'Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#viewer .caption').textContent(),title);
     await p.locator('#viewer .game-shot').evaluate(el => el.decode());
@@ -234,6 +254,17 @@ async function gestures() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '03');
   await p.tap('#menu');
   await p.tap('#nav [href="#games"]');
+  await p.tap('[data-dialog=coach]');
+  await p.waitForFunction(() => document.querySelector('#coach-tour').currentTime > .15);
+  await p.setViewportSize({width:568,height:320});
+  await p.selectOption('#coach-captions','zh-CN');
+  await p.waitForFunction(() => document.querySelector('#coach-tour').textTracks[0].mode === 'showing');
+  for (const sel of ['#coach-tour','#coach-captions','#coach .close']) {
+    const box = await p.locator(sel).boundingBox();
+    assert.ok(box && box.x >= -.5 && box.y >= -.5 && box.x + box.width <= 568.5 && box.y + box.height <= 320.5,sel);
+  }
+  await p.tap('#coach .close');
+  await p.waitForFunction(() => document.querySelector('#coach-tour').paused);
   await p.tap('[data-dialog=tide]');
   await p.waitForFunction(() => document.querySelector('#tide-tour').currentTime > .15);
   await p.setViewportSize({width:568,height:320});
@@ -283,7 +314,7 @@ async function gestures() {
   await p.setViewportSize({width:390,height:844});
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '狂潮出击');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '实操选课');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -291,13 +322,23 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '怪物图鉴');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '升级车头');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
   await game.waitForSelector('[data-ui=arena]', {timeout:60000});
   await p.context().setOffline(true);
   game.setDefaultTimeout(45000);
+  await game.tap('[data-guide-act="menu"]');
+  assert.equal(await game.locator('.coachList button').count(),7);
+  await game.tap('[data-ui="lesson-route"]');
+  await game.tap('[data-guide-act="skip"]');
+  await game.tap('[data-ui="stages"]');
+  await game.locator('#fRoute').fill('25');
+  await game.locator('.vBoss').filter({hasText:'首领'}).waitFor();
+  assert.ok(await game.locator('[data-f="pioneer"]').isEnabled());
+  await game.tap('.fDialogTop [data-f="close"]');
+  assert.match(await game.locator('[data-ui="stages"]').getAttribute('aria-label'),/第 1 关 · 最高通关 0/);
   await game.tap('.st-controls [data-ui="st-work"]');
   await game.tap('[data-ui=rapid]');
   await game.tap('[data-ui=rapid-bank2]');
@@ -327,15 +368,15 @@ async function gallery() {
     await g.waitForLoadState('load');
     assert.equal(g.url(),new URL('play/gallery/',base).href);
     await context.setOffline(true);
-    assert.equal(await g.locator('#count').innerText(),'180');
+    assert.equal(await g.locator('#count').innerText(),'200');
     const tabs = g.locator('nav button');
-    assert.equal(await tabs.count(),18);
+    assert.equal(await tabs.count(),20);
     let n=0;
-    for (let i=0;i<18;i++) {
+    for (let i=0;i<20;i++) {
       await tabs.nth(i).tap();
       n+=await g.locator('article button').count();
     }
-    assert.equal(n,180);
+    assert.equal(n,200);
     await g.locator('article button').first().tap();
     const title=g.locator('dialog[open] strong');
     const first=await title.innerText();
@@ -520,7 +561,7 @@ try {
   await compare();
   console.log('OK: comparison link, touch controls and offline sound');
   await gallery();
-  console.log('OK: separate 180-screen album, 18 sections, offline zoom and five station comparisons');
+  console.log('OK: separate 200-screen album, 20 sections, offline zoom and five station comparisons');
   await layout();
   assert.deepEqual(errors,[]);
 } finally {

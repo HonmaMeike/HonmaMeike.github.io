@@ -484,8 +484,8 @@ html[lang=en] .feature-text { padding:0 }
 
 /* Keep chapter and subtitle selection available when a mobile player
    collapses its own controls. */
-:is(#film,#roundhouse,#tide,#revival,#boarding) .close { width:44px; height:44px }
-:is(#trailer,#garage-tour,#tide-tour,#rail-tour,#boarding-tour) { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
+:is(#film,#roundhouse,#coach,#tide,#revival,#boarding) .close { width:44px; height:44px }
+:is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
 .film-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px }
 .film-tools select {
   font:600 14px var(--body); padding:0 10px; min-height:44px; min-width:0; max-width:100%;
@@ -502,12 +502,12 @@ html[lang=en] .feature-text { padding:0 }
 }
 @media (max-width:455px) {
   .film-tools .fallback { justify-content:center; width:100% }
-  :is(#trailer,#garage-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 176px) }
+  :is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 176px) }
 }
 @media (max-height:600px) and (min-aspect-ratio:6/5) {
-  :is(#film,#roundhouse,#tide,#revival,#boarding) { padding-right:50px; width:min(96vw,151svh + 50px) }
-  :is(#film,#roundhouse,#tide,#revival,#boarding) .close { right:0 }
-  :is(#trailer,#garage-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 78px) }
+  :is(#film,#roundhouse,#coach,#tide,#revival,#boarding) { padding-right:50px; width:min(96vw,151svh + 50px) }
+  :is(#film,#roundhouse,#coach,#tide,#revival,#boarding) .close { right:0 }
+  :is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 78px) }
   .film-tools { margin-top:6px }
   .film-tools .fallback { width:auto }
   .film-tools select { font-size:13px; padding-inline:5px }

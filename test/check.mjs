@@ -52,12 +52,12 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-const preview = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.0/';
-for (const asset of ['Last-Train-1.6.0-preview.apk','Last-Train-1.6.0-Play.zip','Last-Train-1.6.0-SHA256SUMS.txt']) {
+const preview = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/';
+for (const asset of ['Last-Train-1.6.1-preview.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-SHA256SUMS.txt']) {
   assert.ok(index.includes('href="' + preview + asset + '"'), 'Missing web or parallel build ' + asset);
 }
-assert.ok(!index.includes('Last-Train-1.6.0.apk'));
-for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.6.0'));
+assert.ok(!index.includes('Last-Train-1.6.1.apk'));
+for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.6.1'));
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
@@ -77,8 +77,8 @@ assert.equal(digest('trials/giants/index.html'),'2bfc74b10f63439b2049bd1873107fc
 assert.match(read('play/gallery/index.html'), /href="towns\.html"/);
 assert.equal(digest('play/gallery/towns.html'),'2399379521104f03b9b525dbf1a4585980e908e3c3f45462321f844780bae398');
 assert.doesNotMatch(read('play/gallery/towns.html'), /\b(?:localStorage|sessionStorage|indexedDB|fetch)\b|<script\s+src=|<iframe\b/);
-assert.equal(digest('play/gallery/index.html'),'bc8aa35478b4747f9aeed94e2cbc84bbd3072e13a7b3bb801d28a2bd928b07df');
-assert.equal(digest('play/index.html'),'b31445a7c0b373bda34059f39f2a1c7062a6ec270a475e26598cb455ad24dbaf');
+assert.equal(digest('play/gallery/index.html'),'ebed11a41f1ad43c6c1d0f84035a29a8d1f0f066a45addb5ac6d67077f876952');
+assert.equal(digest('play/index.html'),'b16ffbce236b15fd7ad68b8abd9e9bb81478ea38c9478ded0b2a9e9b0046f5c1');
 assert.ok(index.includes('href="trials/firepower/"'));
 const report = read('trials/firepower/index.html');
 assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
@@ -87,10 +87,13 @@ assert.equal(digest('trials/compare/index.html'),'9e701108a0425e034e7682b8fe5161
 assert.equal(digest('media/audio/engine-room.mp3'),'42809331dd8d4f4975a8cba632e026a5a9371f9851c119272d1188a20cadd194');
 assert.deepEqual([...index.matchAll(/data-cue="([.\d]+)"/g)].map(m=>Number(m[1])),[0,5,8,11,14,17,20,23,26,29,39,43.2]);
 assert.equal(digest('media/first-trips.pdf'),'82bb2c740128e4eb5bea175c6853fc606da3c44693af372158b77bd307b2dbb1');
-assert.equal(digest('media/tide-guide.pdf'),'94b0348847d95c86cc5d540d15b2334d15f398abecd3c0ebe34c3b38783642e7');
+assert.equal(digest('media/tide-guide.pdf'),'ecd6d6d944403d52b3dbb8d312acbaef73baae76b2c78d2ba17264569291e6a6');
 assert.equal(digest('media/railway.pdf'),'4d9ac07843e3895bbc06fc55bd23d2d52697b08b9e086a0d5a4b7ccd31e35c1a');
 assert.equal(digest('media/boarding.mp4'),'c7c2e791d52a7f4c8b07cc123288fc015f0853a6f22ea5f616994eaafceae061');
 assert.equal(digest('media/audio/tide.mp3'),'8f2a2a84c912fb661a27e8c25c72374e55a2db1705aba3ef644501ad61da852f');
+assert.equal(digest('media/coach.mp4'),'9a42a73ec48bef6f3577513d4f634595d77591682ade69919a9c88d3502e8123');
+assert.equal(digest('media/coach-zh.vtt'),'7756c739f7c714c30143a96e02240f5317407c9617f4ef4252bdcf5cea699f6e');
+assert.equal(digest('media/coach-en.vtt'),'9138e9eb47b3a8ebace459a4a33ca215a8afe3eaa89c960499045f198cf3ca39');
 assert.equal(digest('media/tide.mp4'),'831e38ef881f21e6c2c489b9e6bdfd797b878d0870cdf6661645d1b6af9ee03d');
 assert.equal(digest('media/revival.mp4'),'878ac60addfba339e9786b46f8784a1f4424751c029dd524db12920f4db664aa');
 assert.equal(digest('media/meridian.mp4'),'bb5d6ead1aa6e5aae3e728a0d7a64f2324aa179aea0ad7e53eea007c3b0113ce');
