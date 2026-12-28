@@ -21,10 +21,15 @@ if(game<0){
  const g=games[0],box=$('#download .downloads')
  if(box){
  const play=$('[data-play]',box)
+ const icon=name=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS(svg.namespaceURI,'use');svg.classList.add('icon');svg.setAttribute('aria-hidden','true');use.setAttribute('href','icons/ui.svg#'+name);svg.append(use);return svg}
  all('a:not([data-play])',box).forEach(n=>n.remove())
  $('#download .dialog-links a[href*="SHA256"]')?.remove()
- g.links.forEach(l=>{const a=link(l);a.textContent='';const span=make('span','');span.append(make('strong','',tr(l.label)),make('small','',g.version+' · '+new URL(l.url).hostname));a.append(span);box.insertBefore(a,play)})
- text($('strong',play),(en?'Browser':'在线试玩')+' · '+g.version)
+ g.links.forEach(l=>{const a=link(l);a.textContent='';const span=make('span','');span.append(make('strong','',tr(l.label)),make('small','',g.version+' · '+new URL(l.url).hostname));const path=new URL(l.url).pathname.toLowerCase()
+ const kind=path.endsWith('.apk')?'android':path.endsWith('.txt')?'shield':'monitor'
+ const desc=path.endsWith('.apk')?'APK':path.endsWith('.zip')?'ZIP':path.endsWith('.txt')?'TXT':''
+ if(desc)$('small',span).textContent=desc+' · '+$('small',span).textContent
+ a.append(icon(kind),span,icon('download'));box.insertBefore(a,play)})
+ text(play?.querySelector('strong'),(en?'Browser':'在线试玩')+' · '+g.version)
  all('[data-dialog="download"]').forEach(a=>a.href='#download')
  const note=$('p.note');if(note)text(note,note.textContent.replace('1.6.1',()=>g.version))
  }
@@ -48,7 +53,7 @@ if(list.length){
  if(game<0){const hero=$('.portfolio-top');if(hero){const top=make('a','hm-alert hm-generated');top.href='#news';top.append(make('b','',en?'Latest notice':'最新公告'),make('span','',list[0].title));hero.after(top)}}
 }
 }
-fetch('https://honmameike-releases.lusunyy.chatgpt.site/releases.json',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(d=>{
+fetch('https://honmameike-releases.lusunyy.chatgpt.site/releases.json',{credentials:'omit',cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined}).then(r=>r.json()).then(d=>{
  if(d.games.length!==6||!d.games.every(g=>g.links.every(l=>new URL(l.url).protocol==='https:')))throw Error()
  render(d);new MutationObserver(()=>render(d)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 }).catch(()=>console.warn('Release feed unavailable. Using bundled content.'))
