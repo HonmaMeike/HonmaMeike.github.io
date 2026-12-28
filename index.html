@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101520">
   <title>HonmaMeike Studio 官方网站 · 末日列车</title>
-  <meta name="description" content="HonmaMeike Studio 独立游戏工作室。试玩 3D 放置塔防游戏《末日列车》，观看实机预告，下载安卓正式版与离线网页版。">
+  <meta name="description" content="HonmaMeike Studio 独立游戏工作室。探索末日列车、末世坚守者：灰烬防线、AI乐园、落日狂飙、万法归一、微光远征六款作品，体验已开放的公开试玩。">
   <link rel="canonical" href="https://honmameike.github.io/">
   <link rel="icon" href="icons/mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/touch.png">
@@ -21,6 +21,40 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="studio.css">
   <script defer src="site.js"></script>
+<style id="studio-portfolio-style">
+/* Independent portfolio panel. Existing feature, dialogue, player and download paths stay intact. */
+.portfolio{margin:0 0 clamp(48px,6vw,100px);color:var(--paper)}
+.portfolio-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 26px}
+.portfolio-eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--amber);margin:0 0 8px!important}
+.portfolio-top h3,.portfolio-feature-heading h3{font-size:clamp(24px,2.6vw,40px);line-height:1.3;margin:0 0 .5rem;letter-spacing:-.025em}
+.portfolio-top p:not(.portfolio-eyebrow){color:var(--muted);font-size:14px;max-width:52ch}
+.portfolio-total{font-size:44px;line-height:1;white-space:nowrap;color:#e9e4dc;font-weight:750;letter-spacing:-.06em}
+.portfolio-total span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,23px)}
+.portfolio-card{position:relative;min-width:0;display:flex;flex-direction:column;border:1px solid var(--hairline);background:var(--panel);border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
+.portfolio-card:hover{border-color:var(--game-accent);transform:translateY(-2px)}
+.portfolio-visual{position:relative;isolation:isolate;overflow:hidden;min-height:126px;display:grid;place-items:center;color:var(--game-accent);background:#151f2a;border-bottom:1px solid var(--hairline)}
+.portfolio-visual::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 31px,#bfcfe00b 31px 32px),repeating-linear-gradient(0deg,transparent 0 31px,#bfcfe00b 31px 32px);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.portfolio-visual[data-featured]{background:linear-gradient(90deg,#101923ee,#10192380),url('media/scene/spark-thumb.webp') center/cover}
+.portfolio-visual svg{width:clamp(58px,6vw,88px);height:auto;opacity:.92}
+.portfolio-number{position:absolute;top:10px;left:14px;font-size:10px;color:#b4bfc8;letter-spacing:.13em}
+.portfolio-status{position:absolute;right:12px;bottom:10px;font-size:11px;font-weight:700;background:#101720;border:1px solid currentColor;border-radius:3px;padding:2px 8px;color:var(--game-accent)}
+.portfolio-info{display:flex;flex-direction:column;flex:1;gap:9px;padding:clamp(15px,1.6vw,24px)}
+.portfolio-info h4{font-size:clamp(18px,1.5vw,24px);font-weight:800;line-height:1.35;color:var(--paper);margin:0}
+.portfolio-genre{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--game-accent)}
+.portfolio-description{font-size:14px;line-height:1.65;color:#bdc6d0;margin-bottom:6px!important;flex:1}
+.portfolio-meta{display:flex;flex-wrap:wrap;gap:7px;font-size:11px;line-height:1.5;color:var(--muted);margin-top:auto}
+.portfolio-meta span{border:1px solid var(--hairline);padding:4px 7px;border-radius:2px;max-width:100%}
+.portfolio-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.portfolio-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;color:#121820;background:var(--game-accent);font-size:13px;font-weight:750;padding:10px 12px;border-radius:3px}
+.portfolio-link:hover{filter:brightness(1.12)}
+.portfolio-secondary{border:1px solid var(--hairline);color:var(--paper);background:transparent}
+.portfolio-unavailable{color:var(--muted);font-size:12px;margin-top:10px!important;border-top:1px solid var(--hairline);padding-top:10px}
+.portfolio-feature-heading{margin:0 0 24px;scroll-margin-top:18px}
+@media(max-width:1000px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.portfolio-grid{grid-template-columns:minmax(0,1fr)}.portfolio-top{align-items:flex-start}.portfolio-total{font-size:32px}.portfolio-total span{display:none}.portfolio-info{padding:18px}.portfolio-visual{min-height:112px}}
+@media(prefers-reduced-motion:reduce){.portfolio-card{transition:none}.portfolio-card:hover{transform:none}}
+</style>
 </head>
 <body>
 <a href="#games" class="skip" data-en="Skip to game">跳到游戏介绍</a>
@@ -98,6 +132,56 @@
         <h2 id="game-heading" data-en="Games">游戏作品</h2>
         <span class="kicker" aria-hidden="true">GAMES</span>
       </div>
+      <!-- STUDIO PORTFOLIO: six selected games; keep independent of Last Train release markup. -->
+      <div class="portfolio" aria-labelledby="portfolio-heading">
+        <div class="portfolio-top"><div><p class="portfolio-eyebrow">HONMAMEIKE / PORTFOLIO</p><h3 data-en="Six games, six worlds">六款作品，六种世界</h3><p data-en="Explore the studio’s games. Public downloads are shown only when available.">探索工作室的原创游戏。仅已开放公开试玩的作品提供访问入口。</p></div><span class="portfolio-total" aria-label="6 games">06<span> / GAMES</span></span></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card" id="studio-last-train" style="--game-accent:#edb17a">
+            <div class="portfolio-visual" data-featured="true"><span class="portfolio-number">01 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7h26l5 12v14H6V19l5-12Zm1 26-5 9m29-9 5 9M6 21h36M14 15h20M14 28h3m14 0h3"/></svg><span class="portfolio-status" data-en="Released">已发布</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Idle tower defense">末日放置塔防</p><h4 data-en="Last Train">末日列车</h4><p class="portfolio-description" data-en="Build a mobile stronghold, protect your passengers and travel from station to station.">在荒原上经营移动基地，守护乘客，强化车厢，穿越一座座车站。</p>
+              <div class="portfolio-meta"><span data-en="Web 1.6.1">网页版 1.6.1</span><span data-en="Public web demo">网页公开试玩</span></div>
+              <div class="portfolio-actions"><a class="portfolio-link" href="play/" target="_blank" rel="noopener" data-play><span data-en="Play online">在线试玩</span> <span aria-hidden="true">↗</span></a><a class="portfolio-link portfolio-secondary" href="#last-train-feature"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↓</span></a></div>
+            </div>
+          </article>
+          <article class="portfolio-card" id="studio-ashline" style="--game-accent:#b9c8a3">
+            <div class="portfolio-visual"><span class="portfolio-number">02 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 42 12v13c0 10-8 15-18 19C14 40 6 35 6 25V12L24 5Zm0 8 10 4v8c0 5-4 9-10 12-6-3-10-7-10-12v-8l10-4Z"/><path d="M19 25h10m-5-5v10"/></svg><span class="portfolio-status" data-en="In development">开发中</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Real-time strategy">纯即时策略 RTS</p><h4 data-en="Doomsday Defender: Ashline">末世坚守者：灰烬防线</h4><p class="portfolio-description" data-en="Build a base, manage resources and command units in a changing post-apocalyptic battlefield.">在灾后的城镇中建设基地、调配资源、指挥单位，体验连续变化的战局和自选地图遭遇战。</p>
+              <div class="portfolio-meta"><span data-en="R0.1 development test">R0.1 开发测试</span><span data-en="Windows">Windows</span></div>
+              <p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+            </div>
+          </article>
+          <article class="portfolio-card" id="studio-ai-park" style="--game-accent:#91c5b0">
+            <div class="portfolio-visual"><span class="portfolio-number">03 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 38C15 32 18 20 22 11c5 8 9 11 14 12 4-4 5-9 7-15m-6 3 6-3 2 6M7 42h35M11 35v7m21-10v10"/><circle cx="9" cy="12" r="4"/><path d="M24 9v23"/></svg><span class="portfolio-status" data-en="In development">开发中</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="AI ecosystem sandbox">生态模拟 · AI沙盒</p><h4 data-en="AI Park">AI乐园</h4><p class="portfolio-description" data-en="Observe independent inhabitants surviving, exploring and creating in a living ecosystem.">观察独立居民在山林、河谷和野生动物构成的世界中生存、探索与创造。</p>
+              <div class="portfolio-meta"><span data-en="0.10.0 baseline">0.10.0 基础版</span><span data-en="Windows test build">Windows 开发试玩</span></div>
+              <p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+            </div>
+          </article>
+          <article class="portfolio-card" id="studio-sunset-drive" style="--game-accent:#d6a77c">
+            <div class="portfolio-visual"><span class="portfolio-number">04 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 29l4-11h26l4 11v10H7V29Zm4 0h26M13 34h5m12 0h5M10 39v4m28-4v4M5 13h38M12 9h24"/><path d="M3 24h5m32 0h5"/></svg><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="3D open-world driving">3D 开放世界 · 驾驶</p><h4 data-en="Sunset Drive">落日狂飙</h4><p class="portfolio-description" data-en="Roam a coastal city, drive different vehicles, explore its streets and take on jobs.">漫游日落湾，驾驶不同车辆、探索城市、接受委托，体验昼夜与动态街道。</p>
+              <div class="portfolio-meta"><span data-en="R3.3 development build">R3.3 开发版</span><span data-en="Web · Windows · Android">网页 · Windows · 安卓</span></div>
+              <p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+            </div>
+          </article>
+          <article class="portfolio-card" id="studio-wanfa" style="--game-accent:#b8cda1">
+            <div class="portfolio-visual"><span class="portfolio-number">05 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 36 15 18l8 11 10-18 11 25H4Zm0 5h40M24 15V6m-4 4 4-4 4 4"/><circle cx="37" cy="8" r="4"/></svg><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="2.5D cultivation sandbox">2.5D 开放世界修仙</p><h4 data-en="All Methods Converge">万法归一</h4><p class="portfolio-description" data-en="Begin as a mortal, explore the mountains and waters, gather materials and seek your own path.">从凡人入世，游历山河，采集灵材、选择功法、寻找机缘，与一个独立运作的世界相遇。</p>
+              <div class="portfolio-meta"><span data-en="0.6.82 development demo">0.6.82 开发试玩</span><span data-en="Offline web">离线网页</span></div>
+              <p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+            </div>
+          </article>
+          <article class="portfolio-card" id="studio-microglow" style="--game-accent:#c1b6d9">
+            <div class="portfolio-visual"><span class="portfolio-number">06 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 4 4.7 13.3L42 22l-13.3 4.7L24 40l-4.7-13.3L6 22l13.3-4.7L24 4Zm14 29 3 5 5 3-5 2-3 5-2-5-5-2 5-3 2-5Z"/></svg><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Character progression RPG">二次元角色养成 · 冒险</p><h4 data-en="Microglow Expedition">微光远征</h4><p class="portfolio-description" data-en="Recruit a unique crew, develop their skills, equip and customize them for a voyage among the stars.">招募个性迥异的队员，培养专属技能、搭配装备与时装，组建远征队探索星海。</p>
+              <div class="portfolio-meta"><span data-en="0.10.0 Starry Cloudsea">0.10.0 云海群星</span><span data-en="Web · Android preview">网页 · 安卓试玩</span></div>
+              <p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="portfolio-feature-heading" id="last-train-feature"><p class="portfolio-eyebrow">FEATURED RELEASE / 01</p><h3 data-en="Featured: Last Train">重点作品 · 末日列车</h3></div>
+      <!-- END STUDIO PORTFOLIO -->
       <div class="feature">
         <div class="feature-text">
           <div class="game-identity">
