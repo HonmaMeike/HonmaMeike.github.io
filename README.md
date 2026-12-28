@@ -10,8 +10,8 @@
 
 - [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次打开会加载约 63.6 MB 的游戏文件。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
 - 从车站或巡航右上角的齿轮进入「设置与存档 → 界面配色」。默认珍珠白配日落橙，另有樱花粉配紫晶和瓷白配炭黑，本机保存偏好。
-- [Android 正式版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3.apk)支持 Android 8 及以上版本。请更新系统 WebView，覆盖安装前先完整备份。
-- [安卓并装预览版 1.6.1](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-preview.apk)可与 1.6.0 预览版及 1.3.3 正式版并装，使用独立存档。需要接续进度时先在旧版导出完整备份，再手动导入副本。
+- [Android 正式版 1.6.1](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Android.apk) 需要 Android 8 及以上版本。首次切换签名须先备份。[存档迁移指南](https://github.com/HonmaMeike/Goyyui/blob/main/docs/ANDROID.md) · [完整校验表](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Full-SHA256SUMS.txt)
+- [安卓并装预览版 1.6.1](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-preview.apk) 使用独立存档。旧正式版玩家可先在这里导入完整备份、重开并核对进度，再移除旧正式版并安装新包。预览版玩家可直接并装正式版。
 - [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
 - [巨兽拆解图鉴](https://honmameike.github.io/trials/giants/)可旋转六台巨兽、试拆十二处部件、试听吼声与招式。页面提供中英文切换，独立于游戏存档。可直接打开[终末审判者](https://honmameike.github.io/trials/giants/?lang=en#arbiter)的英文图鉴。
 - [主炮与一键升级实测](https://honmameike.github.io/trials/firepower/)可以切换八款车头、六种预算与两种驾驶方式。对照数据取自 1.2.0 的 192 场固定条件挑战。页面独立加载，不读写存档。
@@ -56,7 +56,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## 商店和广告资料
 
 - 开发者网站为 `https://honmameike.github.io/`。简体中文隐私政策为 `https://honmameike.github.io/privacy/`，英文为 `https://honmameike.github.io/privacy/en/`。
-- 官网及《末日列车》1.6.1 网页版、安卓预览版和 1.3.3 正式版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
+- 官网及《末日列车》1.6.1 网页版、安卓正式版和并装预览版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
 - 尚未声明任何授权广告卖方。启用真实 AdMob 前，在控制台复制该账号提供的完整授权行，保存为站点根目录的 `app-ads.txt`，发布后验证 `https://honmameike.github.io/app-ads.txt` 直接返回 HTTP 200 和纯文本原文。填写开发者网站并在 AdMob 中核对抓取结果。请勿用应用 ID、广告单元 ID 或测试编号替代发布商编号。
 - 正式投放前按实际 SDK、地区和受众复核同意流程、商店数据安全表单和两种语言的隐私政策。
 

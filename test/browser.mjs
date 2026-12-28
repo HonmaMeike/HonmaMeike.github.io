@@ -44,7 +44,10 @@ async function desktop() {
   assert(await p.locator('a[href="media/first-trips.pdf"]').isVisible());
   assert.equal(await p.locator('a[href="media/railway.pdf"]').count(),1);
   assert.equal(await p.locator('#download[open] .downloads a').count(), 4);
-  for (const name of ['Last-Train-1.3.3.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-preview.apk']) {
+  assert.match(await p.locator('#download .panel').innerText(), /完整备份|full backup/);
+  assert.match(await p.locator('#download .downloads a').first().getAttribute('href'), /1\.6\.1-Android\.apk$/);
+  assert.ok(await p.locator('#download a[href$="/docs/ANDROID.md"]').isVisible());
+  for (const name of ['Last-Train-1.6.1-Android.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-preview.apk']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');

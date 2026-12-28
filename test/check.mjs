@@ -4,7 +4,6 @@ import { readFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const origin = 'https://honmameike.github.io';
-const stable = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/';
 const read = path => readFileSync(path, 'utf8');
 const check = path => assert.ok(statSync(path).size, path + ' should not be empty');
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -52,18 +51,18 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-const preview = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/';
-for (const asset of ['Last-Train-1.6.1-preview.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-SHA256SUMS.txt']) {
-  assert.ok(index.includes('href="' + preview + asset + '"'), 'Missing web or parallel build ' + asset);
+const release = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/';
+for (const asset of ['Last-Train-1.6.1-Android.apk','Last-Train-1.6.1-preview.apk','Last-Train-1.6.1-Play.zip','Last-Train-1.6.1-Full-SHA256SUMS.txt']) {
+  assert.ok(index.includes('href="' + release + asset + '"'), 'Missing 1.6.1 release asset ' + asset);
 }
 assert.ok(!index.includes('Last-Train-1.6.1.apk'));
 for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.6.1'));
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
-for (const asset of ['Last-Train-1.3.3.apk','Last-Train-1.3.3-SHA256SUMS.txt']) {
-  assert.ok(index.includes('href="' + stable + asset + '"'), 'Missing stable asset ' + asset);
-}
+assert.ok(!index.includes('Last-Train-1.3.3.apk'));
+assert.ok(index.includes('href="https://github.com/HonmaMeike/Goyyui/blob/main/docs/ANDROID.md"'));
+assert.ok(index.includes('签名') && index.includes('signing key'));
 for (const file of ['Engine-Room.mp3']) {
   assert.ok(index.includes('Last-Train-1.1.0-' + file), 'Missing 1.1.0 asset ' + file);
 }

@@ -134,7 +134,7 @@
       </div>
       <!-- STUDIO PORTFOLIO: six selected games; keep independent of Last Train release markup. -->
       <div class="portfolio" aria-labelledby="portfolio-heading">
-        <div class="portfolio-top"><div><p class="portfolio-eyebrow">HONMAMEIKE / PORTFOLIO</p><h3 data-en="Six games, six worlds">六款作品，六种世界</h3><p data-en="Explore the studio’s games. Public downloads are shown only when available.">探索工作室的原创游戏。仅已开放公开试玩的作品提供访问入口。</p></div><span class="portfolio-total" aria-label="6 games">06<span> / GAMES</span></span></div>
+        <div class="portfolio-top"><div><p class="portfolio-eyebrow">HONMAMEIKE / PORTFOLIO</p><h3 id="portfolio-heading" data-en="Six games, six worlds">六款作品，六种世界</h3><p data-en="Explore the studio’s games. Public downloads are shown only when available.">探索工作室的原创游戏。仅已开放公开试玩的作品提供访问入口。</p></div><span class="portfolio-total" aria-label="6 games">06<span> / GAMES</span></span></div>
         <div class="portfolio-grid">
           <article class="portfolio-card" id="studio-last-train" style="--game-accent:#edb17a">
             <div class="portfolio-visual" data-featured="true"><span class="portfolio-number">01 / HM</span><svg viewBox="0 0 48 48" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7h26l5 12v14H6V19l5-12Zm1 26-5 9m29-9 5 9M6 21h36M14 15h20M14 28h3m14 0h3"/></svg><span class="portfolio-status" data-en="Released">已发布</span></div>
@@ -335,28 +335,29 @@
   <div class="panel">
     <div class="mini-title" data-en="Last Train · Chinese">末日列车 · 中文版</div>
     <h2 id="download-title" data-en="Choose a platform">选择平台</h2>
+    <p data-en="On 1.3.3 or earlier? The signing key has changed. Export a full backup and check it in the separate preview before removing your old app.">从 1.3.3 或更早的正式版换过来？本次更换了签名。先导出完整备份，用并装预览版确认进度，再卸载旧正式版。</p>
     <div class="downloads">
+      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Android.apk">
+        <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#android"/></svg> <span><strong data-en="Android · 1.6.1 stable">安卓正式版 · 1.6.1</strong>
+        <small data-en="APK · 46.6 MB · Android 8 or later">APK · 46.6 MB · 安卓 8 及以上</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg>
+      </a>
       <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Play.zip">
         <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#monitor"/></svg> <span><strong data-en="Offline web · 1.6.1">离线网页版 · 1.6.1</strong>
         <small data-en="ZIP · 63.3 MB · Unzip and open Rail.html">ZIP · 63.3 MB · 解压后打开 Rail.html</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg>
       </a>
       <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-preview.apk">
-        <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#android"/></svg> <span><strong data-en="Android · 1.6.1 preview">安卓并装预览 · 1.6.1</strong>
-        <small data-en="APK · Android 8+ · Separate save">APK · 安卓 8 及以上 · 独立存档</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg>
-      </a>
-      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3.apk">
-        <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#android"/></svg> <span><strong data-en="Android · 1.3.3 stable">安卓正式版 · 1.3.3</strong>
-        <small data-en="APK · 33.7 MB · Android 8 or later">APK · 33.7 MB · Android 8 及以上</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#android"/></svg> <span><strong data-en="Android preview · 1.6.1">安卓并装预览 · 1.6.1</strong>
+        <small data-en="APK · Separate save · Import helper">APK · 独立存档 · 可用于迁移</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg>
       </a>
       <a href="play/" target="_blank" rel="noopener" data-play>
         <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#game"/></svg> <span><strong data-en="Browser · 1.6.1">在线试玩 · 1.6.1</strong>
         <small data-en="Chinese · WebGL 2 · Saves on this device">免安装 · WebGL 2 · 本机存档</small></span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg>
       </a>
     </div>
-    <p data-en="Install 1.6.1 alongside 1.6.0 and the stable app. Import a copy of your old full backup. Keep the original, as 1.6.0 cannot read new saves. All builds here are in Chinese and ad-free.">1.6.1 预览版可与 1.6.0 预览版和正式版并装，存档独立。请从旧版导出完整备份，再到新版导入副本。保留原件，新存档无法导回 1.6.0。以上均为中文无广告版本。</p>
+    <p data-en="Already using a preview? Keep it installed. Import a copy of your backup in the stable app and check your train. All editions are in Chinese and ad-free.">正在玩预览版？可以保留它，直接安装正式版，再从车站「行车日志」导入备份副本。所有版本均为中文，无广告。</p>
     <div class="dialog-links">
-      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-SHA256SUMS.txt"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#shield"/></svg> <span data-en="1.6.1 SHA-256">1.6.1 校验值</span></a>
-      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#shield"/></svg> <span data-en="1.3.3 SHA-256">1.3.3 校验值</span></a>
+      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.6.1/Last-Train-1.6.1-Full-SHA256SUMS.txt"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#shield"/></svg> <span data-en="1.6.1 SHA-256">1.6.1 校验值</span></a>
+      <a href="https://github.com/HonmaMeike/Goyyui/blob/main/docs/ANDROID.md" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg> <span data-en="Save migration guide (中文)">存档迁移指南</span></a>
       <a href="privacy/" data-en="Privacy policy">隐私政策</a>
     </div>
   </div>
