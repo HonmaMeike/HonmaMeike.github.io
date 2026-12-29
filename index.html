@@ -20,6 +20,7 @@
   <meta property="og:image:alt" content="乔禾和小蜂迎着夕阳，看向从废墟中驶来的装甲列车">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="studio.css">
+  <link rel="preconnect" href="https://honmameike-releases.lusunyy.chatgpt.site" crossorigin>
   <script defer src="site.js"></script>
 <style id="studio-portfolio-style">
 /* Independent portfolio panel. Existing feature, dialogue, player and download paths stay intact. */
@@ -190,7 +191,7 @@ footer{background:#0c110e}
   <section id="home" class="hero" aria-label="末日列车主题画廊" data-label="Last Train artwork" aria-roledescription="carousel">
     <div class="scenery" aria-hidden="true">
       <picture>
-        <source media="(max-aspect-ratio: 4/5)" srcset="media/scene/spark-tall.webp">
+        <source media="(max-aspect-ratio: 4/5)" srcset="media/preview/portrait.webp 680w, media/scene/spark-tall.webp 941w" sizes="100vw">
         <img class="landscape chosen" src="media/scene/spark.webp" srcset="media/scene/spark-1250.webp 1250w, media/scene/spark.webp 1860w" sizes="100vw" alt="" fetchpriority="high">
       </picture>
       <img class="landscape" data-art="hunt" alt="">
@@ -202,16 +203,17 @@ footer{background:#0c110e}
       <div class="hero-copy">
         <p class="studio-hero-kicker"><span></span> HONMAMEIKE STUDIO <span class="hero-edition" data-en="INDEPENDENT GAMES">独立游戏工作室</span></p>
         <h1 class="studio-hero-title" data-en="More than one world.">不止一个世界。</h1>
-        <p class="studio-hero-sub" data-en="Six original worlds. Explore, discover, and make them your own.">六个原创世界，等你探索属于自己的旅程。</p>
-        <a class="studio-explore" href="#games"><span data-en="Explore our games">探索游戏作品</span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#down"/></svg></a>
-        <div class="hero-feature-label"><span data-en="NOW SHOWING">精选作品</span><img src="icons/last-train.svg" width="515" height="157" alt="末日列车 · Last Train"></div>
+        <p class="studio-hero-sub" data-en="From armored trains to living pixel worlds. Discover six games.">从荒原列车到像素大陆，探索六款原创游戏。</p>
+        <a class="studio-explore" href="#games"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-en="Explore games">探索游戏作品</span></a>
+        <div class="hero-feature-label"><span data-en="FEATURED">精选作品</span><img src="icons/last-train.svg" width="515" height="157" alt="末日列车 · Last Train"></div>
         <p id="motto" aria-live="polite">载着最后的希望，驶向下一个黎明。</p>
         <div class="actions">
+          <a class="button hm-try" href="play/" target="_blank" rel="noopener" data-play><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#game"/></svg><span data-en="Play now">在线试玩</span></a>
           <a class="button primary" href="https://github.com/HonmaMeike/Goyyui/releases/tag/v1.7.0" data-dialog="download">
             <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg> <span data-en="Download">立即下载</span>
           </a>
           <a class="button ghost" href="media/trailer.mp4" data-dialog="film">
-            <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Watch trailer">观看预告</span>
+            <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Trailer">观看预告</span>
           </a>
         </div>
       </div>
@@ -238,54 +240,57 @@ footer{background:#0c110e}
         <span class="kicker" aria-hidden="true">GAMES</span>
       </div>
       <!-- STUDIO PORTFOLIO: six selected games; keep independent of Last Train release markup. -->
-      <div class="portfolio" aria-labelledby="portfolio-heading">
-        <div class="portfolio-top"><div><p class="portfolio-eyebrow">HONMAMEIKE / PORTFOLIO</p><h3 id="portfolio-heading" data-en="Six games, six worlds">六款作品，六种世界</h3><p data-en="Explore our original games. Play released titles directly.">探索工作室的原创游戏，已开放作品可直接试玩。</p></div><span class="portfolio-total" aria-label="6 games">06<span> / GAMES</span></span></div>
+      <div class="portfolio" aria-labelledby="game-heading">
+        <div class="portfolio-top">
+          <div id="game-filters" role="group" aria-label="按项目状态筛选" data-label="Filter by project status"></div>
+          <span id="game-results" role="status"></span>
+        </div>
         <div class="portfolio-grid">
-          <article class="portfolio-card" id="studio-last-train" style="--game-accent:#edb17a">
-            <div class="portfolio-visual" data-featured="true"><span class="portfolio-number">01 / HM</span><img class="cover-art" src="media/scene/spark-1250.webp" width="1250" height="703" alt="" loading="lazy"><span class="art-caption" data-en="Official artwork">官方原画</span><span class="portfolio-status" data-en="Released">已发布</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="Idle tower defense">末日放置塔防</p><h4 data-en="Last Train">末日列车</h4><p class="portfolio-description" data-en="Build a mobile stronghold, protect your passengers and travel from station to station.">在荒原上经营移动基地，守护乘客，强化车厢，穿越一座座车站。</p>
+          <article class="portfolio-card" data-status="已发布" id="studio-last-train" style="--game-accent:#edb17a">
+            <a class="portfolio-visual" href="#last-train-feature" tabindex="-1" aria-hidden="true" data-featured="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/spark-1250.webp"><img width="1250" height="569" decoding="async" class="cover-art" src="media/scene/spark-1250.webp" alt="" loading="lazy"></picture><span class="art-caption" data-en="Official artwork">官方原画</span><span class="portfolio-status" data-en="Released">已发布</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Idle tower defense">末日放置塔防</p><h3><a href="#last-train-feature" data-en="Last Train">末日列车</a></h3><p class="portfolio-description" data-en="Build a mobile stronghold, protect your passengers and travel from station to station.">在荒原上经营移动基地，守护乘客，强化车厢，穿越一座座车站。</p>
               <div class="portfolio-meta"><span data-en="Web 1.7.0">网页版 1.7.0</span><span data-en="Web · Android">网页 · 安卓</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link" href="play/" target="_blank" rel="noopener" data-play><span data-en="Play online">在线试玩</span> <span aria-hidden="true">↗</span></a><a class="portfolio-link portfolio-secondary" href="#last-train-feature"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↓</span></a></div>
+              <div class="portfolio-actions"><a class="portfolio-link" href="play/" target="_blank" rel="noopener" data-play><span data-en="Play online">在线试玩</span></a><a class="portfolio-link portfolio-secondary" href="#last-train-feature"><span data-en="Game details">查看详情</span></a></div>
             </div>
           </article>
-          <article class="portfolio-card" id="studio-ashline" style="--game-accent:#b9c8a3">
-            <div class="portfolio-visual"><span class="portfolio-number">02 / HM</span><img class="cover-art" src="media/portfolio/ashline-field.jpg" alt="北辰湾遭遇战 · R0.1 G" loading="lazy"><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="In development">开发中</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="Real-time strategy">纯即时策略 RTS</p><h4 data-en="Doomsday Defender: Ashline">末世坚守者：灰烬防线</h4><p class="portfolio-description" data-en="Build a base, manage resources and command units in a changing post-apocalyptic battlefield.">在灾后的城镇中建设基地、调配资源、指挥单位，体验连续变化的战局和自选地图遭遇战。</p>
+          <article class="portfolio-card" data-status="开发中" id="studio-ashline" style="--game-accent:#b9c8a3">
+            <a class="portfolio-visual" href="games/ashline/" tabindex="-1" aria-hidden="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/ashline-field.webp"><img width="1920" height="1080" decoding="async" class="cover-art" src="media/portfolio/ashline-field.jpg" alt="北辰湾遭遇战 · R0.1 G" loading="lazy"></picture><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="In development">开发中</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Real-time strategy">纯即时策略 RTS</p><h3><a href="games/ashline/" data-en="Doomsday Defender: Ashline">末世坚守者：灰烬防线</a></h3><p class="portfolio-description" data-en="Build a base, manage resources and command units in a changing post-apocalyptic battlefield.">在灾后的城镇中建设基地、调配资源、指挥单位，体验连续变化的战局和自选地图遭遇战。</p>
               <div class="portfolio-meta"><span data-en="R0.1 development test">R0.1 开发测试</span><span data-en="Windows">Windows</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/ashline/"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↗</span></a></div><p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/ashline/"><span data-en="Game details">查看详情</span></a><p class="portfolio-unavailable" data-en="No public download">暂无公开下载</p></div>
             </div>
           </article>
-          <article class="portfolio-card" id="studio-ai-park" style="--game-accent:#91c5b0">
-            <div class="portfolio-visual"><span class="portfolio-number">03 / HM</span><img class="cover-art" src="media/portfolio/ai-park-forms.png" alt="AI乐园 · 起源观察" loading="lazy"><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="In development">开发中</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="AI ecosystem sandbox">生态模拟 · AI沙盒</p><h4 data-en="AI Park">AI乐园</h4><p class="portfolio-description" data-en="Observe independent inhabitants surviving, exploring and creating in a living ecosystem.">观察独立居民在山林、河谷和野生动物构成的世界中生存、探索与创造。</p>
+          <article class="portfolio-card" data-status="开发中" id="studio-ai-park" style="--game-accent:#91c5b0">
+            <a class="portfolio-visual" href="games/ai-park/" tabindex="-1" aria-hidden="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/ai-park-forms.webp"><img width="1440" height="918" decoding="async" class="cover-art" src="media/portfolio/ai-park-forms.png" alt="AI乐园 · 起源观察" loading="lazy"></picture><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="In development">开发中</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="AI ecosystem sandbox">生态模拟 · AI沙盒</p><h3><a href="games/ai-park/" data-en="AI Park">AI乐园</a></h3><p class="portfolio-description" data-en="Observe independent inhabitants surviving, exploring and creating in a living ecosystem.">观察独立居民在山林、河谷和野生动物构成的世界中生存、探索与创造。</p>
               <div class="portfolio-meta"><span data-en="0.10.0 Shape &amp; Water">0.10.0 形与水</span><span data-en="Windows test build">Windows 开发试玩</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/ai-park/"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↗</span></a></div><p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/ai-park/"><span data-en="Game details">查看详情</span></a><p class="portfolio-unavailable" data-en="No public download">暂无公开下载</p></div>
             </div>
           </article>
-          <article class="portfolio-card" id="studio-sunset-drive" style="--game-accent:#d6a77c">
-            <div class="portfolio-visual"><span class="portfolio-number">04 / HM</span><img class="cover-art" src="media/portfolio/sunset-city.jpg" alt="14.3.3《B 面追影》开发版标题界面" loading="lazy"><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="3D open-world driving">3D 开放世界 · 驾驶</p><h4 data-en="Sunset Drive">落日狂飙</h4><p class="portfolio-description" data-en="Roam a coastal city, drive different vehicles, explore its streets and take on jobs.">漫游日落湾，驾驶不同车辆、探索城市、接受委托，体验昼夜与动态街道。</p>
+          <article class="portfolio-card" data-status="阶段暂停" id="studio-sunset-drive" style="--game-accent:#d6a77c">
+            <a class="portfolio-visual" href="games/sunset-drive/" tabindex="-1" aria-hidden="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/sunset-city.webp"><img width="1440" height="810" decoding="async" class="cover-art" src="media/portfolio/sunset-city.jpg" alt="14.3.3《B 面追影》开发版标题界面" loading="lazy"></picture><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="3D open-world driving">3D 开放世界 · 驾驶</p><h3><a href="games/sunset-drive/" data-en="Sunset Drive">落日狂飙</a></h3><p class="portfolio-description" data-en="Roam a coastal city, drive different vehicles, explore its streets and take on jobs.">漫游日落湾，驾驶不同车辆、探索城市、接受委托，体验昼夜与动态街道。</p>
               <div class="portfolio-meta"><span data-en="14.3.3 · R3.3 preview">14.3.3 · R3.3 预览</span><span data-en="Web · Windows · Android">网页 · Windows · 安卓</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/sunset-drive/"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↗</span></a></div><p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/sunset-drive/"><span data-en="Game details">查看详情</span></a><p class="portfolio-unavailable" data-en="No public download">暂无公开下载</p></div>
             </div>
           </article>
-          <article class="portfolio-card" id="studio-wanfa" style="--game-accent:#b8cda1">
-            <div class="portfolio-visual"><span class="portfolio-number">05 / HM</span><img class="cover-art" src="media/portfolio/wanfa-ray.jpg" alt="驭鳐行云 · 0.6.82 实录" loading="lazy"><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="2.5D cultivation sandbox">2.5D 开放世界修仙</p><h4 data-en="All Methods Converge">万法归一</h4><p class="portfolio-description" data-en="Begin as a mortal, explore the mountains and waters, gather materials and seek your own path.">从凡人入世，游历山河，采集灵材、选择功法、寻找机缘，与一个独立运作的世界相遇。</p>
+          <article class="portfolio-card" data-status="阶段暂停" id="studio-wanfa" style="--game-accent:#b8cda1">
+            <a class="portfolio-visual" href="games/wanfa/" tabindex="-1" aria-hidden="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/wanfa-ray.webp"><img width="1280" height="720" decoding="async" class="cover-art" src="media/portfolio/wanfa-ray.jpg" alt="驭鳐行云 · 0.6.82 实录" loading="lazy"></picture><span class="art-caption" data-en="Development gameplay">开发实机</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="2.5D cultivation sandbox">2.5D 开放世界修仙</p><h3><a href="games/wanfa/" data-en="All Methods Converge">万法归一</a></h3><p class="portfolio-description" data-en="Begin as a mortal, explore the mountains and waters, gather materials and seek your own path.">从凡人入世，游历山河，采集灵材、选择功法、寻找机缘，与一个独立运作的世界相遇。</p>
               <div class="portfolio-meta"><span data-en="0.6.82 development demo">0.6.82 开发试玩</span><span data-en="Offline web">离线网页</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/wanfa/"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↗</span></a></div><p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/wanfa/"><span data-en="Game details">查看详情</span></a><p class="portfolio-unavailable" data-en="No public download">暂无公开下载</p></div>
             </div>
           </article>
-          <article class="portfolio-card" id="studio-microglow" style="--game-accent:#c1b6d9">
-            <div class="portfolio-visual"><span class="portfolio-number">06 / HM</span><img class="cover-art" src="media/portfolio/microglow-cover.jpg" alt="云海群星 · 战斗实录图解" loading="lazy"><span class="art-caption" data-en="Gameplay illustration">实录图解</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></div>
-            <div class="portfolio-info"><p class="portfolio-genre" data-en="Character progression RPG">二次元角色养成 · 冒险</p><h4 data-en="Microglow Expedition">微光远征</h4><p class="portfolio-description" data-en="Recruit a unique crew, develop their skills, equip and customize them for a voyage among the stars.">招募个性迥异的队员，培养专属技能、搭配装备与时装，组建远征队探索星海。</p>
+          <article class="portfolio-card" data-status="阶段暂停" id="studio-microglow" style="--game-accent:#c1b6d9">
+            <a class="portfolio-visual" href="games/microglow/" tabindex="-1" aria-hidden="true"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/microglow-cover.webp"><img width="1600" height="900" decoding="async" class="cover-art" src="media/portfolio/microglow-cover.jpg" alt="云海群星 · 战斗实录图解" loading="lazy"></picture><span class="art-caption" data-en="Gameplay illustration">实录图解</span><span class="portfolio-status" data-en="Development paused">阶段暂停</span></a>
+            <div class="portfolio-info"><p class="portfolio-genre" data-en="Character progression RPG">二次元角色养成 · 冒险</p><h3><a href="games/microglow/" data-en="Microglow Expedition">微光远征</a></h3><p class="portfolio-description" data-en="Recruit a unique crew, develop their skills, equip and customize them for a voyage among the stars.">招募个性迥异的队员，培养专属技能、搭配装备与时装，组建远征队探索星海。</p>
               <div class="portfolio-meta"><span data-en="0.10.0 Starry Cloudsea">0.10.0 云海群星</span><span data-en="Web · Android preview">网页 · 安卓试玩</span></div>
-              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/microglow/"><span data-en="Game details">查看详情</span> <span aria-hidden="true">↗</span></a></div><p class="portfolio-unavailable" data-en="Not yet available for public download">暂未开放公开下载</p>
+              <div class="portfolio-actions"><a class="portfolio-link portfolio-secondary" href="games/microglow/"><span data-en="Game details">查看详情</span></a><p class="portfolio-unavailable" data-en="No public download">暂无公开下载</p></div>
             </div>
           </article>
         </div>
       </div>
-      <div class="portfolio-feature-heading" id="last-train-feature"><p class="portfolio-eyebrow">FEATURED RELEASE / 01</p><h3 data-en="Featured: Last Train">重点作品 · 末日列车</h3></div>
+      <div class="portfolio-feature-heading" id="last-train-feature"><p class="portfolio-eyebrow" data-en="Featured game">精选作品</p></div>
       <!-- END STUDIO PORTFOLIO -->
       <div class="feature">
         <div class="feature-text">
@@ -303,28 +308,14 @@ footer{background:#0c110e}
             <a class="button ghost" href="https://github.com/HonmaMeike/Goyyui/releases/tag/v1.7.0" data-dialog="download"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#download"/></svg> <span data-en="Download">下载游戏</span></a>
           </div>
           <p class="note" data-en="Web 1.7.0 · Chinese · WebGL 2 · Local saves">网页 1.7.0　·　免登录　·　进度保存在本机</p>
-          <div class="game-tools">
-            <a class="text-link" href="media/infinity.mp4" data-dialog="infinity"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Endless Horde · 40s">无尽实录 · 40 秒</span></a>
-            <a class="text-link" href="trials/endless/" data-wave-report><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v15h18M5 16l5-5 3 2 7-8m-5 0h5v5"/></svg> <span data-en="Wave report">无尽逐波战报</span></a>
-            <a class="text-link" href="media/coach.mp4" data-dialog="coach"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Tutorial · 44s">新手实录 · 44 秒</span></a>
-            <a class="text-link" href="media/tide.mp4" data-dialog="tide"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Horde · 50s">狂潮实录 · 50 秒</span></a>
-            <a class="text-link" href="media/revival.mp4" data-dialog="revival"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Rail escort · 36s">护送实录 · 36 秒</span></a>
-            <a class="text-link" href="media/boarding.mp4" data-dialog="boarding"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Recruitment · 20s">招募实录 · 20 秒</span></a>
-            <a class="text-link" href="play/gallery/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#expand"/></svg> <span data-en="200 screens · Chinese">画面图册 · 200 张</span></a>
-            <a class="text-link" href="media/tide-guide.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Horde · PDF (ZH)">狂潮速查卡 · PDF</span></a>
-            <a class="text-link" href="media/first-trips.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Routes · PDF (ZH)">通车路线卡 · PDF</span></a>
-            <a class="text-link" href="media/railway.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg> <span data-en="Rail map · PDF">五境全线图 · PDF</span></a>
-            <a class="text-link" href="media/roundhouse.mp4" data-dialog="roundhouse"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Garage · v1.3.3">旧版车库 · 1.3.3</span></a>
-            <a class="text-link" href="media/audio/engine-room.mp3" data-dialog="listen"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Sound effects · 45s">音效试听 · 45 秒</span></a>
-            <a class="text-link" href="trials/firepower/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16M6 15v-4m6 4V5m6 10V8"/></svg> <span data-en="Firepower (ZH)">火力对照</span></a>
-            <a class="text-link" href="https://github.com/HonmaMeike/Goyyui/blob/main/试玩说明.md" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Guide (ZH)">新手指南</span> <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg></a>
-          </div>
+
         </div>
         <div class="gallery" role="group" aria-label="游戏实机截图" data-label="In-game screenshots">
           <button class="shot" data-dialog="viewer" aria-label="放大实机截图" data-label="Enlarge screenshot">
-            <img class="game-shot" src="media/gallery/infinity-core.jpg" width="1280" height="720" loading="lazy" alt="打断蚀日母体">
+            <img class="game-shot" decoding="async" src="media/gallery/infinity-core.jpg" width="1280" height="720" loading="lazy" alt="打断蚀日母体">
             <span class="shot-type" data-en="In game">实机画面</span><span class="expand"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#expand"/></svg></span>
           </button>
+          <div class="hm-jump"><label for="shot-picker" data-en="Jump to screenshot">选择实机画面</label><select id="shot-picker"></select></div>
           <div class="gallery-bar">
             <span class="image-num">01 / 52</span>
             <span class="caption" aria-live="polite">打断蚀日母体</span>
@@ -332,7 +323,18 @@ footer{background:#0c110e}
             <button data-shot="1" class="circle" aria-label="下一张截图" data-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#right"/></svg></button>
           </div>
         </div>
-      </div>
+      <div class="hm-resource-shelf"><div><h3 data-en="Gameplay videos">实机视频</h3><div class="game-tools"><a class="text-link" href="media/infinity.mp4" data-dialog="infinity"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Endless Horde · 40s">无尽实录 · 40 秒</span></a>
+<a class="text-link" href="media/coach.mp4" data-dialog="coach"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Tutorial · 44s">新手实录 · 44 秒</span></a>
+<a class="text-link" href="media/tide.mp4" data-dialog="tide"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Horde · 50s">狂潮实录 · 50 秒</span></a>
+<a class="text-link" href="media/revival.mp4" data-dialog="revival"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Rail escort · 36s">护送实录 · 36 秒</span></a>
+<a class="text-link" href="media/boarding.mp4" data-dialog="boarding"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Recruitment · 20s">招募实录 · 20 秒</span></a>
+<a class="text-link" href="media/roundhouse.mp4" data-dialog="roundhouse"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Garage · v1.3.3">旧版车库 · 1.3.3</span></a></div></div><div><h3 data-en="Field reports & gallery">战报与图集</h3><div class="game-tools"><a class="text-link" href="trials/endless/" data-wave-report><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v15h18M5 16l5-5 3 2 7-8m-5 0h5v5"/></svg> <span data-en="Wave report">无尽逐波战报</span></a>
+<a class="text-link" href="trials/firepower/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19h16M6 15v-4m6 4V5m6 10V8"/></svg> <span data-en="Firepower (ZH)">火力对照</span></a>
+<a class="text-link" href="play/gallery/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#expand"/></svg> <span data-en="200 screens · Chinese">画面图册 · 200 张</span></a>
+<a class="text-link" href="media/audio/engine-room.mp3" data-dialog="listen"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#play"/></svg> <span data-en="Sound effects · 45s">音效试听 · 45 秒</span></a></div></div><div><h3 data-en="Guides & routes">指南与路线</h3><div class="game-tools"><a class="text-link" href="https://github.com/HonmaMeike/Goyyui/blob/main/试玩说明.md" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Guide (ZH)">新手指南</span> <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg></a>
+<a class="text-link" href="media/tide-guide.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Horde · PDF (ZH)">狂潮速查卡 · PDF</span></a>
+<a class="text-link" href="media/first-trips.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#book"/></svg> <span data-en="Routes · PDF (ZH)">通车路线卡 · PDF</span></a>
+<a class="text-link" href="media/railway.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg> <span data-en="Rail map · PDF">五境全线图 · PDF</span></a></div></div></div></div>
       <section class="giants" aria-labelledby="giants-title">
         <div class="giants-head">
           <h3 id="giants-title" data-en="Giant field guide">巨兽拆解图鉴</h3>
@@ -383,7 +385,7 @@ footer{background:#0c110e}
       </div>
       <div class="stories">
         <a class="story" href="https://github.com/HonmaMeike/Goyyui/releases/tag/v1.7.0" target="_blank" rel="noopener">
-          <div class="story-art"><img src="media/updates/infinity.webp" width="1672" height="941" alt="" loading="lazy"></div>
+          <div class="story-art"><picture class="hm-picture"><source type="image/webp" srcset="media/preview/infinity.webp"><img width="1672" height="941" decoding="async" src="media/updates/infinity.webp" alt="" loading="lazy"></picture></div>
           <div class="story-meta"><span data-en="Last Train 1.7.0">末日列车 1.7.0</span><time datetime="2026-12-29">2026.12.29</time></div>
           <h3><span data-en="Endless Horde">万怪无尽</span><svg class="icon" aria-hidden="true"><use href="icons/ui.svg#out"/></svg></h3>
           <p data-en="Sound the horn, combine tactics and stop Eclipse with your main gun. How far can you go after 10,000 kills?">鸣笛再引一群怪，靠冰雷连锁杀出重围。每五波，留一炮打断蚀日母体。突破一万击破后，你还能撑几波？</p>
@@ -410,7 +412,7 @@ footer{background:#0c110e}
     </div>
   </section>
   <section id="studio" class="block" aria-labelledby="studio-heading">
-    <img class="vista" src="media/studio.webp" loading="lazy" alt="">
+    <picture class="hm-picture"><source type="image/webp" srcset="media/preview/studio.webp 720w, media/studio.webp 1650w" sizes="100vw"><img width="1650" height="929" decoding="async" class="vista" src="media/studio.webp" loading="lazy" alt=""></picture>
     <div class="wrap">
       <div class="section-head">
         <h2 id="studio-heading" data-en="About us">关于我们</h2>
@@ -442,7 +444,7 @@ footer{background:#0c110e}
   <div class="panel">
     <div class="mini-title" data-en="Last Train · Chinese">末日列车 · 中文版</div>
     <h2 id="download-title" data-en="Choose a platform">选择平台</h2>
-    <p data-en="On Android 1.6.1 stable, update from the station. Versions up to 1.3.3 use a different signing key. Export a full backup and check it in the preview before removing the old app.">1.6.1 安卓正式版可在车站点「更新」。1.3.3 及更早版本使用旧签名，请先导出完整备份，在并装预览版中核对进度后再迁移。</p>
+    <p data-en="Upgrading from Android 1.6.1 stable? Update at the station. Versions up to 1.3.3 use a different signing key. Export a full backup and check it in the preview before removing the old app.">从安卓正式版 1.6.1 升级，请在车站点「更新」。1.3.3 及更早版本使用旧签名，请先导出完整备份，在并装预览版中核对进度后再迁移。</p>
     <div class="downloads">
       <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.7.0/Last-Train-1.7.0-Android.apk">
         <svg class="icon" aria-hidden="true"><use href="icons/ui.svg#android"/></svg> <span><strong data-en="Android · 1.7.0 stable">安卓正式版 · 1.7.0</strong>
@@ -645,6 +647,6 @@ footer{background:#0c110e}
   </div>
 </dialog>
 <div id="status" role="status"></div>
-<script src="./hm-releases.js" data-game="home"></script>
+<script defer src="./hm-releases.js" data-game="home"></script>
 </body>
 </html>

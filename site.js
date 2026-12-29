@@ -49,11 +49,16 @@ function updateNav() {
   for (const link of nav) if ($(link.hash).getBoundingClientRect().top <= cutoff) active = link;
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = nav.at(-1);
   for (const a of nav) {
-    if (a === active) a.setAttribute('aria-current','page');
-    else a.removeAttribute('aria-current');
+    if (a === active) { if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current','page'); }
+    else if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll', updateNav, {passive:true});
+let navFrame=0;
+function queueNav(){
+  if(navFrame)return;
+  navFrame=requestAnimationFrame(()=>{navFrame=0;updateNav()});
+}
+addEventListener('scroll', queueNav, {passive:true});
 addEventListener('resize', updateNav);
 addEventListener('pageshow', updateNav);
 
@@ -174,9 +179,18 @@ const gallery = [
   ['meridian-guide','巨兽拆解','Giant inspection'],
 ];
 let shot = 0;
+const picker = $('#shot-picker');
+if(picker)picker.addEventListener('change',()=>showShot(Number(picker.value)-shot));
+function updatePicker(){
+  if(!picker)return;
+  const choices=gallery.map((item,i)=>new Option(padded(i+1)+'  ·  '+say(item[1],item[2]),String(i)));
+  picker.replaceChildren(...choices);
+  picker.value=String(shot);
+}
 const viewer = $('#viewer');
 function showShot(delta=0) {
   shot = (shot + delta + gallery.length) % gallery.length;
+  if(picker)picker.value=String(shot);
   const [file, zh, en] = gallery[shot];
   const caption = say(zh, en);
   const src = 'media/gallery/' + (file.endsWith('.jpg') ? file : file + '.webp');
@@ -400,7 +414,7 @@ all('dialog').forEach(dialog => {
   });
 });
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input,select,textarea,[contenteditable]')) return;
   if (event.key === 'Escape' && !$('dialog[open]')) {
     if (!locales.hidden) {
       toggleLanguages(false);
@@ -425,7 +439,7 @@ const labels = all('[data-label]').map(node => [node, node.getAttribute('aria-la
 function localize(locale) {
   english = locale === 'en';
   document.documentElement.lang = english ? 'en' : 'zh-CN';
-  document.title = say(zhTitle, 'HonmaMeike Studio · Last Train');
+  document.title = say(zhTitle, 'HonmaMeike Studio · Independent Games');
   for (const [node,zh,en] of translations) node.textContent = say(zh,en);
   for (const [node,zh,en] of labels) node.setAttribute('aria-label', say(zh,en));
   for (const node of all('[data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === document.documentElement.lang));
@@ -435,6 +449,7 @@ function localize(locale) {
   }
   sound.title = sound.getAttribute('aria-label');
   paintSlide();
+  updatePicker();
   showShot();
   updateNav();
 }
@@ -448,4 +463,4 @@ all('[data-lang]').forEach(option => {
 });
 let savedLocale;
 try { savedLocale = localStorage.getItem('hm-studio-language'); } catch {}
-localize(savedLocale);
+localize(new URL(location.href).searchParams.get('lang')||savedLocale);

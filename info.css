@@ -35,3 +35,20 @@
   .policy { padding-bottom:70px }
   .lost { background-position:65% center }
 }
+
+.info .reading :is(h2,h3){scroll-margin-block-start:calc(var(--bar) + 18px)}
+.info .reading p{max-width:75ch}
+.info .reading nav a{min-height:44px;display:flex;align-items:center}
+.info .reading nav a:hover{background:#ffffff07}
+.info .language-link,.lost .text-link{min-height:44px;display:inline-flex;align-items:center}
+.info :is(.bar,.wrap,.policy),.lost :is(.bar,.wrap){padding-inline:max(0px,env(safe-area-inset-left) - 2vw) max(0px,env(safe-area-inset-right) - 2vw)}
+.lost .text-link{color:#ffca8d}
+.lost .missing p{max-width:30em;line-height:1.85}
+.lost .button{border-radius:7px}
+@media(max-width:780px){
+ .reading nav{gap:4px 10px}
+ .reading nav a{background:#ffffff06;border:1px solid #ffffff1e;border-radius:7px;padding-inline:13px;margin:0}
+ .reading article{line-height:1.88;font-size:16px}
+ .lost{background:linear-gradient(180deg,#080e15a0 4%,#070f18c9 65%,#070e16ef),url('media/scene/hunt-1080.webp') center / cover}
+ .lost .missing{justify-content:flex-end;padding-block-end:calc(60px + env(safe-area-inset-bottom))}
+}
