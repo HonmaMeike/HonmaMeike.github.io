@@ -125,6 +125,20 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['fate-signals.jpg', '信号灯下的选择', 'Choose a line'],
+  ['fate-turn.jpg', '开进极寒冻土', 'Into the ice'],
+  ['fate-fusion.jpg', '两张战术的组合', 'Pair two tactics'],
+  ['fate-merge.jpg', '灭世陨星', 'Starfall'],
+  ['fate-furnace.jpg', '熔炉暴君', 'Furnace Tyrant'],
+  ['fate-disrupt.jpg', '打断冰晶利维坦', 'Interrupt the Leviathan'],
+  ['fate-arsenal.jpg', '废弃军火库', 'Abandoned arsenal'],
+  ['fate-thunder.jpg', '雷霆主宰', 'Storm Sovereign'],
+  ['fate-decay.jpg', '腐朽之神', 'God of Decay'],
+  ['fate-whale.jpg', '虚空巨鲸', 'Void Whale'],
+  ['fate-break.jpg', '巨潮中突破万杀', '10,000 in the horde'],
+  ['fate-last.jpg', '永夜君王的终夜', 'The final phase'],
+  ['fate-reward.jpg', '第 30 波撤离', 'Cash out after wave 30'],
+  ['fate-report.jpg', '每节车厢的贡献', 'Damage by car'],
   ['infinity-core.jpg','打断蚀日母体','Interrupt Eclipse'],
   ['infinity-cast.jpg','战术三选一','Pick a tactic'],
   ['infinity-rush.jpg','雪地鸣笛','A horn in the snow'],

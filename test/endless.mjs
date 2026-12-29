@@ -57,26 +57,30 @@ async function visit(language) {
     }
     loaded = true;
     if (engine !== 'webkit') await ctx.setOffline(true);
-    assert.equal(await get('wave').inputValue(), '21');
-    assert.match(await get('result').innerText(), /10,046/);
+    assert.equal(await get('wave').inputValue(), '17');
+    assert.match(await get('result').innerText(), /12,731/);
     await get('next').tap();
     assert.match(await get('read').innerText(), en ? /no horn call/ : /没有鸣笛/);
     await get('prev').click();
     await get('wave').focus();
     await page.keyboard.press('ArrowRight');
-    assert.equal(await get('wave').inputValue(), '22');
+    assert.equal(await get('wave').inputValue(), '18');
     await get('language').click();
     assert.equal(await page.locator('html').getAttribute('lang'), en ? 'zh-CN' : 'en');
-    assert.equal(await get('wave').inputValue(), '22');
+    assert.equal(await get('wave').inputValue(), '18');
     await get('language').click();
     await get('wave').focus();
     await page.keyboard.press('End');
-    assert.equal(await get('wave').inputValue(), '83');
+    assert.equal(await get('wave').inputValue(), '103');
     assert(await get('next').isDisabled());
     await page.keyboard.press('Home');
     assert.equal(await get('wave').inputValue(), '1');
     assert(await get('prev').isDisabled());
-    await page.locator('[data-wave="21"]').tap();
+    await page.locator('[data-wave="17"]').tap();
+    assert.match(await get('district').innerText(),en ? /horde/ : /巨型怪潮/);
+    await page.locator('[data-wave="30"]').tap();
+    assert.match(await get('district').innerText(),en ? /King of Endless Night/ : /永夜君王/);
+    await page.locator('[data-wave="17"]').tap();
     const sizes = [
       [320, 568],
       [360, 812],
@@ -92,6 +96,7 @@ async function visit(language) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       await measure(page);
+      assert(await get('vista').evaluate(el => el.offsetWidth >= 85 && el.offsetHeight >= 74 && getComputedStyle(el).backgroundImage.includes('fate-routes.webp')));
       if (shots && [320, 390, 751, 1440].includes(width))
         await page.screenshot({
           path: shots + '/' + language + '-' + width + '.jpg',
@@ -107,16 +112,16 @@ async function visit(language) {
       [
         'starter',
         [
-          [2172, 348, 10],
-          [2727, 516, 10],
+          [34773, 4128, 40],
+          [4960, 516, 10],
         ],
       ],
       [
         'veteran',
         [
-          [74402, 13224, 83],
-          [75046, 11908, 70],
-          [76470, 13728, 83],
+          [125806, 17384, 103],
+          [139886, 17488, 93],
+          [128416, 17792, 103],
         ],
       ],
     ]) {
@@ -156,10 +161,10 @@ async function visit(language) {
         checked += records.length;
       }
     }
-    assert.equal(checked, 256);
+    assert.equal(checked, 349);
     await page.locator('summary').tap();
     assert(await page.locator('details').evaluate((d) => d.open));
-    console.log('PASS', engine, language, 'offline report, 9 layouts, 5 runs, 256 waves');
+    console.log('PASS', engine, language, 'offline report, 9 layouts, 5 runs, 349 waves');
   } finally {
     await ctx.close();
   }

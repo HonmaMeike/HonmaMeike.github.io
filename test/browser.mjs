@@ -25,7 +25,9 @@ async function visit(mobile) {
   await p.goto(base);
   await p.waitForFunction(() => document.querySelector('.chosen').naturalWidth);
   assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/(?:compare|firepower|giants)\/)$/.test(url)), 'Unexpected media preload');
-  assert.equal(await p.locator('.chosen').evaluate(el => el.currentSrc.endsWith('spark-tall.webp')), mobile);
+  assert.equal(new URL(await p.locator('.chosen').evaluate(el => el.currentSrc)).pathname,
+    mobile ? '/media/preview/portrait.webp' : '/media/scene/spark.webp');
+  assert.equal(await p.locator('#shot-picker option').count(),66);
   return p;
 }
 
@@ -46,9 +48,9 @@ async function desktop() {
   assert.equal(await p.locator('a[href="media/railway.pdf"]').count(),1);
   assert.equal(await p.locator('#download[open] .downloads a').count(), 4);
   assert.match(await p.locator('#download .panel').innerText(), /完整备份|full backup/);
-  assert.match(await p.locator('#download .downloads a').first().getAttribute('href'), /1\.7\.0-Android\.apk$/);
+  assert.match(await p.locator('#download .downloads a').first().getAttribute('href'), /1\.8\.0-Android\.apk$/);
   assert.ok(await p.locator('#download a[href$="/docs/ANDROID.md"]').isVisible());
-  for (const name of ['Last-Train-1.7.0-Android.apk','Last-Train-1.7.0-Play.zip','Last-Train-1.7.0-preview.apk']) {
+  for (const name of ['Last-Train-1.8.0-Android.apk','Last-Train-1.8.0-Play.zip','Last-Train-1.8.0-preview.apk']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -105,22 +107,22 @@ async function desktop() {
   await p.waitForFunction(() => document.querySelector('#infinity-tour').currentTime > .15);
   const infinityMovie = p.locator('#infinity-tour');
   assert.equal(await p.locator('#theme').evaluate(a => a.paused), true);
-  assert.ok(await infinityMovie.evaluate(v => Math.abs(v.duration - 40) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
+  assert.ok(await infinityMovie.evaluate(v => Math.abs(v.duration - 70) < .08 && v.videoWidth === 1280 && v.videoHeight === 720));
   await infinityMovie.evaluate(v => v.pause());
   for (const lang of languages) {
     await p.selectOption('#infinity-captions', lang);
     await p.waitForFunction(selected => [...document.querySelector('#infinity-tour').textTracks].some(t =>
-      t.language === selected && t.mode === 'showing' && t.cues?.length === 14),lang);
+      t.language === selected && t.mode === 'showing' && t.cues?.length === 26),lang);
     const lines = await infinityMovie.evaluate(v => [...[...v.textTracks].find(t => t.mode === 'showing').cues]
       .map(t => ({start:t.startTime, end:t.endTime, text:t.text})));
-    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 40 && (!i || lines[i - 1].end <= c.start)));
-    assert.ok(lines[2].text.includes('22') && lines[6].text.includes('Q') && lines[10].text.includes('24') && lines[11].text.includes('10,000'));
+    assert.ok(lines.every((c,i) => c.start < c.end && c.end <= 70 && (!i || lines[i - 1].end <= c.start)));
+    assert.ok(lines[5].text.includes('35%') && lines[7].text.includes('Q') && lines[12].text.includes('2,000') && lines[19].text.includes('10,000') && lines[23].text.includes('30'));
     assert.equal(await video.evaluate(v => [...v.textTracks].some(t => t.mode === 'showing')),false);
   }
   await p.keyboard.press('Escape');
   await p.waitForFunction(() => document.querySelector('#infinity-tour').paused &&
     document.querySelector('#infinity-tour').currentTime < .1 && !document.querySelector('#theme').paused);
-  console.log('OK: 40-second endless run, both subtitle tracks, isolated audio and Escape');
+  console.log('OK: 70-second Fate at the Fork, both subtitle tracks, isolated audio and Escape');
   await p.click('[data-dialog=coach]');
   await p.waitForFunction(() => document.querySelector('#coach-tour').currentTime > .15);
   const coachMovie = p.locator('#coach-tour');
@@ -237,8 +239,8 @@ async function desktop() {
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Interrupt Eclipse');
-  for (const title of ['Pick a tactic', 'A horn in the snow', 'Eclipse arrives', 'Beyond 10,000', 'Bring the loot home', 'First departure', 'Choose a lesson', 'Engine upgrade', 'Fire the main gun', 'Choose a stage', 'First clear', 'The Railbreaker', 'Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Choose a line');
+  for (const title of ['Into the ice', 'Pair two tactics', 'Starfall', 'Furnace Tyrant', 'Interrupt the Leviathan', 'Abandoned arsenal', 'Storm Sovereign', 'God of Decay', 'Void Whale', '10,000 in the horde', 'The final phase', 'Cash out after wave 30', 'Damage by car', 'Interrupt Eclipse', 'Pick a tactic', 'A horn in the snow', 'Eclipse arrives', 'Beyond 10,000', 'Bring the loot home', 'First departure', 'Choose a lesson', 'Engine upgrade', 'Fire the main gun', 'Choose a stage', 'First clear', 'The Railbreaker', 'Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#viewer .caption').textContent(),title);
     await p.locator('#viewer .game-shot').evaluate(el => el.decode());
@@ -278,6 +280,23 @@ async function gestures() {
   await p.waitForFunction(() => document.querySelector('#slide-no').textContent === '03');
   await p.tap('#menu');
   await p.tap('#nav [href="#games"]');
+  await p.tap('[data-dialog=infinity]');
+  await p.waitForFunction(() => document.querySelector('#infinity-tour').currentTime > .15);
+  await p.setViewportSize({width:568,height:320});
+  await p.selectOption('#infinity-captions','zh-CN');
+  await p.waitForFunction(() => document.querySelector('#infinity-tour').textTracks[0].mode === 'showing');
+  for (const sel of ['#infinity-tour','#infinity-captions','#infinity .close']) {
+    const box = await p.locator(sel).boundingBox();
+    assert.ok(box && box.x >= -.5 && box.y >= -.5 && box.x + box.width <= 568.5 && box.y + box.height <= 320.5,sel);
+  }
+  await p.tap('#infinity .close');
+  await p.waitForFunction(() => document.querySelector('#infinity-tour').paused);
+  await p.setViewportSize({width:390,height:844});
+  assert.equal(await p.locator('#shot-picker').inputValue(),'0');
+  await p.selectOption('#shot-picker','11');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '永夜君王的终夜');
+  await p.selectOption('#shot-picker','0');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '信号灯下的选择');
   await p.tap('[data-dialog=coach]');
   await p.waitForFunction(() => document.querySelector('#coach-tour').currentTime > .15);
   await p.setViewportSize({width:568,height:320});
@@ -338,7 +357,7 @@ async function gestures() {
   await p.setViewportSize({width:390,height:844});
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '战术三选一');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '开进极寒冻土');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -346,7 +365,7 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '雪地鸣笛');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '两张战术的组合');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
@@ -574,7 +593,7 @@ async function compare() {
 }
 
 async function feedCheck() {
-  const versions = ['1.6.1', '1.7.0', '1.7.1'];
+  const versions = ['1.7.0', '1.8.0', '1.8.1'];
   for (const version of versions) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const p = await ctx.newPage();
@@ -597,13 +616,13 @@ async function feedCheck() {
         await p.waitForFunction(() => document.documentElement.lang === 'en');
       }
       const links = p.locator('#download .downloads a');
-      if (version === '1.7.1') {
-        assert.equal(await links.first().getAttribute('href'), 'https://example.org/1.7.1.apk');
+      if (version === '1.8.1') {
+        assert.equal(await links.first().getAttribute('href'), 'https://example.org/1.8.1.apk');
         assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes(version));
       } else {
         assert.equal(await links.count(), 4);
-        assert.match(await links.first().getAttribute('href'), /1\.7\.0-Android\.apk$/);
-        assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes('1.7.0'));
+        assert.match(await links.first().getAttribute('href'), /1\.8\.0-Android\.apk$/);
+        assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes('1.8.0'));
         assert.equal(await p.locator('#download a[href$="SHA256SUMS.txt"]').count(), 1);
       }
     }
