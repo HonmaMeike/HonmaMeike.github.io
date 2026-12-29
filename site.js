@@ -120,6 +120,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['infinity-core.jpg','打断蚀日母体','Interrupt Eclipse'],
+  ['infinity-cast.jpg','战术三选一','Pick a tactic'],
+  ['infinity-rush.jpg','雪地鸣笛','A horn in the snow'],
+  ['infinity-signal.jpg','首领降临','Eclipse arrives'],
+  ['infinity-ten.jpg','突破万杀','Beyond 10,000'],
+  ['infinity-home.jpg','战利品入库','Bring the loot home'],
   ['coach-welcome','跟汐月出发','First departure'],
   ['coach-book','实操选课','Choose a lesson'],
   ['coach-engine','升级车头','Engine upgrade'],
@@ -173,7 +179,7 @@ function showShot(delta=0) {
   shot = (shot + delta + gallery.length) % gallery.length;
   const [file, zh, en] = gallery[shot];
   const caption = say(zh, en);
-  const src = 'media/gallery/' + file + '.webp';
+  const src = 'media/gallery/' + (file.endsWith('.jpg') ? file : file + '.webp');
   for (const img of all('.game-shot')) {
     if (viewer.contains(img) && !viewer.open) continue;
     if (img.getAttribute('src') !== src) img.src = src;
@@ -212,6 +218,8 @@ const sound = $('#sound');
 const film = $('#film');
 const boarding = $('#boarding');
 const boardingTour = $('#boarding-tour');
+const infinity = $('#infinity');
+const infinityTour = $('#infinity-tour');
 const coach = $('#coach');
 const coachTour = $('#coach-tour');
 const tide = $('#tide');
@@ -276,6 +284,7 @@ function setupCaptions(video, captionMenu) {
 }
 setupCaptions(trailer, $('#film-captions'));
 setupCaptions(boardingTour, $('#boarding-captions'));
+setupCaptions(infinityTour, $('#infinity-captions'));
 setupCaptions(coachTour, $('#coach-captions'));
 setupCaptions(tideTour, $('#tide-captions'));
 setupCaptions(railTour, $('#rail-captions'));
@@ -327,7 +336,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || roundhouse.open || coach.open || tide.open || revival.open || boarding.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || infinity.open || coach.open || tide.open || revival.open || boarding.open || listening.open) {
     theme.pause();
     return;
   }
@@ -344,10 +353,10 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); garageTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); infinityTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[infinity,infinityTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -372,7 +381,7 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film || dialog === roundhouse || dialog === coach || dialog === tide || dialog === revival || dialog === boarding) {
+    if (dialog === film || dialog === roundhouse || dialog === infinity || dialog === coach || dialog === tide || dialog === revival || dialog === boarding) {
       const video = dialog.querySelector('video');
       updateMusic();
       // Browsers that block playback still show native video controls.

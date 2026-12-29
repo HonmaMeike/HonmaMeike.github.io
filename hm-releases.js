@@ -5,7 +5,22 @@ const $=(s,e=document)=>e.querySelector(s),all=(s,e=document)=>[...e.querySelect
 const text=(el,s)=>{if(el)el.textContent=s}
 function make(tag,cls,s){let e=document.createElement(tag);e.className=cls;if(s)e.textContent=s;return e}
 const translate={'已发布':'Released','开发中':'In development','阶段暂停':'Paused','维护中':'Maintenance','安卓正式版':'Android stable','离线网页版':'Offline web','安卓并装预览':'Android preview','校验文件':'Checksums'}
+// A cached notice feed may predate the tested APK and offline zip on this page.
+// Keep the bundled downloads until a newer stable release is available.
+const bundled = $('#download a[href$="-Android.apk"]')?.href.match(/Last-Train-([0-9.]+)-Android[.]apk$/)?.[1]
+function newer(version, current) {
+ if (!current) return true
+ const next = /^v?(\d+)[.](\d+)[.](\d+)$/.exec(version)
+ if (!next) return false
+ const old = current.split('.').map(Number)
+ for (let i=0; i<3; i++) {
+  const v=Number(next[i+1])
+  if (v!==old[i]) return v>old[i]
+ }
+ return false
+}
 function render({games,news}){
+const useFeed=newer(games[0].version,bundled)&&games[0].links.length>0
 const en=document.documentElement.lang.startsWith('en'),tr=s=>en&&Object.hasOwn(translate,s)?translate[s]:s
 all('.hm-generated').forEach(n=>n.remove())
 const link=l=>{const a=make('a','hm-download hm-generated',tr(l.label));a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';return a}
@@ -13,13 +28,13 @@ function actions(node,g){if(!node||!g.links.length)return
  const block=make('div','hm-links hm-generated');g.links.forEach(l=>block.append(link(l)));node.after(block)}
 if(game<0){
  games.forEach((g,i)=>{
- const card=$('#studio-'+ids[i]);if(!card)return
+ const card=$('#studio-'+ids[i]);if(!card||(!i&&!useFeed))return
  text($('.portfolio-meta span',card),g.version);text($('.portfolio-status',card),tr(g.status))
  if(i){const un=$('.portfolio-unavailable',card);if(un)un.style.display=g.links.length?'none':''
  actions($('.portfolio-actions',card),g)}
  })
  const g=games[0],box=$('#download .downloads')
- if(box){
+ if(box&&useFeed){
  const play=$('[data-play]',box)
  const icon=name=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS(svg.namespaceURI,'use');svg.classList.add('icon');svg.setAttribute('aria-hidden','true');use.setAttribute('href','icons/ui.svg#'+name);svg.append(use);return svg}
  all('a:not([data-play])',box).forEach(n=>n.remove())
@@ -31,7 +46,7 @@ if(game<0){
  a.append(icon(kind),span,icon('download'));box.insertBefore(a,play)})
  text(play?.querySelector('strong'),(en?'Browser':'在线试玩')+' · '+g.version)
  all('[data-dialog="download"]').forEach(a=>a.href='#download')
- const note=$('p.note');if(note)text(note,note.textContent.replace('1.6.1',()=>g.version))
+ const note=$('p.note');if(note)text(note,note.textContent.replace(bundled,()=>g.version))
  }
 }else{
  const g=games[game],facts=all('.facts dd')
