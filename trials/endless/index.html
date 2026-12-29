@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="同一支车队，三种鸣笛打法。拖动 256 波战斗记录，比较破万速度、战术、耐久与结算。"
+    />
+    <title>破万之后，还要鸣笛吗？ · 末日列车 1.7.0</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color: #301d18;
+        background: #f8f1e7;
+        font:
+          16px/1.62 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        --ink: #301d18;
+        --action: #ac3810;
+        --muted: #775746;
+        --paper: #fffaf4;
+        --edge: #ddc5a9;
+        --rose: #a32849;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      dd,
+      dl {
+        margin: 0;
+      }
+      main {
+        width: min(1120px, 92vw);
+        margin: auto;
+        padding-bottom: 36px;
+      }
+      a {
+        color: #983315;
+        font-weight: 700;
+        text-underline-offset: 4px;
+      }
+      :focus-visible {
+        outline: 3px solid #c54c0b;
+        outline-offset: 4px;
+      }
+      header,
+      footer,
+      .row,
+      .deck,
+      .tw,
+      .strip,
+      .readout,
+      .links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 16px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        font-size: 14px;
+        padding: 20px 0;
+      }
+      header strong {
+        font:
+          700 20px/1.5 Georgia,
+          serif;
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        background: #4a1d20;
+        border-radius: 20px;
+        overflow: hidden;
+        padding: clamp(24px, 5vw, 56px);
+        min-height: 286px;
+        color: #fffcf6;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero img,
+      .hero:after {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        object-fit: cover;
+        object-position: 63% 53%;
+      }
+      .hero:after {
+        content: '';
+        background: linear-gradient(100deg, #250a0ded 0%, #2009029b 49%, transparent 87%);
+      }
+      .kicker,
+      .eyebrow,
+      .pre {
+        font-size: 13px;
+        font-weight: 820;
+        letter-spacing: 0.1em;
+      }
+      .kicker {
+        color: #ffd681;
+      }
+      h1 {
+        font-size: clamp(37px, 5vw, 59px);
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        margin: 10px 0 17px;
+        text-wrap: balance;
+      }
+      h1 em {
+        font-style: normal;
+        color: #ffcb72;
+      }
+      .hero p {
+        max-width: 33em;
+        color: #fff2de;
+        line-height: 1.8;
+        text-wrap: pretty;
+      }
+      h2 {
+        font-size: clamp(22px, 3vw, 31px);
+        letter-spacing: -0.03em;
+        line-height: 1.3;
+      }
+      h3 {
+        font-size: 20px;
+        line-height: 1.4;
+      }
+      .tools {
+        margin: 28px 0 17px;
+        align-items: flex-end;
+        gap: 14px 28px;
+      }
+      .eyebrow {
+        color: var(--action);
+        margin-bottom: 5px;
+      }
+      .buttons {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        font-weight: 690;
+        font-size: 15px;
+        color: var(--ink);
+        cursor: pointer;
+        border: 1px solid var(--edge);
+        border-radius: 10px;
+        background: var(--paper);
+        min-height: 44px;
+        padding: 8px 16px;
+        touch-action: manipulation;
+      }
+      button[aria-pressed='true'],
+      button:hover:not(:disabled) {
+        color: #fff8eb;
+        background: var(--action);
+        border-color: var(--action);
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      .deck {
+        align-items: stretch;
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
+      .deck button {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        padding: 15px 20px;
+        position: relative;
+        line-height: 1.35;
+        background: #fffaf3;
+        color: var(--ink);
+        font-size: 17px;
+      }
+      .deck button[aria-pressed='true'] {
+        background: #fff2d7;
+        box-shadow: 0 0 0 2px var(--c) inset;
+        border-color: var(--c);
+      }
+      .deck button:hover {
+        color: var(--ink);
+        background: #ffeacd;
+        border-color: var(--c);
+      }
+      .deck button[aria-pressed='true']:after {
+        content: '✓';
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        color: var(--c);
+        font-weight: 900;
+      }
+      i {
+        display: inline-block;
+        margin: 0 8px 2px 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .deck b {
+        display: block;
+        font-size: clamp(22px, 3vw, 33px);
+        font-weight: 850;
+        color: var(--c);
+        margin: 6px 0 2px;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.035em;
+      }
+      .deck span,
+      .mini,
+      .caption,
+      summary {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .deck small {
+        font-size: 13px;
+        font-weight: 580;
+        letter-spacing: 0;
+      }
+      .strip {
+        margin: 18px 0;
+        background: #46211b;
+        color: #fff6e4;
+        border-radius: 13px;
+        padding: 20px 25px;
+        gap: 14px;
+      }
+      dt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      dd {
+        font-variant-numeric: tabular-nums;
+        line-height: 1.25;
+        font-size: clamp(19px, 2.4vw, 27px);
+        font-weight: 790;
+        margin-top: 5px;
+      }
+      .strip dt {
+        color: #efcfa6;
+      }
+      .strip dd {
+        color: #ffe1a9;
+      }
+      .caption {
+        max-width: 60em;
+      }
+      .graph {
+        margin: 23px 0 10px;
+        padding: 24px clamp(14px, 3vw, 30px);
+        border-radius: 15px;
+        background: var(--paper);
+        border: 1px solid var(--edge);
+      }
+      .tw {
+        align-items: baseline;
+        gap: 5px 14px;
+      }
+      #plot {
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        height: 246px;
+        user-select: none;
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+      #plot text {
+        font:
+          12px system-ui,
+          'Microsoft YaHei',
+          sans-serif;
+        fill: #75513b;
+      }
+      #plot text.hot {
+        fill: var(--chosen, #a43813);
+        font-weight: 780;
+      }
+      .seek {
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        gap: 12px;
+        align-items: center;
+      }
+      .seek button {
+        padding: 0;
+        font-size: 25px;
+      }
+      input {
+        margin: 0;
+        width: 100%;
+        min-width: 0;
+        accent-color: var(--chosen, #a43813);
+        height: 43px;
+        cursor: pointer;
+      }
+      #jump {
+        margin-top: 10px;
+        justify-content: center;
+      }
+      #jump button {
+        font-size: 14px;
+        min-height: 40px;
+        padding: 7px 10px;
+      }
+      #jump .tick {
+        color: #6c230d;
+        background: #ffe7c5;
+        border-color: #cc7832;
+      }
+      .readout {
+        margin-top: 24px;
+        border-top: 1px solid var(--edge);
+        padding-top: 23px;
+        align-items: baseline;
+      }
+      .readout b {
+        color: var(--action);
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+        margin: 16px 0 23px;
+      }
+      .twins {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 14px 0 0;
+      }
+      .story {
+        padding: 18px 20px;
+        border-radius: 10px;
+        background: #f5e9da;
+      }
+      .story h3 {
+        font-size: 18px;
+      }
+      .story p {
+        color: #644333;
+        font-size: 15px;
+        margin-top: 6px;
+      }
+      #cargo {
+        color: var(--action);
+        font-size: 14px;
+      }
+      #read {
+        color: var(--muted);
+        font-size: 15px;
+        margin-top: 5px;
+      }
+      #integrity {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: #dcc6b1;
+        margin: 9px 0 4px;
+      }
+      #integrity div {
+        background: linear-gradient(90deg, #b2361a, #ed9136);
+        height: 100%;
+      }
+      .after {
+        margin: 21px 0 0;
+      }
+      details {
+        margin-top: 28px;
+        padding: 17px 0;
+        border-top: 1px solid var(--edge);
+        border-bottom: 1px solid var(--edge);
+      }
+      details p {
+        font-size: 14px;
+        color: #705342;
+        margin: 10px 0;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+        color: #802809;
+        font-size: 15px;
+      }
+      .links {
+        gap: 10px 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 750px) {
+        header {
+          padding: 15px 0;
+        }
+        header strong {
+          font-size: 18px;
+        }
+        .hero {
+          min-height: 360px;
+          justify-content: flex-end;
+          padding: 21px 18px;
+        }
+        .hero:after {
+          background: linear-gradient(0deg, #271010fa 0%, #251009af 52%, transparent 95%);
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        h1 em {
+          display: block;
+        }
+        h1 {
+          max-width: 6.6em;
+          font-size: 36px;
+        }
+        .eyebrow {
+          font-size: 12px;
+        }
+        .deck {
+          flex-direction: column;
+          gap: 7px;
+        }
+        .deck button {
+          padding: 10px 15px 12px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 2px 6px;
+          align-items: center;
+          font-size: 15px;
+        }
+        .deck b {
+          grid-row: 1/3;
+          grid-column: 2;
+          margin: 0;
+          font-size: 26px;
+        }
+        .deck span {
+          font-size: 13px;
+        }
+        .deck button[aria-pressed='true']:after {
+          content: none;
+        }
+        .deck button[aria-pressed='true'] strong:after {
+          content: ' ✓';
+          color: var(--c);
+        }
+        .strip {
+          padding: 17px;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 17px 6px;
+        }
+        #plot {
+          height: 205px;
+        }
+        .twins {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .tiles {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tools {
+          margin: 23px 0 14px;
+          gap: 10px;
+        }
+        h3 {
+          font-size: 18px;
+        }
+        .graph {
+          margin-top: 19px;
+          padding: 18px 13px;
+        }
+        #jump {
+          justify-content: flex-start;
+        }
+        dt {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 365px) {
+        header {
+          gap: 1px 10px;
+        }
+        header strong {
+          font-size: 16px;
+        }
+        header a {
+          font-size: 12px;
+        }
+        .deck small {
+          display: none;
+        }
+        .deck button {
+          padding: 10px 12px;
+        }
+        .deck b {
+          font-size: 22px;
+        }
+        button {
+          font-size: 14px;
+          padding: 7px 12px;
+        }
+        h1 {
+          font-size: 31px;
+        }
+        .strip {
+          padding: 14px 12px;
+        }
+        .strip dd {
+          font-size: 17px;
+        }
+        .hero {
+          min-height: 320px;
+        }
+      }
+
+      .brand {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      #language {
+        font-size: 13px;
+        background: transparent;
+        color: #872a10;
+        padding: 4px 12px;
+        min-height: 40px;
+      }
+      #language:hover {
+        background: #ffdfbb;
+      }
+      :lang(en) h1 {
+        max-width: 15em;
+        line-height: 1.03;
+      }
+      :lang(en) .kicker {
+        letter-spacing: 0.07em;
+      }
+      :lang(en) .hero p {
+        line-height: 1.55;
+      }
+      :lang(en) .story p {
+        line-height: 1.45;
+      }
+      @media (max-width: 750px) {
+        :lang(en) h1 {
+          font-size: clamp(30px, 6.4vw, 37px);
+          max-width: 12em;
+        }
+        :lang(en) .hero {
+          min-height: 390px;
+        }
+        :lang(en) .deck button {
+          padding: 11px 12px;
+          gap: 6px;
+        }
+        :lang(en) .deck button span {
+          font-size: 12px;
+        }
+        :lang(en) .deck b {
+          font-size: 22px;
+        }
+        :lang(en) .deck small {
+          display: block;
+          text-align: right;
+          font-size: 11px;
+        }
+        :lang(en) .buttons button {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        header {
+          padding: 10px 0;
+          gap: 4px 8px;
+        }
+        header strong {
+          font-size: 16px;
+        }
+        header .links {
+          gap: 12px;
+        }
+        header a {
+          font-size: 13px;
+        }
+        :lang(en) .hero p {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 365px) {
+        header strong {
+          font-size: 14px;
+        }
+        .deck small {
+          display: block;
+          text-align: right;
+          font-size: 11px;
+        }
+        header a,
+        #language {
+          font-size: 12px;
+        }
+        header .links {
+          gap: 8px;
+        }
+        #language {
+          padding: 4px 9px;
+        }
+        :lang(en) .kicker {
+          font-size: 11px;
+        }
+        :lang(en) .deck button span {
+          font-size: 11px;
+        }
+        :lang(en) .buttons button {
+          padding: 7px 9px;
+        }
+      }
+      @media print {
+        .seek,
+        #jump,
+        #language,
+        header .links,
+        footer .links {
+          display: none;
+        }
+        .graph,
+        .story,
+        .deck {
+          break-inside: avoid;
+        }
+        main {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://honmameike.github.io/"><strong>HonmaMeike Studio</strong></a>
+        <div class="links">
+          <button type="button" id="language" lang="en">English</button
+          ><a href="https://honmameike.github.io/play/" data-en="Play online">在线试玩 ↗</a>
+        </div>
+      </header>
+      <section class="hero">
+        <img src="../../media/updates/infinity.webp" alt="" />
+        <div class="kicker" data-en="LAST TRAIN   /   1.7.0   ·   ENDLESS HORDE">
+          末日列车　 /　 1.7.0　 ·　 万怪无尽
+        </div>
+        <h1>
+          <span data-en="10,000 kills. ">破万之后，</span
+          ><em data-en="Keep sounding the horn?">还要鸣笛吗？</em>
+        </h1>
+        <p
+          data-en="This train hit 10,000 kills in wave 21. Sounding the horn every wave took it through wave 69. Stopping after wave 21 let it clear 13 more waves and take home another 1,820 rivets."
+        >
+          这支车队在第 21 波击破了第 10,000 只怪物。之后每波继续鸣笛，守过 69 波。要是就此收手，能多守 13
+          波，还能多带回 1,820 铆币。
+        </p>
+      </section>
+      <div class="row tools">
+        <div>
+          <div class="eyebrow" data-en="01   /   COMPARE RUNS">01　 /　 对比战果</div>
+          <h2 data-en="When should you use the horn?">怎么鸣笛更划算？</h2>
+        </div>
+        <div class="buttons" role="group" aria-label="测试车队" data-label="Train">
+          <button data-fleet="starter" aria-pressed="false" data-en="Starter train">初始列车</button
+          ><button data-fleet="veteran" aria-pressed="true" data-en="Veteran train">养成车队</button>
+        </div>
+      </div>
+      <div
+        id="runs"
+        role="group"
+        aria-label="鸣笛方式和本局击破数"
+        data-label="Horn policy and total kills"
+        class="deck"
+      ></div>
+      <div class="strip" id="scores" aria-live="polite"></div>
+      <p class="caption" id="takeaway"></p>
+      <section class="graph" aria-labelledby="heading">
+        <div class="tw">
+          <div>
+            <div class="eyebrow" data-en="02   /   EXPLORE THE WAVES">02　 /　 拖动回看</div>
+            <h2 id="heading" data-en="Inside each wave">每一波，发生了什么？</h2>
+          </div>
+          <span class="mini" data-en="Cumulative kills by wave">累计击破数　 /　 波次</span>
+        </div>
+        <svg
+          id="plot"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="不同鸣笛方式的累计击破数"
+          data-label="Cumulative kills for each horn policy"
+        ></svg>
+        <div class="seek">
+          <button id="prev" aria-label="上一波" data-label="Previous wave">‹</button
+          ><input
+            type="range"
+            min="1"
+            value="21"
+            max="83"
+            aria-label="回看第几波"
+            data-label="Selected wave"
+            id="wave"
+          /><button id="next" aria-label="下一波" data-label="Next wave">›</button>
+        </div>
+        <div
+          class="buttons"
+          id="jump"
+          role="group"
+          aria-label="跳到关键波次"
+          data-label="Jump to a key wave"
+        ></div>
+        <section aria-live="polite" aria-atomic="true">
+          <div class="readout">
+            <h3 id="location"></h3>
+            <b id="outcome"></b>
+          </div>
+          <p id="read"></p>
+          <div class="tiles" id="result"></div>
+          <div class="twins">
+            <div class="story">
+              <h3 id="hp"></h3>
+              <div id="integrity" aria-hidden="true"><div></div></div>
+              <p id="hull"></p>
+              <p id="cargo"></p>
+            </div>
+            <div class="story">
+              <h3 id="card"></h3>
+              <p id="explain"></p>
+              <p id="tip"></p>
+            </div>
+          </div>
+          <p class="after mini" id="nextgoal"></p>
+        </section>
+      </section>
+      <details>
+        <summary data-en="How were these five runs tested?">这五场战斗是怎么测的？</summary>
+        <p
+          data-en="These simulations use the released combat code at 60 steps per second, with crew assistance and recommended tactics. We ran a starter train and a veteran save until defeat. Each horn call was made at the start of a wave. The two runs that used the horn from the start match through wave 21. One stopped calling in enemies on wave 22."
+        >
+          这份战报使用正式版的战斗逻辑，按每秒 60
+          个模拟步执行到首次战败。用初始车队和同一份旧版养成存档，开启乘客辅助，每波从三张战术里选系统推荐项。需要鸣笛时都在开波鸣笛。破万后停鸣的一组从下一波起停止。前
+          21 波与全程鸣笛的记录逐项相同。
+        </p>
+        <p
+          data-en="Kills include the last wave even on defeat. Only waves fully cleared count toward the wave record. Combat times exclude card selection. The peak shows how many enemies were active at the same time. Enemy order, loadout and tactics affect the outcome."
+        >
+          图表包含战败当波的击破数。波数只计已经守住的波次。时间按游戏内战斗计算，四舍五入到秒，不含选卡停留。峰值代表模拟中同时活动的敌人数。关卡编组、怪群和选卡都会改变结果。
+        </p>
+        <p
+          data-en="The data is built in. Once loaded, you can explore offline. This report never reads, changes or uploads player saves. Opening the game online needs a connection."
+        >
+          战斗数据随这份战报保存，可直接断网浏览。页面不会读取、修改或上传玩家存档。在线试玩另需联网加载。
+        </p>
+      </details>
+      <footer>
+        <span>© 2026 HonmaMeike Studio</span>
+        <div class="links">
+          <a
+            href="https://github.com/HonmaMeike/Goyyui/blob/main/tests/infinity-distance.mjs"
+            data-en="Test script"
+            >复测脚本 ↗</a
+          ><a href="https://github.com/HonmaMeike/Goyyui/releases/tag/v1.7.0" data-en="Release notes"
+            >正式发行页 ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      {
+        "cases":[
+          {"player":"starter","horn":false,"dt":0.016666666666666666,"reported":0,"peak":67,"score":{"cleared":9,"kills":2172,"combo":340,"elite":96,"horns":0,"elapsed":1991,"coins":348,"stars":60,"alloy":7,"first":3,"lost":true},"totals":[
+            {"wave":1,"scene":"rust","count":90,"peak":21,"win":true,"seconds":16.52,"kills":90,"cumulative":90,"horn":false,"elapsed":17,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":88,"burst":22,"region":"锈湾前哨","hull":10000,"finish":9858,"ready":10000,"bank":0,"unbanked":28,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":1},
+            {"wave":2,"scene":"wind","count":116,"peak":28,"win":true,"seconds":16.05,"kills":116,"cumulative":206,"horn":false,"elapsed":33,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":116,"burst":29,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":60,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":1},
+            {"wave":3,"scene":"hive","count":156,"peak":33,"win":true,"seconds":16.88,"kills":156,"cumulative":362,"horn":false,"elapsed":49,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":144,"burst":36,"region":"蜂巢关","hull":10000,"finish":9552,"ready":10000,"bank":0,"unbanked":96,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":2},
+            {"wave":4,"scene":"rust","count":172,"peak":43,"win":true,"seconds":19.77,"kills":172,"cumulative":534,"horn":false,"elapsed":69,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":172,"burst":43,"region":"锈湾前哨","hull":10000,"finish":9812,"ready":10000,"bank":0,"unbanked":136,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":1},
+            {"wave":5,"scene":"city","count":204,"peak":50,"win":true,"seconds":26.5,"kills":204,"cumulative":738,"horn":false,"elapsed":96,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":200,"burst":50,"region":"曙光城","hull":10000,"finish":9493,"ready":10000,"bank":240,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":1},
+            {"wave":6,"scene":"marsh","count":230,"peak":49,"win":true,"seconds":19.38,"kills":230,"cumulative":968,"horn":false,"elapsed":115,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":228,"burst":57,"region":"荆棘沼泽","hull":10000,"finish":6908,"ready":7609,"bank":240,"unbanked":48,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":1},
+            {"wave":7,"scene":"rust","count":260,"peak":47,"win":true,"seconds":16.95,"kills":260,"cumulative":1228,"horn":false,"elapsed":132,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":256,"burst":64,"region":"锈湾前哨","hull":7609,"finish":6088,"ready":6788,"bank":240,"unbanked":100,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":1},
+            {"wave":8,"scene":"lake","count":290,"peak":67,"win":true,"seconds":17.48,"kills":290,"cumulative":1518,"horn":false,"elapsed":150,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":284,"burst":71,"region":"冰封湖","hull":6788,"finish":6189,"ready":6890,"bank":240,"unbanked":156,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":1},
+            {"wave":9,"scene":"city","count":314,"peak":59,"win":true,"seconds":18.63,"kills":314,"cumulative":1832,"horn":false,"elapsed":168,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":312,"burst":78,"region":"曙光城","hull":6890,"finish":9799,"ready":10000,"bank":240,"unbanked":216,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":2},
+            {"wave":10,"scene":"city","count":340,"peak":61,"win":false,"seconds":30.85,"kills":340,"cumulative":2172,"horn":false,"elapsed":199,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":340,"burst":85,"region":"曙光城","hull":10000,"finish":0}
+          ]},
+          {"player":"veteran","horn":false,"dt":0.016666666666666666,"reported":1,"peak":92,"crossAt":24,"score":{"cleared":82,"kills":74402,"combo":1148,"elite":4017,"horns":0,"elapsed":19049,"coins":13224,"stars":340,"alloy":42,"first":6,"lost":true},"totals":[
+            {"wave":1,"scene":"rust","count":90,"peak":8,"win":true,"seconds":14.38,"kills":90,"cumulative":90,"horn":false,"elapsed":14,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":88,"burst":22,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":28,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":1},
+            {"wave":2,"scene":"wind","count":118,"peak":10,"win":true,"seconds":14.73,"kills":118,"cumulative":208,"horn":false,"elapsed":29,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":116,"burst":29,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":60,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":2},
+            {"wave":3,"scene":"hive","count":148,"peak":12,"win":true,"seconds":15.25,"kills":148,"cumulative":356,"horn":false,"elapsed":44,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":144,"burst":36,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":96,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":1},
+            {"wave":4,"scene":"rust","count":172,"peak":14,"win":true,"seconds":15.68,"kills":172,"cumulative":528,"horn":false,"elapsed":60,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":172,"burst":43,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":136,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":1},
+            {"wave":5,"scene":"city","count":206,"peak":16,"win":true,"seconds":23.6,"kills":207,"cumulative":735,"horn":false,"elapsed":84,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":200,"burst":50,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":240,"unbanked":0,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":3},
+            {"wave":6,"scene":"marsh","count":234,"peak":18,"win":true,"seconds":16.45,"kills":234,"cumulative":969,"horn":false,"elapsed":100,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":228,"burst":57,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":240,"unbanked":48,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":1},
+            {"wave":7,"scene":"rust","count":258,"peak":20,"win":true,"seconds":16.83,"kills":258,"cumulative":1227,"horn":false,"elapsed":117,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":256,"burst":64,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":240,"unbanked":100,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":1},
+            {"wave":8,"scene":"lake","count":288,"peak":20,"win":true,"seconds":17.37,"kills":288,"cumulative":1515,"horn":false,"elapsed":134,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":284,"burst":71,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":240,"unbanked":156,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":1},
+            {"wave":9,"scene":"city","count":316,"peak":21,"win":true,"seconds":17.72,"kills":316,"cumulative":1831,"horn":false,"elapsed":152,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":312,"burst":78,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":240,"unbanked":216,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":2},
+            {"wave":10,"scene":"city","count":342,"peak":22,"win":true,"seconds":25.5,"kills":343,"cumulative":2174,"horn":false,"elapsed":178,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":340,"burst":85,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":580,"unbanked":0,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":2},
+            {"wave":11,"scene":"hive","count":372,"peak":23,"win":true,"seconds":18.6,"kills":372,"cumulative":2546,"horn":false,"elapsed":196,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":368,"burst":92,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":580,"unbanked":68,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":1},
+            {"wave":12,"scene":"rust","count":410,"peak":25,"win":true,"seconds":19.02,"kills":410,"cumulative":2956,"horn":false,"elapsed":215,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":396,"burst":99,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":580,"unbanked":140,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":1},
+            {"wave":13,"scene":"forge","count":438,"peak":24,"win":true,"seconds":19.43,"kills":438,"cumulative":3394,"horn":false,"elapsed":235,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":424,"burst":106,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":580,"unbanked":216,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":3},
+            {"wave":14,"scene":"marsh","count":466,"peak":26,"win":true,"seconds":19.88,"kills":466,"cumulative":3860,"horn":false,"elapsed":254,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":452,"burst":113,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":580,"unbanked":296,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":2},
+            {"wave":15,"scene":"city","count":498,"peak":26,"win":true,"seconds":27.12,"kills":499,"cumulative":4359,"horn":false,"elapsed":282,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":480,"burst":120,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1020,"unbanked":0,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":1},
+            {"wave":16,"scene":"lake","count":536,"peak":28,"win":true,"seconds":20.73,"kills":536,"cumulative":4895,"horn":false,"elapsed":302,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":508,"burst":127,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":1020,"unbanked":88,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":3},
+            {"wave":17,"scene":"city","count":550,"peak":28,"win":true,"seconds":21.1,"kills":550,"cumulative":5445,"horn":false,"elapsed":323,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":536,"burst":134,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1020,"unbanked":180,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":2},
+            {"wave":18,"scene":"wind","count":590,"peak":31,"win":true,"seconds":21.6,"kills":590,"cumulative":6035,"horn":false,"elapsed":345,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":564,"burst":141,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":1020,"unbanked":276,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":3},
+            {"wave":19,"scene":"hive","count":612,"peak":33,"win":true,"seconds":21.85,"kills":612,"cumulative":6647,"horn":false,"elapsed":367,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":592,"burst":148,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":1020,"unbanked":376,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":3},
+            {"wave":20,"scene":"city","count":644,"peak":34,"win":true,"seconds":28.33,"kills":645,"cumulative":7292,"horn":false,"elapsed":395,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":620,"burst":155,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1560,"unbanked":0,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":1},
+            {"wave":21,"scene":"forge","count":686,"peak":31,"win":true,"seconds":22.72,"kills":686,"cumulative":7978,"horn":false,"elapsed":418,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":648,"burst":162,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":1560,"unbanked":108,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":2},
+            {"wave":22,"scene":"marsh","count":710,"peak":34,"win":true,"seconds":23.02,"kills":710,"cumulative":8688,"horn":false,"elapsed":441,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":676,"burst":169,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":1560,"unbanked":220,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":2},
+            {"wave":23,"scene":"rust","count":738,"peak":36,"win":true,"seconds":23.02,"kills":738,"cumulative":9426,"horn":false,"elapsed":464,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":704,"burst":176,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":1560,"unbanked":336,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":2},
+            {"wave":24,"scene":"lake","count":774,"peak":39,"win":true,"seconds":22.88,"kills":774,"cumulative":10200,"horn":false,"elapsed":487,"first":482,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":732,"burst":183,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":1560,"unbanked":456,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":2},
+            {"wave":25,"scene":"city","count":796,"peak":36,"win":true,"seconds":29.2,"kills":797,"cumulative":10997,"horn":false,"elapsed":516,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":760,"burst":190,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2200,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":1},
+            {"wave":26,"scene":"wind","count":834,"peak":37,"win":true,"seconds":23.02,"kills":834,"cumulative":11831,"horn":false,"elapsed":539,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":788,"burst":197,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":2200,"unbanked":128,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":3},
+            {"wave":27,"scene":"hive","count":846,"peak":41,"win":true,"seconds":23.6,"kills":846,"cumulative":12677,"horn":false,"elapsed":563,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":816,"burst":204,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":2200,"unbanked":260,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":3},
+            {"wave":28,"scene":"rust","count":876,"peak":46,"win":true,"seconds":23.02,"kills":876,"cumulative":13553,"horn":false,"elapsed":586,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":844,"burst":211,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2200,"unbanked":396,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":3},
+            {"wave":29,"scene":"forge","count":916,"peak":43,"win":true,"seconds":23.17,"kills":916,"cumulative":14469,"horn":false,"elapsed":609,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":872,"burst":218,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":2200,"unbanked":536,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":2},
+            {"wave":30,"scene":"city","count":938,"peak":43,"win":true,"seconds":28.92,"kills":939,"cumulative":15408,"horn":false,"elapsed":638,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":900,"burst":225,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2940,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":2},
+            {"wave":31,"scene":"rust","count":976,"peak":47,"win":true,"seconds":23.02,"kills":976,"cumulative":16384,"horn":false,"elapsed":661,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":928,"burst":232,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2940,"unbanked":148,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":3},
+            {"wave":32,"scene":"lake","count":994,"peak":50,"win":true,"seconds":23.17,"kills":994,"cumulative":17378,"horn":false,"elapsed":684,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":956,"burst":239,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":2940,"unbanked":300,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":3},
+            {"wave":33,"scene":"city","count":1040,"peak":53,"win":true,"seconds":23.6,"kills":1040,"cumulative":18418,"horn":false,"elapsed":708,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":984,"burst":246,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2940,"unbanked":456,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":4},
+            {"wave":34,"scene":"wind","count":1064,"peak":50,"win":true,"seconds":23.1,"kills":1064,"cumulative":19482,"horn":false,"elapsed":731,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1012,"burst":253,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":2940,"unbanked":616,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":4},
+            {"wave":35,"scene":"city","count":1092,"peak":62,"win":true,"seconds":28.88,"kills":1093,"cumulative":20575,"horn":false,"elapsed":760,"first":null,"gate":true,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1040,"burst":260,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":3780,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":5},
+            {"wave":36,"scene":"rust","count":1120,"peak":58,"win":true,"seconds":22.98,"kills":1120,"cumulative":21695,"horn":false,"elapsed":782,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1068,"burst":267,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":3780,"unbanked":168,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":6},
+            {"wave":37,"scene":"forge","count":1146,"peak":55,"win":true,"seconds":23.03,"kills":1146,"cumulative":22841,"horn":false,"elapsed":806,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":3780,"unbanked":340,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":7},
+            {"wave":38,"scene":"marsh","count":1136,"peak":59,"win":true,"seconds":23.22,"kills":1136,"cumulative":23977,"horn":false,"elapsed":829,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":3780,"unbanked":516,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":5},
+            {"wave":39,"scene":"rust","count":1142,"peak":55,"win":true,"seconds":23.13,"kills":1142,"cumulative":25119,"horn":false,"elapsed":852,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":3780,"unbanked":696,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":8},
+            {"wave":40,"scene":"city","count":1130,"peak":68,"win":true,"seconds":28.88,"kills":1131,"cumulative":26250,"horn":false,"elapsed":881,"first":null,"gate":true,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":4720,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":9},
+            {"wave":41,"scene":"city","count":1148,"peak":62,"win":true,"seconds":23.02,"kills":1148,"cumulative":27398,"horn":false,"elapsed":904,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":4720,"unbanked":188,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":6},
+            {"wave":42,"scene":"wind","count":1142,"peak":60,"win":true,"seconds":23.17,"kills":1142,"cumulative":28540,"horn":false,"elapsed":927,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":4720,"unbanked":380,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":7},
+            {"wave":43,"scene":"hive","count":1124,"peak":69,"win":true,"seconds":23.02,"kills":1124,"cumulative":29664,"horn":false,"elapsed":950,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":4720,"unbanked":576,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":10},
+            {"wave":44,"scene":"rust","count":1142,"peak":74,"win":true,"seconds":23.02,"kills":1142,"cumulative":30806,"horn":false,"elapsed":973,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":4720,"unbanked":772,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":3},
+            {"wave":45,"scene":"city","count":1120,"peak":71,"win":true,"seconds":27.85,"kills":1121,"cumulative":31927,"horn":false,"elapsed":1001,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5748,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":11},
+            {"wave":46,"scene":"marsh","count":1130,"peak":73,"win":true,"seconds":22.78,"kills":1130,"cumulative":33057,"horn":false,"elapsed":1024,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":5748,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":12},
+            {"wave":47,"scene":"rust","count":1116,"peak":64,"win":true,"seconds":22.88,"kills":1116,"cumulative":34173,"horn":false,"elapsed":1046,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":5748,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":13},
+            {"wave":48,"scene":"lake","count":1136,"peak":72,"win":true,"seconds":23.02,"kills":1136,"cumulative":35309,"horn":false,"elapsed":1070,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":5748,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":14},
+            {"wave":49,"scene":"city","count":1148,"peak":69,"win":true,"seconds":23.6,"kills":1148,"cumulative":36457,"horn":false,"elapsed":1093,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5748,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":15},
+            {"wave":50,"scene":"city","count":1126,"peak":76,"win":true,"seconds":28.53,"kills":1127,"cumulative":37584,"horn":false,"elapsed":1122,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":6788,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":16},
+            {"wave":51,"scene":"hive","count":1130,"peak":75,"win":true,"seconds":23.02,"kills":1130,"cumulative":38714,"horn":false,"elapsed":1145,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":6788,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":17},
+            {"wave":52,"scene":"rust","count":1118,"peak":75,"win":true,"seconds":23.08,"kills":1118,"cumulative":39832,"horn":false,"elapsed":1168,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":6788,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":18},
+            {"wave":53,"scene":"forge","count":1128,"peak":80,"win":true,"seconds":23.73,"kills":1128,"cumulative":40960,"horn":false,"elapsed":1191,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":6788,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":19},
+            {"wave":54,"scene":"marsh","count":1128,"peak":79,"win":true,"seconds":23.73,"kills":1128,"cumulative":42088,"horn":false,"elapsed":1215,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":6788,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":20},
+            {"wave":55,"scene":"city","count":1146,"peak":67,"win":true,"seconds":27.35,"kills":1147,"cumulative":43235,"horn":false,"elapsed":1243,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":7828,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":21},
+            {"wave":56,"scene":"lake","count":1136,"peak":81,"win":true,"seconds":22.78,"kills":1136,"cumulative":44371,"horn":false,"elapsed":1265,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":7828,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":22},
+            {"wave":57,"scene":"city","count":1132,"peak":79,"win":true,"seconds":23.85,"kills":1132,"cumulative":45503,"horn":false,"elapsed":1289,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":7828,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":23},
+            {"wave":58,"scene":"wind","count":1128,"peak":73,"win":true,"seconds":23.32,"kills":1128,"cumulative":46631,"horn":false,"elapsed":1312,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":7828,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":24},
+            {"wave":59,"scene":"hive","count":1126,"peak":77,"win":true,"seconds":23.02,"kills":1126,"cumulative":47757,"horn":false,"elapsed":1336,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":7828,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":25},
+            {"wave":60,"scene":"city","count":1138,"peak":75,"win":true,"seconds":28.5,"kills":1139,"cumulative":48896,"horn":false,"elapsed":1364,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":8868,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":26},
+            {"wave":61,"scene":"forge","count":1148,"peak":78,"win":true,"seconds":23.17,"kills":1148,"cumulative":50044,"horn":false,"elapsed":1387,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":8868,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":27},
+            {"wave":62,"scene":"marsh","count":1134,"peak":91,"win":true,"seconds":22.77,"kills":1134,"cumulative":51178,"horn":false,"elapsed":1410,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":8868,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":28},
+            {"wave":63,"scene":"rust","count":1118,"peak":76,"win":true,"seconds":23.63,"kills":1118,"cumulative":52296,"horn":false,"elapsed":1434,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":8868,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":29},
+            {"wave":64,"scene":"lake","count":1134,"peak":85,"win":true,"seconds":22.78,"kills":1134,"cumulative":53430,"horn":false,"elapsed":1456,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":8868,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":30},
+            {"wave":65,"scene":"city","count":1140,"peak":74,"win":true,"seconds":28.47,"kills":1141,"cumulative":54571,"horn":false,"elapsed":1485,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":9908,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":31},
+            {"wave":66,"scene":"wind","count":1138,"peak":74,"win":true,"seconds":23.67,"kills":1138,"cumulative":55709,"horn":false,"elapsed":1508,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":9908,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":32},
+            {"wave":67,"scene":"hive","count":1138,"peak":82,"win":true,"seconds":22.78,"kills":1138,"cumulative":56847,"horn":false,"elapsed":1531,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":9908,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":33},
+            {"wave":68,"scene":"rust","count":1114,"peak":88,"win":true,"seconds":22.73,"kills":1114,"cumulative":57961,"horn":false,"elapsed":1554,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":9908,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":34},
+            {"wave":69,"scene":"forge","count":1136,"peak":80,"win":true,"seconds":22.6,"kills":1136,"cumulative":59097,"horn":false,"elapsed":1577,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":9908,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":35},
+            {"wave":70,"scene":"city","count":1144,"peak":87,"win":true,"seconds":28.8,"kills":1145,"cumulative":60242,"horn":false,"elapsed":1605,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":10948,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":36},
+            {"wave":71,"scene":"rust","count":1144,"peak":81,"win":true,"seconds":22.8,"kills":1144,"cumulative":61386,"horn":false,"elapsed":1628,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":10948,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":37},
+            {"wave":72,"scene":"lake","count":1144,"peak":88,"win":true,"seconds":22.78,"kills":1144,"cumulative":62530,"horn":false,"elapsed":1651,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":10948,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":38},
+            {"wave":73,"scene":"city","count":1134,"peak":84,"win":true,"seconds":22.88,"kills":1134,"cumulative":63664,"horn":false,"elapsed":1674,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":10948,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":39},
+            {"wave":74,"scene":"wind","count":1130,"peak":78,"win":true,"seconds":23.02,"kills":1130,"cumulative":64794,"horn":false,"elapsed":1697,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":10948,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":40},
+            {"wave":75,"scene":"city","count":1132,"peak":83,"win":true,"seconds":28.5,"kills":1133,"cumulative":65927,"horn":false,"elapsed":1725,"first":null,"gate":true,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":11988,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":41},
+            {"wave":76,"scene":"rust","count":1128,"peak":92,"win":true,"seconds":22.78,"kills":1128,"cumulative":67055,"horn":false,"elapsed":1748,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":11988,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":42},
+            {"wave":77,"scene":"forge","count":1130,"peak":83,"win":true,"seconds":23.53,"kills":1130,"cumulative":68185,"horn":false,"elapsed":1772,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":11988,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":43},
+            {"wave":78,"scene":"marsh","count":1132,"peak":88,"win":true,"seconds":22.78,"kills":1132,"cumulative":69317,"horn":false,"elapsed":1794,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":11988,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":44},
+            {"wave":79,"scene":"rust","count":1136,"peak":81,"win":true,"seconds":22.78,"kills":1136,"cumulative":70453,"horn":false,"elapsed":1817,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":11988,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":45},
+            {"wave":80,"scene":"city","count":1134,"peak":91,"win":true,"seconds":29.75,"kills":1135,"cumulative":71588,"horn":false,"elapsed":1847,"first":null,"gate":true,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":13028,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":46},
+            {"wave":81,"scene":"city","count":1122,"peak":85,"win":true,"seconds":22.78,"kills":1122,"cumulative":72710,"horn":false,"elapsed":1870,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":13028,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":47},
+            {"wave":82,"scene":"wind","count":1132,"peak":84,"win":true,"seconds":22.6,"kills":1132,"cumulative":73842,"horn":false,"elapsed":1892,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":13028,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":48},
+            {"wave":83,"scene":"hive","count":1108,"peak":86,"win":false,"seconds":12.73,"kills":560,"cumulative":74402,"horn":false,"elapsed":1905,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":0}
+          ]},
+          {"player":"starter","horn":true,"dt":0.016666666666666666,"reported":0,"peak":86,"score":{"cleared":9,"kills":2727,"combo":430,"elite":157,"horns":10,"elapsed":1874,"coins":516,"stars":60,"alloy":7,"first":3,"lost":true},"totals":[
+            {"wave":1,"scene":"rust","count":112,"peak":27,"win":true,"seconds":14.58,"kills":112,"cumulative":112,"horn":true,"elapsed":15,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":88,"burst":22,"region":"锈湾前哨","hull":10000,"finish":9577,"ready":10000,"bank":0,"unbanked":52,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":1},
+            {"wave":2,"scene":"wind","count":147,"peak":33,"win":true,"seconds":14.82,"kills":147,"cumulative":259,"horn":true,"elapsed":29,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":116,"burst":29,"region":"长风高架","hull":10000,"finish":9728,"ready":10000,"bank":0,"unbanked":108,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":1},
+            {"wave":3,"scene":"hive","count":194,"peak":51,"win":true,"seconds":15.25,"kills":192,"cumulative":451,"horn":true,"elapsed":45,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":144,"burst":36,"region":"蜂巢关","hull":10000,"finish":8428,"ready":9129,"bank":0,"unbanked":168,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":2},
+            {"wave":4,"scene":"rust","count":219,"peak":51,"win":true,"seconds":15.88,"kills":219,"cumulative":670,"horn":true,"elapsed":61,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":172,"burst":43,"region":"锈湾前哨","hull":9129,"finish":8714,"ready":9414,"bank":0,"unbanked":232,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":1},
+            {"wave":5,"scene":"city","count":256,"peak":57,"win":true,"seconds":26.8,"kills":257,"cumulative":927,"horn":true,"elapsed":87,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":200,"burst":50,"region":"曙光城","hull":9414,"finish":9414,"ready":10000,"bank":360,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":1},
+            {"wave":6,"scene":"marsh","count":287,"peak":67,"win":true,"seconds":16.53,"kills":285,"cumulative":1212,"horn":true,"elapsed":104,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":228,"burst":57,"region":"荆棘沼泽","hull":10000,"finish":9275,"ready":9975,"bank":360,"unbanked":72,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":1},
+            {"wave":7,"scene":"rust","count":324,"peak":70,"win":true,"seconds":16.95,"kills":324,"cumulative":1536,"horn":true,"elapsed":121,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":256,"burst":64,"region":"锈湾前哨","hull":9975,"finish":9605,"ready":10000,"bank":360,"unbanked":148,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":1},
+            {"wave":8,"scene":"lake","count":365,"peak":70,"win":true,"seconds":18.07,"kills":365,"cumulative":1901,"horn":true,"elapsed":139,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":284,"burst":71,"region":"冰封湖","hull":10000,"finish":9796,"ready":10000,"bank":360,"unbanked":228,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":1},
+            {"wave":9,"scene":"city","count":396,"peak":83,"win":true,"seconds":17.63,"kills":396,"cumulative":2297,"horn":true,"elapsed":157,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":312,"burst":78,"region":"曙光城","hull":10000,"finish":9430,"ready":10000,"bank":360,"unbanked":312,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":2},
+            {"wave":10,"scene":"city","count":431,"peak":86,"win":false,"seconds":30.85,"kills":430,"cumulative":2727,"horn":true,"elapsed":187,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":340,"burst":85,"region":"曙光城","hull":10000,"finish":0}
+          ]},
+          {"player":"veteran","horn":true,"dt":0.016666666666666666,"reported":1,"peak":165,"crossAt":21,"score":{"cleared":69,"kills":75046,"combo":1455,"elite":5037,"horns":70,"elapsed":15780,"coins":11908,"stars":340,"alloy":39,"first":6,"lost":true},"totals":[
+            {"wave":1,"scene":"rust","count":112,"peak":12,"win":true,"seconds":14.2,"kills":112,"cumulative":112,"horn":true,"elapsed":14,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":88,"burst":22,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":52,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":1},
+            {"wave":2,"scene":"wind","count":147,"peak":14,"win":true,"seconds":14.53,"kills":147,"cumulative":259,"horn":true,"elapsed":29,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":116,"burst":29,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":108,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":2},
+            {"wave":3,"scene":"hive","count":186,"peak":18,"win":true,"seconds":14.92,"kills":186,"cumulative":445,"horn":true,"elapsed":44,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":144,"burst":36,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":168,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":1},
+            {"wave":4,"scene":"rust","count":219,"peak":22,"win":true,"seconds":15.68,"kills":219,"cumulative":664,"horn":true,"elapsed":59,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":172,"burst":43,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":232,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":1},
+            {"wave":5,"scene":"city","count":258,"peak":20,"win":true,"seconds":23.27,"kills":259,"cumulative":923,"horn":true,"elapsed":83,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":200,"burst":50,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":0,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":3},
+            {"wave":6,"scene":"marsh","count":293,"peak":25,"win":true,"seconds":16.98,"kills":293,"cumulative":1216,"horn":true,"elapsed":100,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":228,"burst":57,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":72,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":1},
+            {"wave":7,"scene":"rust","count":324,"peak":29,"win":true,"seconds":16.77,"kills":324,"cumulative":1540,"horn":true,"elapsed":116,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":256,"burst":64,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":148,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":1},
+            {"wave":8,"scene":"lake","count":361,"peak":31,"win":true,"seconds":17.37,"kills":361,"cumulative":1901,"horn":true,"elapsed":134,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":284,"burst":71,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":228,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":1},
+            {"wave":9,"scene":"city","count":394,"peak":33,"win":true,"seconds":17.8,"kills":394,"cumulative":2295,"horn":true,"elapsed":152,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":312,"burst":78,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":312,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":2},
+            {"wave":10,"scene":"city","count":427,"peak":31,"win":true,"seconds":25.5,"kills":428,"cumulative":2723,"horn":true,"elapsed":177,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":340,"burst":85,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":0,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":2},
+            {"wave":11,"scene":"hive","count":468,"peak":34,"win":true,"seconds":18.55,"kills":468,"cumulative":3191,"horn":true,"elapsed":196,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":368,"burst":92,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":92,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":1},
+            {"wave":12,"scene":"rust","count":517,"peak":41,"win":true,"seconds":19.05,"kills":517,"cumulative":3708,"horn":true,"elapsed":215,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":396,"burst":99,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":188,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":1},
+            {"wave":13,"scene":"forge","count":554,"peak":36,"win":true,"seconds":19.4,"kills":554,"cumulative":4262,"horn":true,"elapsed":234,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":424,"burst":106,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":288,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":3},
+            {"wave":14,"scene":"marsh","count":585,"peak":38,"win":true,"seconds":19.87,"kills":585,"cumulative":4847,"horn":true,"elapsed":254,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":452,"burst":113,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":392,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":2},
+            {"wave":15,"scene":"city","count":634,"peak":34,"win":true,"seconds":27.03,"kills":635,"cumulative":5482,"horn":true,"elapsed":281,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":480,"burst":120,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":0,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":1},
+            {"wave":16,"scene":"lake","count":673,"peak":42,"win":true,"seconds":20.73,"kills":673,"cumulative":6155,"horn":true,"elapsed":302,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":508,"burst":127,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":112,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":3},
+            {"wave":17,"scene":"city","count":702,"peak":52,"win":true,"seconds":20.97,"kills":702,"cumulative":6857,"horn":true,"elapsed":323,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":536,"burst":134,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":228,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":2},
+            {"wave":18,"scene":"wind","count":741,"peak":57,"win":true,"seconds":21.5,"kills":741,"cumulative":7598,"horn":true,"elapsed":344,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":564,"burst":141,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":348,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":3},
+            {"wave":19,"scene":"hive","count":776,"peak":56,"win":true,"seconds":21.88,"kills":776,"cumulative":8374,"horn":true,"elapsed":366,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":592,"burst":148,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":472,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":3},
+            {"wave":20,"scene":"city","count":811,"peak":63,"win":true,"seconds":28.83,"kills":812,"cumulative":9186,"horn":true,"elapsed":395,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":620,"burst":155,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":0,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":1},
+            {"wave":21,"scene":"forge","count":860,"peak":52,"win":true,"seconds":22.82,"kills":860,"cumulative":10046,"horn":true,"elapsed":418,"first":417,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":648,"burst":162,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":132,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":2},
+            {"wave":22,"scene":"marsh","count":899,"peak":67,"win":true,"seconds":22.92,"kills":899,"cumulative":10945,"horn":true,"elapsed":441,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":676,"burst":169,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":268,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":2},
+            {"wave":23,"scene":"rust","count":938,"peak":67,"win":true,"seconds":22.95,"kills":938,"cumulative":11883,"horn":true,"elapsed":464,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":704,"burst":176,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":408,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":2},
+            {"wave":24,"scene":"lake","count":973,"peak":73,"win":true,"seconds":23.02,"kills":973,"cumulative":12856,"horn":true,"elapsed":487,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":732,"burst":183,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":552,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":2},
+            {"wave":25,"scene":"city","count":1006,"peak":65,"win":true,"seconds":29.2,"kills":1007,"cumulative":13863,"horn":true,"elapsed":516,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":760,"burst":190,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2800,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":1},
+            {"wave":26,"scene":"wind","count":1063,"peak":68,"win":true,"seconds":22.97,"kills":1063,"cumulative":14926,"horn":true,"elapsed":539,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":788,"burst":197,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":2800,"unbanked":152,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":3},
+            {"wave":27,"scene":"hive","count":1084,"peak":79,"win":true,"seconds":22.57,"kills":1084,"cumulative":16010,"horn":true,"elapsed":561,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":816,"burst":204,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":2800,"unbanked":308,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":3},
+            {"wave":28,"scene":"rust","count":1111,"peak":86,"win":true,"seconds":23.02,"kills":1111,"cumulative":17121,"horn":true,"elapsed":584,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":844,"burst":211,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2800,"unbanked":468,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":3},
+            {"wave":29,"scene":"forge","count":1164,"peak":81,"win":true,"seconds":23.17,"kills":1164,"cumulative":18285,"horn":true,"elapsed":607,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":872,"burst":218,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":2800,"unbanked":632,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":2},
+            {"wave":30,"scene":"city","count":1171,"peak":78,"win":true,"seconds":29,"kills":1172,"cumulative":19457,"horn":true,"elapsed":636,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":900,"burst":225,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":3660,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":2},
+            {"wave":31,"scene":"rust","count":1232,"peak":85,"win":true,"seconds":23,"kills":1232,"cumulative":20689,"horn":true,"elapsed":659,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":928,"burst":232,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":3660,"unbanked":172,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":3},
+            {"wave":32,"scene":"lake","count":1265,"peak":108,"win":true,"seconds":22.47,"kills":1265,"cumulative":21954,"horn":true,"elapsed":682,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":956,"burst":239,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":3660,"unbanked":348,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":3},
+            {"wave":33,"scene":"city","count":1310,"peak":100,"win":true,"seconds":22.88,"kills":1310,"cumulative":23264,"horn":true,"elapsed":705,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":984,"burst":246,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":3660,"unbanked":528,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":4},
+            {"wave":34,"scene":"wind","count":1347,"peak":87,"win":true,"seconds":23.13,"kills":1347,"cumulative":24611,"horn":true,"elapsed":728,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1012,"burst":253,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":3660,"unbanked":712,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":4},
+            {"wave":35,"scene":"city","count":1382,"peak":114,"win":true,"seconds":28.82,"kills":1383,"cumulative":25994,"horn":true,"elapsed":757,"first":null,"gate":true,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1040,"burst":260,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":4620,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":5},
+            {"wave":36,"scene":"rust","count":1423,"peak":119,"win":true,"seconds":23.02,"kills":1423,"cumulative":27417,"horn":true,"elapsed":780,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1068,"burst":267,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":4620,"unbanked":192,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":6},
+            {"wave":37,"scene":"forge","count":1442,"peak":101,"win":true,"seconds":22.88,"kills":1442,"cumulative":28859,"horn":true,"elapsed":803,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":4620,"unbanked":388,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":7},
+            {"wave":38,"scene":"marsh","count":1444,"peak":117,"win":true,"seconds":22.95,"kills":1444,"cumulative":30303,"horn":true,"elapsed":826,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":4620,"unbanked":588,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":5},
+            {"wave":39,"scene":"rust","count":1442,"peak":116,"win":true,"seconds":22.88,"kills":1442,"cumulative":31745,"horn":true,"elapsed":848,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":4620,"unbanked":792,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":8},
+            {"wave":40,"scene":"city","count":1434,"peak":125,"win":true,"seconds":28.5,"kills":1435,"cumulative":33180,"horn":true,"elapsed":877,"first":null,"gate":true,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5680,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":9},
+            {"wave":41,"scene":"city","count":1448,"peak":116,"win":true,"seconds":23.02,"kills":1448,"cumulative":34628,"horn":true,"elapsed":900,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5680,"unbanked":212,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":6},
+            {"wave":42,"scene":"wind","count":1424,"peak":125,"win":true,"seconds":22.88,"kills":1424,"cumulative":36052,"horn":true,"elapsed":923,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":5680,"unbanked":428,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":7},
+            {"wave":43,"scene":"hive","count":1424,"peak":140,"win":true,"seconds":23.02,"kills":1424,"cumulative":37476,"horn":true,"elapsed":946,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":5680,"unbanked":648,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":10},
+            {"wave":44,"scene":"rust","count":1450,"peak":130,"win":true,"seconds":23.73,"kills":1450,"cumulative":38926,"horn":true,"elapsed":970,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":5680,"unbanked":868,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":3},
+            {"wave":45,"scene":"city","count":1418,"peak":122,"win":true,"seconds":28.72,"kills":1419,"cumulative":40345,"horn":true,"elapsed":998,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":6828,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":11},
+            {"wave":46,"scene":"marsh","count":1436,"peak":133,"win":true,"seconds":23.32,"kills":1436,"cumulative":41781,"horn":true,"elapsed":1022,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":6828,"unbanked":220,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":12},
+            {"wave":47,"scene":"rust","count":1412,"peak":131,"win":true,"seconds":23.02,"kills":1412,"cumulative":43193,"horn":true,"elapsed":1045,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":6828,"unbanked":440,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":13},
+            {"wave":48,"scene":"lake","count":1432,"peak":135,"win":true,"seconds":23.73,"kills":1432,"cumulative":44625,"horn":true,"elapsed":1068,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":6828,"unbanked":660,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":14},
+            {"wave":49,"scene":"city","count":1442,"peak":134,"win":true,"seconds":23.42,"kills":1442,"cumulative":46067,"horn":true,"elapsed":1092,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":6828,"unbanked":880,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":15},
+            {"wave":50,"scene":"city","count":1416,"peak":125,"win":true,"seconds":28.5,"kills":1417,"cumulative":47484,"horn":true,"elapsed":1120,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":7988,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":16},
+            {"wave":51,"scene":"hive","count":1420,"peak":140,"win":true,"seconds":22.6,"kills":1420,"cumulative":48904,"horn":true,"elapsed":1143,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":7988,"unbanked":220,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":17},
+            {"wave":52,"scene":"rust","count":1412,"peak":144,"win":true,"seconds":23.02,"kills":1412,"cumulative":50316,"horn":true,"elapsed":1166,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":7988,"unbanked":440,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":18},
+            {"wave":53,"scene":"forge","count":1432,"peak":127,"win":true,"seconds":23.02,"kills":1432,"cumulative":51748,"horn":true,"elapsed":1189,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":7988,"unbanked":660,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":19},
+            {"wave":54,"scene":"marsh","count":1436,"peak":138,"win":true,"seconds":23.5,"kills":1436,"cumulative":53184,"horn":true,"elapsed":1212,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":7988,"unbanked":880,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":20},
+            {"wave":55,"scene":"city","count":1454,"peak":128,"win":true,"seconds":27.12,"kills":1455,"cumulative":54639,"horn":true,"elapsed":1240,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":9148,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":21},
+            {"wave":56,"scene":"lake","count":1438,"peak":147,"win":true,"seconds":23.02,"kills":1438,"cumulative":56077,"horn":true,"elapsed":1263,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":9148,"unbanked":220,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":22},
+            {"wave":57,"scene":"city","count":1434,"peak":145,"win":true,"seconds":23.58,"kills":1434,"cumulative":57511,"horn":true,"elapsed":1286,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":9148,"unbanked":440,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":23},
+            {"wave":58,"scene":"wind","count":1422,"peak":124,"win":true,"seconds":23.02,"kills":1422,"cumulative":58933,"horn":true,"elapsed":1309,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":9148,"unbanked":660,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":24},
+            {"wave":59,"scene":"hive","count":1432,"peak":148,"win":true,"seconds":23.37,"kills":1432,"cumulative":60365,"horn":true,"elapsed":1333,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":9148,"unbanked":880,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":25},
+            {"wave":60,"scene":"city","count":1432,"peak":149,"win":true,"seconds":27.52,"kills":1433,"cumulative":61798,"horn":true,"elapsed":1360,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":10308,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":26},
+            {"wave":61,"scene":"forge","count":1446,"peak":142,"win":true,"seconds":23.42,"kills":1446,"cumulative":63244,"horn":true,"elapsed":1383,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":10308,"unbanked":220,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":27},
+            {"wave":62,"scene":"marsh","count":1424,"peak":137,"win":true,"seconds":23.72,"kills":1424,"cumulative":64668,"horn":true,"elapsed":1407,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":10308,"unbanked":440,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":28},
+            {"wave":63,"scene":"rust","count":1418,"peak":154,"win":true,"seconds":23.02,"kills":1418,"cumulative":66086,"horn":true,"elapsed":1430,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":10308,"unbanked":660,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":29},
+            {"wave":64,"scene":"lake","count":1424,"peak":148,"win":true,"seconds":22.78,"kills":1424,"cumulative":67510,"horn":true,"elapsed":1453,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":10308,"unbanked":880,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":30},
+            {"wave":65,"scene":"city","count":1448,"peak":151,"win":true,"seconds":27.98,"kills":1449,"cumulative":68959,"horn":true,"elapsed":1481,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":11468,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":31},
+            {"wave":66,"scene":"wind","count":1434,"peak":141,"win":true,"seconds":23.5,"kills":1434,"cumulative":70393,"horn":true,"elapsed":1504,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":11468,"unbanked":220,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":32},
+            {"wave":67,"scene":"hive","count":1436,"peak":155,"win":true,"seconds":22.78,"kills":1436,"cumulative":71829,"horn":true,"elapsed":1527,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":11468,"unbanked":440,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":33},
+            {"wave":68,"scene":"rust","count":1426,"peak":165,"win":true,"seconds":23.02,"kills":1426,"cumulative":73255,"horn":true,"elapsed":1550,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":11468,"unbanked":660,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":34},
+            {"wave":69,"scene":"forge","count":1442,"peak":147,"win":true,"seconds":23.68,"kills":1442,"cumulative":74697,"horn":true,"elapsed":1574,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":11468,"unbanked":880,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":35},
+            {"wave":70,"scene":"city","count":1382,"peak":155,"win":false,"seconds":4.1,"kills":349,"cumulative":75046,"horn":true,"elapsed":1578,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":0}
+          ]},
+          {"player":"veteran","horn":true,"untilTen":true,"dt":0.016666666666666666,"reported":1,"peak":92,"crossAt":21,"score":{"cleared":82,"kills":76470,"combo":1148,"elite":4256,"horns":21,"elapsed":19048,"coins":13728,"stars":340,"alloy":42,"first":6,"lost":true},"totals":[
+            {"wave":1,"scene":"rust","count":112,"peak":12,"win":true,"seconds":14.2,"kills":112,"cumulative":112,"horn":true,"elapsed":14,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":88,"burst":22,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":52,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":1},
+            {"wave":2,"scene":"wind","count":147,"peak":14,"win":true,"seconds":14.53,"kills":147,"cumulative":259,"horn":true,"elapsed":29,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":116,"burst":29,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":108,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":2},
+            {"wave":3,"scene":"hive","count":186,"peak":18,"win":true,"seconds":14.92,"kills":186,"cumulative":445,"horn":true,"elapsed":44,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":144,"burst":36,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":168,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":1},
+            {"wave":4,"scene":"rust","count":219,"peak":22,"win":true,"seconds":15.68,"kills":219,"cumulative":664,"horn":true,"elapsed":59,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":172,"burst":43,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":0,"unbanked":232,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":1},
+            {"wave":5,"scene":"city","count":258,"peak":20,"win":true,"seconds":23.27,"kills":259,"cumulative":923,"horn":true,"elapsed":83,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":200,"burst":50,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":0,"pick":"天火坠击","tactic":"每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。","level":3},
+            {"wave":6,"scene":"marsh","count":293,"peak":25,"win":true,"seconds":16.98,"kills":293,"cumulative":1216,"horn":true,"elapsed":100,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":228,"burst":57,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":72,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":1},
+            {"wave":7,"scene":"rust","count":324,"peak":29,"win":true,"seconds":16.77,"kills":324,"cumulative":1540,"horn":true,"elapsed":116,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":256,"burst":64,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":148,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":1},
+            {"wave":8,"scene":"lake","count":361,"peak":31,"win":true,"seconds":17.37,"kills":361,"cumulative":1901,"horn":true,"elapsed":134,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":284,"burst":71,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":228,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":1},
+            {"wave":9,"scene":"city","count":394,"peak":33,"win":true,"seconds":17.8,"kills":394,"cumulative":2295,"horn":true,"elapsed":152,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":312,"burst":78,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":360,"unbanked":312,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":2},
+            {"wave":10,"scene":"city","count":427,"peak":31,"win":true,"seconds":25.5,"kills":428,"cumulative":2723,"horn":true,"elapsed":177,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":340,"burst":85,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":0,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":2},
+            {"wave":11,"scene":"hive","count":468,"peak":34,"win":true,"seconds":18.55,"kills":468,"cumulative":3191,"horn":true,"elapsed":196,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":368,"burst":92,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":92,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":1},
+            {"wave":12,"scene":"rust","count":517,"peak":41,"win":true,"seconds":19.05,"kills":517,"cumulative":3708,"horn":true,"elapsed":215,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":396,"burst":99,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":188,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":1},
+            {"wave":13,"scene":"forge","count":554,"peak":36,"win":true,"seconds":19.4,"kills":554,"cumulative":4262,"horn":true,"elapsed":234,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":424,"burst":106,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":288,"pick":"过载弹链","tactic":"全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。","level":3},
+            {"wave":14,"scene":"marsh","count":585,"peak":38,"win":true,"seconds":19.87,"kills":585,"cumulative":4847,"horn":true,"elapsed":254,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":452,"burst":113,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":820,"unbanked":392,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":2},
+            {"wave":15,"scene":"city","count":634,"peak":34,"win":true,"seconds":27.03,"kills":635,"cumulative":5482,"horn":true,"elapsed":281,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":480,"burst":120,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":0,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":1},
+            {"wave":16,"scene":"lake","count":673,"peak":42,"win":true,"seconds":20.73,"kills":673,"cumulative":6155,"horn":true,"elapsed":302,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":508,"burst":127,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":112,"pick":"熔核点火","tactic":"炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。","level":3},
+            {"wave":17,"scene":"city","count":702,"peak":52,"win":true,"seconds":20.97,"kills":702,"cumulative":6857,"horn":true,"elapsed":323,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":536,"burst":134,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":228,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":2},
+            {"wave":18,"scene":"wind","count":741,"peak":57,"win":true,"seconds":21.5,"kills":741,"cumulative":7598,"horn":true,"elapsed":344,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":564,"burst":141,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":348,"pick":"破晓重炮","tactic":"主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。","level":3},
+            {"wave":19,"scene":"hive","count":776,"peak":56,"win":true,"seconds":21.88,"kills":776,"cumulative":8374,"horn":true,"elapsed":366,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":592,"burst":148,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":1380,"unbanked":472,"pick":"零度脉冲","tactic":"每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。","level":3},
+            {"wave":20,"scene":"city","count":811,"peak":63,"win":true,"seconds":28.83,"kills":812,"cumulative":9186,"horn":true,"elapsed":395,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":620,"burst":155,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":0,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":1},
+            {"wave":21,"scene":"forge","count":860,"peak":52,"win":true,"seconds":22.82,"kills":860,"cumulative":10046,"horn":true,"elapsed":418,"first":417,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":648,"burst":162,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":132,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":2},
+            {"wave":22,"scene":"marsh","count":710,"peak":34,"win":true,"seconds":23.02,"kills":710,"cumulative":10756,"horn":false,"elapsed":441,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":676,"burst":169,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":244,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":2},
+            {"wave":23,"scene":"rust","count":738,"peak":36,"win":true,"seconds":23.02,"kills":738,"cumulative":11494,"horn":false,"elapsed":464,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":704,"burst":176,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":360,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":2},
+            {"wave":24,"scene":"lake","count":774,"peak":39,"win":true,"seconds":22.88,"kills":774,"cumulative":12268,"horn":false,"elapsed":487,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":732,"burst":183,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":2040,"unbanked":480,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":2},
+            {"wave":25,"scene":"city","count":796,"peak":36,"win":true,"seconds":29.2,"kills":797,"cumulative":13065,"horn":false,"elapsed":516,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":760,"burst":190,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":2704,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":1},
+            {"wave":26,"scene":"wind","count":834,"peak":37,"win":true,"seconds":23.02,"kills":834,"cumulative":13899,"horn":false,"elapsed":539,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":788,"burst":197,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":2704,"unbanked":128,"pick":"跃迁电弧","tactic":"弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。","level":3},
+            {"wave":27,"scene":"hive","count":846,"peak":41,"win":true,"seconds":23.6,"kills":846,"cumulative":14745,"horn":false,"elapsed":562,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":816,"burst":204,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":2704,"unbanked":260,"pick":"再生装甲","tactic":"每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。","level":3},
+            {"wave":28,"scene":"rust","count":876,"peak":46,"win":true,"seconds":23.02,"kills":876,"cumulative":15621,"horn":false,"elapsed":585,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":844,"burst":211,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":2704,"unbanked":396,"pick":"日冕护盾","tactic":"开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。","level":3},
+            {"wave":29,"scene":"forge","count":916,"peak":43,"win":true,"seconds":23.17,"kills":916,"cumulative":16537,"horn":false,"elapsed":609,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":872,"burst":218,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":2704,"unbanked":536,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":2},
+            {"wave":30,"scene":"city","count":938,"peak":43,"win":true,"seconds":28.92,"kills":939,"cumulative":17476,"horn":false,"elapsed":637,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":900,"burst":225,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":3444,"unbanked":0,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":2},
+            {"wave":31,"scene":"rust","count":976,"peak":47,"win":true,"seconds":23.02,"kills":976,"cumulative":18452,"horn":false,"elapsed":661,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":928,"burst":232,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":3444,"unbanked":148,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":3},
+            {"wave":32,"scene":"lake","count":994,"peak":50,"win":true,"seconds":23.17,"kills":994,"cumulative":19446,"horn":false,"elapsed":684,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":956,"burst":239,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":3444,"unbanked":300,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":3},
+            {"wave":33,"scene":"city","count":1040,"peak":53,"win":true,"seconds":23.6,"kills":1040,"cumulative":20486,"horn":false,"elapsed":707,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":984,"burst":246,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":3444,"unbanked":456,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":4},
+            {"wave":34,"scene":"wind","count":1064,"peak":50,"win":true,"seconds":23.1,"kills":1064,"cumulative":21550,"horn":false,"elapsed":730,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1012,"burst":253,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":3444,"unbanked":616,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":4},
+            {"wave":35,"scene":"city","count":1092,"peak":62,"win":true,"seconds":28.88,"kills":1093,"cumulative":22643,"horn":false,"elapsed":759,"first":null,"gate":true,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1040,"burst":260,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":4284,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":5},
+            {"wave":36,"scene":"rust","count":1120,"peak":58,"win":true,"seconds":22.98,"kills":1120,"cumulative":23763,"horn":false,"elapsed":782,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1068,"burst":267,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":4284,"unbanked":168,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":6},
+            {"wave":37,"scene":"forge","count":1146,"peak":55,"win":true,"seconds":23.03,"kills":1146,"cumulative":24909,"horn":false,"elapsed":805,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":4284,"unbanked":340,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":7},
+            {"wave":38,"scene":"marsh","count":1136,"peak":59,"win":true,"seconds":23.22,"kills":1136,"cumulative":26045,"horn":false,"elapsed":828,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":4284,"unbanked":516,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":5},
+            {"wave":39,"scene":"rust","count":1142,"peak":55,"win":true,"seconds":23.13,"kills":1142,"cumulative":27187,"horn":false,"elapsed":852,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":4284,"unbanked":696,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":8},
+            {"wave":40,"scene":"city","count":1130,"peak":68,"win":true,"seconds":28.88,"kills":1131,"cumulative":28318,"horn":false,"elapsed":881,"first":null,"gate":true,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5224,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":9},
+            {"wave":41,"scene":"city","count":1148,"peak":62,"win":true,"seconds":23.02,"kills":1148,"cumulative":29466,"horn":false,"elapsed":904,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":5224,"unbanked":188,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":6},
+            {"wave":42,"scene":"wind","count":1142,"peak":60,"win":true,"seconds":23.17,"kills":1142,"cumulative":30608,"horn":false,"elapsed":927,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":5224,"unbanked":380,"pick":"余烬回收","tactic":"每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。","level":7},
+            {"wave":43,"scene":"hive","count":1124,"peak":69,"win":true,"seconds":23.02,"kills":1124,"cumulative":31732,"horn":false,"elapsed":950,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":5224,"unbanked":576,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":10},
+            {"wave":44,"scene":"rust","count":1142,"peak":74,"win":true,"seconds":23.02,"kills":1142,"cumulative":32874,"horn":false,"elapsed":973,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":5224,"unbanked":772,"pick":"猎王准星","tactic":"对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。","level":3},
+            {"wave":45,"scene":"city","count":1120,"peak":71,"win":true,"seconds":27.85,"kills":1121,"cumulative":33995,"horn":false,"elapsed":1001,"first":null,"gate":true,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":6252,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":11},
+            {"wave":46,"scene":"marsh","count":1130,"peak":73,"win":true,"seconds":22.78,"kills":1130,"cumulative":35125,"horn":false,"elapsed":1023,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":6252,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":12},
+            {"wave":47,"scene":"rust","count":1116,"peak":64,"win":true,"seconds":22.88,"kills":1116,"cumulative":36241,"horn":false,"elapsed":1046,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":6252,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":13},
+            {"wave":48,"scene":"lake","count":1136,"peak":72,"win":true,"seconds":23.02,"kills":1136,"cumulative":37377,"horn":false,"elapsed":1069,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":6252,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":14},
+            {"wave":49,"scene":"city","count":1148,"peak":69,"win":true,"seconds":23.6,"kills":1148,"cumulative":38525,"horn":false,"elapsed":1093,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":6252,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":15},
+            {"wave":50,"scene":"city","count":1126,"peak":76,"win":true,"seconds":28.53,"kills":1127,"cumulative":39652,"horn":false,"elapsed":1121,"first":null,"gate":true,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":7292,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":16},
+            {"wave":51,"scene":"hive","count":1130,"peak":75,"win":true,"seconds":23.02,"kills":1130,"cumulative":40782,"horn":false,"elapsed":1144,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":7292,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":17},
+            {"wave":52,"scene":"rust","count":1118,"peak":75,"win":true,"seconds":23.08,"kills":1118,"cumulative":41900,"horn":false,"elapsed":1167,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":7292,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":18},
+            {"wave":53,"scene":"forge","count":1128,"peak":80,"win":true,"seconds":23.73,"kills":1128,"cumulative":43028,"horn":false,"elapsed":1191,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":7292,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":19},
+            {"wave":54,"scene":"marsh","count":1128,"peak":79,"win":true,"seconds":23.73,"kills":1128,"cumulative":44156,"horn":false,"elapsed":1215,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":7292,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":20},
+            {"wave":55,"scene":"city","count":1146,"peak":67,"win":true,"seconds":27.35,"kills":1147,"cumulative":45303,"horn":false,"elapsed":1242,"first":null,"gate":true,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":8332,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":21},
+            {"wave":56,"scene":"lake","count":1136,"peak":81,"win":true,"seconds":22.78,"kills":1136,"cumulative":46439,"horn":false,"elapsed":1265,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":8332,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":22},
+            {"wave":57,"scene":"city","count":1132,"peak":79,"win":true,"seconds":23.85,"kills":1132,"cumulative":47571,"horn":false,"elapsed":1289,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":8332,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":23},
+            {"wave":58,"scene":"wind","count":1128,"peak":73,"win":true,"seconds":23.32,"kills":1128,"cumulative":48699,"horn":false,"elapsed":1312,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":8332,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":24},
+            {"wave":59,"scene":"hive","count":1126,"peak":77,"win":true,"seconds":23.02,"kills":1126,"cumulative":49825,"horn":false,"elapsed":1335,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":8332,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":25},
+            {"wave":60,"scene":"city","count":1138,"peak":75,"win":true,"seconds":28.5,"kills":1139,"cumulative":50964,"horn":false,"elapsed":1364,"first":null,"gate":true,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":9372,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":26},
+            {"wave":61,"scene":"forge","count":1148,"peak":78,"win":true,"seconds":23.17,"kills":1148,"cumulative":52112,"horn":false,"elapsed":1387,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":9372,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":27},
+            {"wave":62,"scene":"marsh","count":1134,"peak":91,"win":true,"seconds":22.77,"kills":1134,"cumulative":53246,"horn":false,"elapsed":1410,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":9372,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":28},
+            {"wave":63,"scene":"rust","count":1118,"peak":76,"win":true,"seconds":23.63,"kills":1118,"cumulative":54364,"horn":false,"elapsed":1433,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":9372,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":29},
+            {"wave":64,"scene":"lake","count":1134,"peak":85,"win":true,"seconds":22.78,"kills":1134,"cumulative":55498,"horn":false,"elapsed":1456,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":9372,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":30},
+            {"wave":65,"scene":"city","count":1140,"peak":74,"win":true,"seconds":28.47,"kills":1141,"cumulative":56639,"horn":false,"elapsed":1485,"first":null,"gate":true,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":10412,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":31},
+            {"wave":66,"scene":"wind","count":1138,"peak":74,"win":true,"seconds":23.67,"kills":1138,"cumulative":57777,"horn":false,"elapsed":1508,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":10412,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":32},
+            {"wave":67,"scene":"hive","count":1138,"peak":82,"win":true,"seconds":22.78,"kills":1138,"cumulative":58915,"horn":false,"elapsed":1531,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":10000,"ready":10000,"bank":10412,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":33},
+            {"wave":68,"scene":"rust","count":1114,"peak":88,"win":true,"seconds":22.73,"kills":1114,"cumulative":60029,"horn":false,"elapsed":1554,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":10412,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":34},
+            {"wave":69,"scene":"forge","count":1136,"peak":80,"win":true,"seconds":22.6,"kills":1136,"cumulative":61165,"horn":false,"elapsed":1576,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":10412,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":35},
+            {"wave":70,"scene":"city","count":1144,"peak":87,"win":true,"seconds":28.8,"kills":1145,"cumulative":62310,"horn":false,"elapsed":1605,"first":null,"gate":true,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":11452,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":36},
+            {"wave":71,"scene":"rust","count":1144,"peak":81,"win":true,"seconds":22.8,"kills":1144,"cumulative":63454,"horn":false,"elapsed":1628,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":11452,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":37},
+            {"wave":72,"scene":"lake","count":1144,"peak":88,"win":true,"seconds":22.78,"kills":1144,"cumulative":64598,"horn":false,"elapsed":1651,"first":null,"gate":false,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"冰封湖","hull":10000,"finish":10000,"ready":10000,"bank":11452,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":38},
+            {"wave":73,"scene":"city","count":1134,"peak":84,"win":true,"seconds":22.88,"kills":1134,"cumulative":65732,"horn":false,"elapsed":1674,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":11452,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":39},
+            {"wave":74,"scene":"wind","count":1130,"peak":78,"win":true,"seconds":23.02,"kills":1130,"cumulative":66862,"horn":false,"elapsed":1697,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":11452,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":40},
+            {"wave":75,"scene":"city","count":1132,"peak":83,"win":true,"seconds":28.5,"kills":1133,"cumulative":67995,"horn":false,"elapsed":1725,"first":null,"gate":true,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":12492,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":41},
+            {"wave":76,"scene":"rust","count":1128,"peak":92,"win":true,"seconds":22.78,"kills":1128,"cumulative":69123,"horn":false,"elapsed":1748,"first":null,"gate":false,"name":"裂隙突围","tip":"潜行时减伤，爆炸和主炮可破土。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":12492,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":42},
+            {"wave":77,"scene":"forge","count":1130,"peak":83,"win":true,"seconds":23.53,"kills":1130,"cumulative":70253,"horn":false,"elapsed":1771,"first":null,"gate":false,"name":"引线荒原","tip":"爆裂者贴身后自爆，不计入击破。","base":1080,"burst":270,"region":"赤焰熔炉","hull":10000,"finish":10000,"ready":10000,"bank":12492,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":43},
+            {"wave":78,"scene":"marsh","count":1132,"peak":88,"win":true,"seconds":22.78,"kills":1132,"cumulative":71385,"horn":false,"elapsed":1794,"first":null,"gate":false,"name":"腐蚀地带","tip":"酸液压低再生效率，抢修可清除。","base":1080,"burst":270,"region":"荆棘沼泽","hull":10000,"finish":10000,"ready":10000,"bank":12492,"unbanked":588,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":44},
+            {"wave":79,"scene":"rust","count":1136,"peak":81,"win":true,"seconds":22.78,"kills":1136,"cumulative":72521,"horn":false,"elapsed":1817,"first":null,"gate":false,"name":"逆光疾走","tip":"狂奔者扑向车头，冰缓能拦住它们。","base":1080,"burst":270,"region":"锈湾前哨","hull":10000,"finish":10000,"ready":10000,"bank":12492,"unbanked":784,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":45},
+            {"wave":80,"scene":"city","count":1134,"peak":91,"win":true,"seconds":29.75,"kills":1135,"cumulative":73656,"horn":false,"elapsed":1847,"first":null,"gate":true,"name":"重甲洪流","tip":"重甲抵抗轻弹，留好主炮。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":13532,"unbanked":0,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":46},
+            {"wave":81,"scene":"city","count":1122,"peak":85,"win":true,"seconds":22.78,"kills":1122,"cumulative":74778,"horn":false,"elapsed":1870,"first":null,"gate":false,"name":"寄生列阵","tip":"寄生体拖慢装填，用抢修清除。","base":1080,"burst":270,"region":"曙光城","hull":10000,"finish":10000,"ready":10000,"bank":13532,"unbanked":196,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":47},
+            {"wave":82,"scene":"wind","count":1132,"peak":84,"win":true,"seconds":22.6,"kills":1132,"cumulative":75910,"horn":false,"elapsed":1892,"first":null,"gate":false,"name":"铁雨空袭","tip":"飞翼俯冲，防空与连锁弹射擅长清场。","base":1080,"burst":270,"region":"长风高架","hull":10000,"finish":10000,"ready":10000,"bank":13532,"unbanked":392,"pick":"全弹增压","tactic":"每层提升全车伤害 12%，包括主炮、觉醒和战术效果。","level":48},
+            {"wave":83,"scene":"hive","count":1108,"peak":86,"win":false,"seconds":12.73,"kills":560,"cumulative":76470,"horn":false,"elapsed":1905,"first":null,"gate":false,"name":"群巢低语","tip":"召唤者在后排增援，点按集火。","base":1080,"burst":270,"region":"蜂巢关","hull":10000,"finish":0}
+          ]}
+        ],
+        "marks":[[100,10,1],[500,20,2],[1000,30,3],[3000,50,4],[5000,80,6],[10000,150,10]]
+      }
+    </script>
+    <script>
+      const { cases, marks } = JSON.parse(document.getElementById('data').textContent)
+      ;('use strict')
+      const el = (id) => document.getElementById(id)
+      const control = el('wave')
+      const plot = el('plot')
+      const n = (x) => Number(x).toLocaleString('zh-CN')
+      const time = (seconds) => Math.floor(seconds / 60) + '′' + String(seconds % 60).padStart(2, '0') + '″'
+      const percent = (n) => (n === 0 ? '0%' : n < 10 ? '<0.1%' : Math.round(n / 10) / 10 + '%')
+      const info = (name, value) => '<dl><dt>' + name + '</dt><dd>' + value + '</dd></dl>'
+      const label = (r) =>
+        r.untilTen
+          ? t('破万后停鸣', 'Stop at 10k')
+          : r.horn
+            ? t('每波鸣笛', 'Every wave')
+            : t('不鸣笛', 'Never')
+      const hue = (r) => (r.untilTen ? '#a0380c' : r.horn ? '#a42a55' : '#674993')
+
+      let active = cases[4]
+      let data = []
+      let xStart = 0,
+        xSpan = 1,
+        max = 1
+      const names = {
+        锈湾前哨: 'Rust Bay',
+        冰封湖: 'Frozen Lake',
+        赤焰熔炉: 'Ember Forge',
+        荆棘沼泽: 'Thorn Marsh',
+        长风高架: 'Wind Viaduct',
+        蜂巢关: 'Hive Pass',
+        曙光城: 'Dawn City',
+        逆光疾走: 'Headlong Rush',
+        铁雨空袭: 'Air Raid',
+        引线荒原: 'Short Fuse',
+        重甲洪流: 'Armored Tide',
+        群巢低语: 'Hive Call',
+        腐蚀地带: 'Acid Flats',
+        寄生列阵: 'Leech Swarm',
+        裂隙突围: 'Burrowers',
+        '寄生体拖慢装填，用抢修清除。': 'Parasites slow reloads. Use Emergency Repair to clear them.',
+        '爆裂者贴身后自爆，不计入击破。':
+          'Bombers detonate on contact. Those explosions do not count as kills.',
+        '召唤者在后排增援，点按集火。':
+          'Tap the summoners in the back to focus fire before more reinforcements arrive.',
+        '酸液压低再生效率，抢修可清除。': 'Acid weakens regeneration. Clear it with Emergency Repair.',
+        '潜行时减伤，爆炸和主炮可破土。':
+          'Burrowers take less damage underground. Use blasts or the main gun to flush them out.',
+        '狂奔者扑向车头，冰缓能拦住它们。': 'Runners rush the engine. Slow them down with frost.',
+        '重甲抵抗轻弹，留好主炮。': 'Heavy armor resists small arms. Save the main gun for it.',
+        '飞翼俯冲，防空与连锁弹射擅长清场。': 'Anti-air fire and chain attacks can break up a diving swarm.',
+        跃迁电弧: 'Chain Arc',
+        零度脉冲: 'Frost Pulse',
+        天火坠击: 'Meteor',
+        日冕护盾: 'Solar Shield',
+        过载弹链: 'Overdrive',
+        破晓重炮: 'Dawn Cannon',
+        再生装甲: 'Regeneration',
+        熔核点火: 'Ignition',
+        猎王准星: 'Hunter’s Sight',
+        全弹增压: 'Power Boost',
+        叠层装甲: 'Layered Armor',
+        余烬回收: 'Ember Recovery',
+        '主炮冷却缩短 15 / 30 / 45%，对母体额外增伤。':
+          'Main gun cooldown drops by 15 / 30 / 45%. Deal extra damage to Eclipse.',
+        '全车炮塔装填加速 20 / 40 / 60%，也加快电弧触发。':
+          'Turrets reload 20 / 40 / 60% faster, triggering more arcs.',
+        '对精英和母体增伤 35 / 70 / 105%，集火时额外增伤 20%。':
+          'Deal 35 / 70 / 105% more damage to elites and Eclipse, plus 20% on focused targets.',
+        '开波加盾 12 / 24 / 36%，打断母体蓄力时再补一层。':
+          'Start the wave with a 12 / 24 / 36% shield. Interrupt Eclipse to gain another layer.',
+        '弹射至多 6 / 10 / 14 个目标，冰缓敌人再受双倍电伤。':
+          'Chain to 6 / 10 / 14 targets. Chilled enemies take double arc damage.',
+        '每 4 秒发射冰环，减速 2 / 3 / 4 秒，圈内敌人更易被电弧击穿。':
+          'A frost ring every 4 seconds slows enemies for 2 / 3 / 4 seconds and boosts arc damage.',
+        '每 4 秒轰炸最密集的区域，爆心半径 5 / 7 / 9 米。':
+          'Strike the densest cluster every 4 seconds within a 5 / 7 / 9 meter blast radius.',
+        '每击破 20 只修复 2 / 4 / 6% 车体，紧急抢修也能补盾。':
+          'Restore 2 / 4 / 6% hull every 20 kills. Emergency Repair also adds shielding.',
+        '每层在开波时补充 12 点觉醒能量，觉醒伤害提升 15%。':
+          'Each stack adds 12 Awakening energy at wave start and 15% Awakening damage.',
+        '每层提升全车伤害 12%，包括主炮、觉醒和战术效果。':
+          'Each stack adds 12% damage to all weapons, Awakening and tactical effects.',
+        '每层增加 12% 等效耐久，抵御敌群和母体攻击。':
+          'Each stack adds 12% effective hull strength against the swarm and Eclipse.',
+        '炮塔命中附带 25 / 50 / 75% 灼烧，天火对燃烧目标伤害翻倍。':
+          'Turrets add 25 / 50 / 75% burn damage. Meteors hit burning enemies twice as hard.',
+      }
+      let en = new URLSearchParams(location.search).get('lang') === 'en'
+      const t = (zh, eng) => (en ? eng : zh)
+      const word = (zh) => (en ? names[zh] : zh)
+      const fields = [...document.querySelectorAll('[data-en]')].map((e) => [e, e.textContent, e.dataset.en])
+      const controls = [...document.querySelectorAll('[data-label]')].map((e) => [
+        e,
+        e.getAttribute('aria-label'),
+        e.dataset.label,
+      ])
+      function locale() {
+        document.documentElement.lang = t('zh-CN', 'en')
+        for (const [e, zh, eng] of fields) e.textContent = t(zh, eng)
+        for (const [e, zh, eng] of controls) e.setAttribute('aria-label', t(zh, eng))
+        el('language').textContent = t('English', '中文')
+        el('language').lang = t('en', 'zh-CN')
+        el('language').setAttribute('aria-label', t('Switch to English', '切换到中文'))
+        document.title = t(
+          '破万之后，还要鸣笛吗？ · 末日列车 1.7.0',
+          'When to stop sounding the horn · Last Train 1.7.0',
+        )
+        select(active, Number(control.value))
+      }
+      el('language').onclick = () => {
+        en = !en
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const url = new URL(location.href)
+          if (en) url.searchParams.set('lang', 'en')
+          else url.searchParams.delete('lang')
+          history.replaceState(null, '', url)
+        }
+        locale()
+      }
+
+      function select(run, wave) {
+        active = run
+        data = cases.filter((r) => r.player === active.player)
+        document.documentElement.style.setProperty('--chosen', hue(run))
+        document
+          .querySelectorAll('[data-fleet]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fleet === run.player)))
+        const keepFocus = el('runs').contains(document.activeElement)
+        el('runs').innerHTML = data
+          .map((r, i) => {
+            const s = r.score
+            const detail = t(
+              '通过 ' + s.cleared + ' 波 · ' + n(s.coins) + ' 铆币',
+              s.cleared + ' waves · ' + n(s.coins) + ' rivets',
+            )
+            return (
+              '<button data-test="' +
+              i +
+              '" style="--c:' +
+              hue(r) +
+              '" aria-pressed="' +
+              (r === run) +
+              '"><strong><i></i>' +
+              label(r) +
+              '</strong><b>' +
+              n(s.kills) +
+              ' <small>' +
+              t('击破', 'kills') +
+              '</small></b><span>' +
+              detail +
+              '</span></button>'
+            )
+          })
+          .join('')
+        if (keepFocus) el('runs').querySelector('[aria-pressed="true"]').focus({ preventScroll: true })
+        const a = active.score
+        const first = run.totals.find((w) => w.first)
+        el('scores').innerHTML =
+          info(
+            t('首次破万', '10k wave'),
+            first ? t('第 ' + first.wave + ' 波', 'Wave ' + first.wave) : t('未达到', '—'),
+          ) +
+          info(t('破万用时', 'Time to 10k'), first ? time(first.first) : '—') +
+          info(t('鸣笛次数', 'Horn calls'), a.horns) +
+          info(t('最高连击', 'Top combo'), n(a.combo)) +
+          info(t('首破星晶', 'Crystals'), n(a.stars)) +
+          info(t('获得合金', 'Alloy'), n(a.alloy))
+        el('takeaway').textContent =
+          run.player === 'starter'
+            ? '初始列车两次都通过了 9 波。在这次模拟里，每波鸣笛多击破 555 只，多带回 168 铆币。两次都在第 10 波战败，试试在第 9 波完成后撤离。'
+            : run.untilTen
+              ? '第 21 波两种鸣笛打法都达到 10,046 击破。之后收起汽笛，一直守过了第 82 波。'
+              : run.horn
+                ? '这支车队每波都引怪。虽然提前 65 秒破万，但在第 70 波战败。最后这波的击破照常计入战果。'
+                : '少引怪能减轻后段压力。第 24 波破万，守过第 82 波，后段还能继续累积击破数。'
+        if (en)
+          el('takeaway').textContent =
+            run.player === 'starter'
+              ? 'Both starter runs cleared nine waves. Calling in more enemies added 555 kills and 168 rivets. Both ended in defeat on wave 10. Try withdrawing after wave 9.'
+              : run.untilTen
+                ? 'Both horn runs reached 10,046 kills by the end of wave 21. Stopping there let the train clear wave 82.'
+                : run.horn
+                  ? 'Calling in enemies every wave reached 10,000 kills 65 seconds sooner. Wave 70 ended in defeat, but its kills still count.'
+                  : 'Without the extra enemies the train hit 10,000 kills on wave 24 and cleared wave 82.'
+        control.max = run.totals.length
+        const indices = new Map([
+          [1, t('起步', 'Start')],
+          [5, t('首领', 'Boss')],
+        ])
+        if (first) indices.set(first.wave, t('破万', '10k'))
+        if (run.untilTen) indices.set(first.wave + 1, t('停鸣', 'Stop'))
+        indices.set(a.cleared, t('最后守住', 'Last clear'))
+        indices.set(run.totals.length, t('战败', 'Defeat'))
+        el('jump').innerHTML = [...indices]
+          .map(([i, x]) => '<button data-wave="' + i + '">' + i + ' · ' + x + '</button>')
+          .join('')
+        move(wave)
+      }
+      function draw() {
+        const width = Math.floor(plot.getBoundingClientRect().width),
+          height = plot.clientHeight
+        if (width < 80 || height < 90) return
+        const x0 = width < 400 ? 39 : 52,
+          y0 = 22,
+          x1 = width - 14,
+          y1 = height - 27
+        max = Math.max(...data.map((r) => r.totals.length))
+        xStart = x0
+        xSpan = x1 - x0
+        const high = max > 10 ? 80000 : 3000
+        const x = (i) => (x0 + ((i - 1) * (x1 - x0)) / (max - 1)).toFixed(2)
+        const y = (v) => (y1 - (v * (y1 - y0)) / high).toFixed(2)
+        const grid = max > 10 ? [0, 10000, 20000, 40000, 60000, 80000] : [0, 500, 1000, 2000, 3000]
+        const ticks = max > 10 ? [1, 20, 40, 60, 83] : [1, 3, 5, 7, 10]
+        let html =
+          '<desc>' +
+          label(active) +
+          t(
+            '，第 ' + control.value + ' 波，使用滑块查看数值。',
+            ', wave ' + control.value + '. Use the slider to inspect the numbers.',
+          ) +
+          '</desc>'
+        for (const v of grid) {
+          const is = v === 10000
+          html +=
+            '<path d="M' +
+            x0 +
+            ',' +
+            y(v) +
+            'H' +
+            x1 +
+            '" fill="none" stroke="' +
+            (is ? '#bf6d35' : '#eadac7') +
+            '" stroke-dasharray="' +
+            (is ? '5 4' : 'none') +
+            '"/><text x="' +
+            (x0 - 8) +
+            '" y="' +
+            (+y(v) + 4) +
+            '" text-anchor="end" class="' +
+            (is ? 'hot' : '') +
+            '">' +
+            (v >= 10000 ? t(v / 10000 + '万', v / 1000 + 'k') : n(v)) +
+            '</text>'
+        }
+        for (const i of ticks)
+          html += '<text x="' + x(i) + '" y="' + (y1 + 20) + '" text-anchor="middle">' + i + '</text>'
+        const selected = active.totals[+control.value - 1]
+        const series = data.filter((r) => r !== active).concat(active)
+        for (const r of series) {
+          const on = r === active
+          const path = r.totals.map((w, i) => (i ? 'L' : 'M') + x(w.wave) + ',' + y(w.cumulative)).join('')
+          html +=
+            '<path d="' +
+            path +
+            '" stroke-linejoin="round" stroke-linecap="round" stroke="' +
+            hue(r) +
+            '" stroke-width="' +
+            (on ? 3.5 : 2) +
+            '" opacity="' +
+            (on ? 1 : 0.6) +
+            '" stroke-dasharray="' +
+            (on ? 'none' : '6 4') +
+            '" fill="none"/>'
+        }
+        const dotX = +x(selected.wave),
+          dotY = +y(selected.cumulative)
+        html +=
+          '<path d="M' +
+          dotX +
+          ',' +
+          (y0 - 4) +
+          'V' +
+          y1 +
+          '" stroke="' +
+          hue(active) +
+          '" opacity=".55" stroke-dasharray="4 4"/>'
+        for (const r of series) {
+          const row = r.totals[selected.wave - 1]
+          if (row)
+            html +=
+              '<circle cx="' +
+              dotX +
+              '" cy="' +
+              y(row.cumulative) +
+              '" r="' +
+              (r === active ? 5.5 : 3.5) +
+              '" fill="' +
+              hue(r) +
+              '" stroke="#fffaf4" stroke-width="2"/>'
+        }
+        const atRight = dotX > x1 - 74,
+          atTop = dotY < y0 + 19
+        const pos = atRight ? dotX - 10 : dotX + 10
+        html +=
+          '<text x="' +
+          pos +
+          '" y="' +
+          (dotY + (atTop ? 21 : -12)) +
+          '" text-anchor="' +
+          (atRight ? 'end' : 'start') +
+          '" stroke="#fffaf4" stroke-width="5" paint-order="stroke" class="hot">' +
+          n(selected.cumulative) +
+          '</text>'
+        plot.innerHTML = html
+      }
+      function move(i) {
+        control.value = Math.min(active.totals.length, Math.max(1, i))
+        const w = active.totals[Number(control.value) - 1]
+        el('prev').disabled = w.wave === 1
+        el('next').disabled = w.wave === active.totals.length
+        for (const btn of el('jump').children) {
+          const hit = Number(btn.dataset.wave) === w.wave
+          btn.classList.toggle('tick', hit)
+          btn.setAttribute('aria-pressed', String(hit))
+        }
+        if (!en) {
+          control.setAttribute('aria-valuetext', '第 ' + w.wave + ' 波，累计击破 ' + n(w.cumulative) + ' 只')
+          el('location').textContent = '第 ' + w.wave + ' 波 · ' + w.region + ' · ' + w.name
+          el('outcome').textContent =
+            (w.win ? '守住' : '战败') + (w.first ? ' · 突破一万' : '') + (w.gate ? ' · 首领波' : '')
+          el('read').textContent =
+            '基础敌群 ' +
+            n(w.base) +
+            ' 只' +
+            (w.horn ? '，鸣笛再引来 ' + n(w.burst) + ' 只。' : '，本波没有鸣笛。') +
+            '战斗 ' +
+            w.seconds.toFixed(1) +
+            ' 秒。'
+          el('result').innerHTML =
+            info('本波击破', n(w.kills)) +
+            info('累计击破', n(w.cumulative)) +
+            info('本波敌人峰值', n(w.peak)) +
+            info('累计战斗用时', time(w.elapsed))
+          el('hp').textContent = '车体耐久　' + percent(w.hull) + ' → ' + percent(w.finish)
+
+          el('hull').textContent = w.win
+            ? '战后修复至 ' +
+              percent(w.ready) +
+              '。' +
+              (w.gate ? '已锁定这一段的铆币。' : '每五波可锁定一段收入。')
+            : '战败后保留已锁定的铆币，另带回未锁定部分的一半。'
+          el('cargo').textContent = w.win
+            ? '此时撤离可得 ' + n(w.bank + w.unbanked) + ' 铆币，已锁定 ' + n(w.bank) + '。'
+            : '结算带回 ' + n(active.score.coins) + ' 铆币和 ' + n(active.score.alloy) + ' 合金。'
+          el('card').textContent = w.win
+            ? '战后选择 · ' + w.pick + ' ' + w.level + ' 级'
+            : '本局到站 · 通过 ' + active.score.cleared + ' 波'
+          el('explain').textContent = w.win ? w.tactic : '战败当波照常累计击破，无法再挑选战术。'
+          el('tip').textContent = w.tip + (w.gate ? ' 等母体蓄力条变红，用主炮打断。' : '')
+          const m = marks.filter((v) => v[0] <= w.cumulative)
+          const upcoming = marks[m.length]
+          const reached = upcoming
+            ? '距离下一档 ' + n(upcoming[0]) + ' 只还差 ' + n(upcoming[0] - w.cumulative) + ' 只。'
+            : '六档首破均已达成，可以继续冲最高纪录。'
+          el('nextgoal').textContent =
+            '本局已越过 ' +
+            m.length +
+            ' / 6 档首破目标。' +
+            reached +
+            ' 自爆的敌人不计入击破，增援和首领会改变最终数量。'
+        } else {
+          control.setAttribute('aria-valuetext', 'Wave ' + w.wave + ', ' + n(w.cumulative) + ' kills')
+          el('location').textContent = 'Wave ' + w.wave + ' · ' + word(w.region) + ' · ' + word(w.name)
+          el('outcome').textContent =
+            (w.win ? 'Cleared' : 'Defeat') +
+            (w.first ? ' · 10,000 kills' : '') +
+            (w.gate ? ' · Boss wave' : '')
+          el('read').textContent =
+            n(w.base) +
+            ' base enemies' +
+            (w.horn ? ' plus ' + n(w.burst) + ' called by the horn.' : ' and no horn call.') +
+            ' Combat lasted ' +
+            w.seconds.toFixed(1) +
+            ' s.'
+          el('result').innerHTML =
+            info('Wave kills', n(w.kills)) +
+            info('Total kills', n(w.cumulative)) +
+            info('Peak enemies', n(w.peak)) +
+            info('Time in combat', time(w.elapsed))
+          el('hp').textContent = 'Hull ' + percent(w.hull) + ' → ' + percent(w.finish)
+          el('hull').textContent = w.win
+            ? 'Repaired to ' +
+              percent(w.ready) +
+              ' after combat. ' +
+              (w.gate ? 'All rivets are now secured.' : 'Rivets are secured every five waves.')
+            : 'After defeat you keep all secured rivets and half the remainder.'
+          el('cargo').textContent = w.win
+            ? 'Withdrawing here would secure ' +
+              n(w.bank + w.unbanked) +
+              ' rivets in total, including ' +
+              n(w.bank) +
+              ' already safe.'
+            : 'The train returned with ' +
+              n(active.score.coins) +
+              ' rivets and ' +
+              n(active.score.alloy) +
+              ' alloy.'
+          el('card').textContent = w.win
+            ? 'Pick · ' + word(w.pick) + ' Lv. ' + w.level
+            : 'Run over · ' + active.score.cleared + ' waves cleared'
+          el('explain').textContent = w.win
+            ? word(w.tactic)
+            : 'Kills on the final wave count. There is no card pick after a defeat.'
+          el('tip').textContent =
+            word(w.tip) + (w.gate ? ' Fire the main gun when the boss charge bar turns red.' : '')
+          const m = marks.filter((v) => v[0] <= w.cumulative)
+          const upcoming = marks[m.length]
+          const reached = upcoming
+            ? n(upcoming[0] - w.cumulative) + ' more kills to reach ' + n(upcoming[0]) + '.'
+            : 'All six milestones reached. The train can keep going.'
+          el('nextgoal').textContent =
+            m.length +
+            ' / 6 milestones in this run. ' +
+            reached +
+            ' Reinforcements and bosses can add kills. Self-destructing enemies do not count.'
+        }
+        el('integrity').firstElementChild.style.width = w.finish / 100 + '%'
+        draw()
+      }
+      el('runs').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (b) select(data[Number(b.dataset.test)], Number(control.value))
+      })
+      el('jump').addEventListener('click', (e) => {
+        const b = e.target.closest('button')
+        if (b) move(+b.dataset.wave)
+      })
+      for (const b of document.querySelectorAll('[data-fleet]'))
+        b.addEventListener('click', () => {
+          if (active.player !== b.dataset.fleet)
+            select(
+              b.dataset.fleet === 'starter' ? cases[2] : cases[4],
+              b.dataset.fleet === 'starter' ? 5 : 21,
+            )
+        })
+      el('prev').onclick = () => move(+control.value - 1)
+      el('next').onclick = () => move(+control.value + 1)
+      control.addEventListener('input', () => move(+control.value))
+      plot.addEventListener('click', (e) =>
+        move(1 + Math.round(((e.clientX - plot.getBoundingClientRect().left - xStart) / xSpan) * (max - 1))),
+      )
+      locale()
+      new ResizeObserver(draw).observe(plot)
+    </script>
+  </body>
+</html>

@@ -430,7 +430,7 @@ function localize(locale) {
   for (const [node,zh,en] of labels) node.setAttribute('aria-label', say(zh,en));
   for (const node of all('[data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === document.documentElement.lang));
   for (const a of all('a[href^="privacy/"]')) a.href = say('privacy/', 'privacy/en/');
-  for (const link of all('.lineup a')) {
+  for (const link of all('.lineup a, [data-wave-report]')) {
     link.search = say('', '?lang=en');
   }
   sound.title = sound.getAttribute('aria-label');

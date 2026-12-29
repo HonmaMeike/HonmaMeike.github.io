@@ -78,6 +78,10 @@ assert.equal(digest('play/gallery/towns.html'),'2399379521104f03b9b525dbf1a45859
 assert.doesNotMatch(read('play/gallery/towns.html'), /\b(?:localStorage|sessionStorage|indexedDB|fetch)\b|<script\s+src=|<iframe\b/);
 assert.equal(digest('play/gallery/index.html'),'ebed11a41f1ad43c6c1d0f84035a29a8d1f0f066a45addb5ac6d67077f876952');
 assert.equal(digest('play/index.html'),'641962497f40b236f0bbdb603c69822c123f3bac9df5c1c1596fd69298d085a4');
+assert.ok(index.includes('href="trials/endless/"'));
+const waves = read('trials/endless/index.html');
+assert.doesNotMatch(waves,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
+assert.ok(waves.includes('../../media/updates/infinity.webp'));
 assert.ok(index.includes('href="trials/firepower/"'));
 const report = read('trials/firepower/index.html');
 assert.doesNotMatch(report,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);

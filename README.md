@@ -22,6 +22,7 @@
 - [200 张实机图册](https://honmameike.github.io/play/gallery/)分成 20 组，可横滑、按方向键翻页或点按放大。图册是独立网页，约 31.4 MB，打开首页不会预载。
 - [20 秒招募实录](https://honmameike.github.io/media/boarding.mp4)展示列车进站、三档乘客演出和一键排班。选用了一次刚好抽齐三档的实机十连，结果不代表出率。
 - [狂潮速查卡](https://honmameike.github.io/media/tide-guide.pdf)是四页手机 PDF，列出五档威胁、十种怪物的弱点和终结巨神的时机。
+- [万怪无尽逐波战报](https://honmameike.github.io/trials/endless/)对比初始和养成车队在五场模拟中的表现。拖动波次可查耐久、选卡和撤离收益。支持中英文，数据随页面加载，未读取玩家存档。
 - [40 秒无尽实录](https://honmameike.github.io/media/infinity.mp4)展示鸣笛、三选一、首领蓄力和万杀结算。前两段用初始车队，后段用历史存档逐波推进至第 24 波。官网播放器提供简中和英文字幕。
 - [44 秒新手实录](https://honmameike.github.io/media/coach.mp4)从升级、发车和开炮讲到预览第 25 关、转战第 2 关。可在[游戏介绍](https://honmameike.github.io/#games)切换中英字幕。
 - [50 秒狂潮实录](https://honmameike.github.io/media/tide.mp4)展示已养成的八节列车、三次鸣笛和核心终结。官网提供中英字幕。也可以单听[28 秒巨神音效](https://honmameike.github.io/media/audio/tide.mp3)。
@@ -64,3 +65,15 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## 署名
 
 © 2026 HonmaMeike Studio。网站主视觉、游戏和配乐由工作室项目提供。游戏保留 Three.js、Noto 等第三方声明，详见[许可说明](https://github.com/HonmaMeike/Goyyui/blob/main/docs/OPEN_SOURCE.md)。
+
+## 复测无尽战报
+
+在游戏仓库运行 `node tests/infinity-distance.mjs --report > waves.json`，即可用正式战斗逻辑生成 5 场对照记录。官网 `trials/endless/index.html` 的 `script#data` 保存这次结果。
+
+先从本站根目录提供本地静态服务，再在已安装 Playwright 的环境中运行下列命令。将 `EXPECTED_DATA` 指向刚生成的文件就能逐项核对数据。省略它可单独测试页面。
+
+```sh
+TEST_ORIGIN=http://127.0.0.1:4173/ EXPECTED_DATA=/path/to/waves.json node test/endless.mjs chromium
+```
+
+将末尾参数换成 `firefox` 或 `webkit` 可测试其他浏览器。脚本检查切换语言、触屏选波、键盘、不同宽度和断网后的 256 波记录。
