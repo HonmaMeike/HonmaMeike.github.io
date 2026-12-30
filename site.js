@@ -125,6 +125,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['light-platform.jpg', '夕阳下的站台', 'Last light at the station'],
+  ['light-xiyue.jpg', '汐月的水手帽', 'Xiyue’s sailor cap'],
+  ['light-qiaohe.jpg', '乔禾的小搭档', 'Qiaohe’s little helper'],
+  ['light-luolan.jpg', '洛蓝的萨克斯', 'Luolan’s saxophone'],
+  ['light-zhuang.jpg', '庄伯的燕尾服', 'The conductor’s coat'],
+  ['light-xingyu.jpg', '杏宇掌心的行星', 'Xingyu’s planet'],
+  ['light-zhaoge.jpg', '朝歌与金凤', 'The golden phoenix'],
+  ['light-pair.jpg', '出发前的合影', 'One last photo'],
   ['fate-signals.jpg', '信号灯下的选择', 'Choose a line'],
   ['fate-turn.jpg', '开进极寒冻土', 'Into the ice'],
   ['fate-fusion.jpg', '两张战术的组合', 'Pair two tactics'],
@@ -246,6 +254,8 @@ const sound = $('#sound');
 const film = $('#film');
 const boarding = $('#boarding');
 const boardingTour = $('#boarding-tour');
+const light = $('#light');
+const lightTour = $('#light-tour');
 const infinity = $('#infinity');
 const infinityTour = $('#infinity-tour');
 const coach = $('#coach');
@@ -312,6 +322,7 @@ function setupCaptions(video, captionMenu) {
 }
 setupCaptions(trailer, $('#film-captions'));
 setupCaptions(boardingTour, $('#boarding-captions'));
+setupCaptions(lightTour, $('#light-captions'));
 setupCaptions(infinityTour, $('#infinity-captions'));
 setupCaptions(coachTour, $('#coach-captions'));
 setupCaptions(tideTour, $('#tide-captions'));
@@ -364,7 +375,7 @@ let musicOn = false;
 theme.volume = .44;
 function updateMusic() {
   sound.setAttribute('aria-pressed', String(musicOn));
-  if (!musicOn || document.hidden || film.open || roundhouse.open || infinity.open || coach.open || tide.open || revival.open || boarding.open || listening.open) {
+  if (!musicOn || document.hidden || film.open || roundhouse.open || light.open || infinity.open || coach.open || tide.open || revival.open || boarding.open || listening.open) {
     theme.pause();
     return;
   }
@@ -381,10 +392,10 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); garageTour.pause(); infinityTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); lightTour.pause(); infinityTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
   updateMusic();
 });
-for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[infinity,infinityTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
+for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[light,lightTour],[infinity,infinityTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
       playRequest++;
@@ -409,7 +420,7 @@ for (const opener of all('[data-dialog]')) {
       updateMusic();
       playCue(0);
     }
-    if (dialog === film || dialog === roundhouse || dialog === infinity || dialog === coach || dialog === tide || dialog === revival || dialog === boarding) {
+    if (dialog === film || dialog === roundhouse || dialog === light || dialog === infinity || dialog === coach || dialog === tide || dialog === revival || dialog === boarding) {
       const video = dialog.querySelector('video');
       updateMusic();
       // Browsers that block playback still show native video controls.
@@ -458,7 +469,7 @@ function localize(locale) {
   for (const [node,zh,en] of labels) node.setAttribute('aria-label', say(zh,en));
   for (const node of all('[data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === document.documentElement.lang));
   for (const a of all('a[href^="privacy/"]')) a.href = say('privacy/', 'privacy/en/');
-  for (const link of all('.lineup a, [data-wave-report]')) {
+  for (const link of all('.lineup a, [data-wave-report], [data-film]')) {
     link.search = say('', '?lang=en');
   }
   sound.title = sound.getAttribute('aria-label');

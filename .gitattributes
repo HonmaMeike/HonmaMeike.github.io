@@ -7,3 +7,8 @@ play/index.html -text -diff
 *.mp3 binary
 trials/spark/index.html -text -diff linguist-generated=true
 trials/compare/index.html -text -diff linguist-generated=true
+play/crew/index.html -text -diff linguist-generated=true
+play/resources/* -text -diff linguist-generated=true
+play/portraits/index.html -text -diff linguist-generated=true
+play/portraits/quality.html -text -diff linguist-generated=true
+*.woff binary

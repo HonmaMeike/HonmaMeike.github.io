@@ -20,14 +20,16 @@ function checkLink(value, page) {
   check(path);
   if (url.hash) {
     const id = decodeURIComponent(url.hash.slice(1));
-    if (path === 'trials/giants/index.html') {
+    if (path === 'play/crew/index.html') {
+      assert.match(id,/^(?:compare|figure)-(?:[1-9]|[1-7]\d|80)$/);
+    } else if (path === 'trials/giants/index.html') {
       assert.match(id,/^(?:strider|drake|maw|weaver|citadel|arbiter)$/);
       assert.ok(read(path).includes('"giant-' + id + '.near"'));
     } else assert.ok(read(path).includes('id="' + id + '"'), path + ' missing #' + id);
   }
   links.add(path);
 }
-for (const path of ['index.html','privacy/index.html','privacy/en/index.html','404.html']) {
+for (const path of ['index.html','privacy/index.html','privacy/en/index.html','404.html','homebound/index.html']) {
   const html = read(path);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'Duplicated IDs in ' + path);
@@ -51,12 +53,12 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-const release = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.8.0/';
-for (const asset of ['Last-Train-1.8.0-Android.apk','Last-Train-1.8.0-preview.apk','Last-Train-1.8.0-Play.zip','Last-Train-1.8.0-SHA256SUMS.txt']) {
-  assert.ok(index.includes('href="' + release + asset + '"'), 'Missing 1.8.0 release asset ' + asset);
+const release = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/';
+for (const asset of ['Last-Train-1.9.0-Android.apk','Last-Train-1.9.0-preview.apk','Last-Train-1.9.0-Play.zip','Last-Train-1.9.0-SHA256SUMS.txt']) {
+  assert.ok(index.includes('href="' + release + asset + '"'), 'Missing 1.9.0 release asset ' + asset);
 }
-assert.ok(!index.includes('Last-Train-1.8.0.apk'));
-for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.8.0'));
+assert.ok(!index.includes('Last-Train-1.9.0.apk'));
+for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.9.0'));
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
@@ -77,8 +79,28 @@ assert.match(read('play/gallery/index.html'), /href="towns\.html"/);
 assert.equal(digest('play/gallery/towns.html'),'2399379521104f03b9b525dbf1a4585980e908e3c3f45462321f844780bae398');
 assert.doesNotMatch(read('play/gallery/towns.html'), /\b(?:localStorage|sessionStorage|indexedDB|fetch)\b|<script\s+src=|<iframe\b/);
 assert.equal(digest('play/gallery/index.html'),'ebed11a41f1ad43c6c1d0f84035a29a8d1f0f066a45addb5ac6d67077f876952');
-assert.equal(digest('play/index.html'),'6cf408b5efe03373206e7193aa3ac5bead5f317aabed7047c0deaeb540b584e0');
+import { verifyPlay } from './prepare-play.mjs';
+verifyPlay();
 assert.ok(index.includes('href="trials/endless/"'));
+assert.ok(index.includes('href="play/crew/#compare-13"'));
+assert.ok(index.includes('href="play/portraits/"'));
+const album = read('play/portraits/index.html');
+const roster = JSON.parse(album.match(/<script id="roster"[^>]*>([^<]+)<\/script>/)[1]);
+assert.equal(roster.people.length,80);
+assert.ok(roster.quality);
+assert.ok(index.includes('href="play/portraits/quality.html"'));
+check('play/portraits/quality.html');
+const comparison=JSON.parse(read('play/portraits/quality.html').match(/<script id="photos"[^>]*>([^<]+)<\/script>/)[1]);
+assert.equal(new Set(Object.values(comparison).flatMap(Object.values)).size,20);
+for(const [file,mode] of [['left','lite'],['right','cinema']]) {
+  assert.equal('data:image/webp;base64,'+readFileSync('media/light-'+file+'.webp').toString('base64'),comparison.cannon[mode]);
+}
+assert.deepEqual(Object.keys(roster.labels),['front','side','back','portrait']);
+for (let i=0;i<13;i++) check('play/portraits/art/'+i+'.webp');
+for (const person of roster.people) {
+  for (const angle of Object.keys(roster.labels)) check('play/portraits/'+angle+'/'+String(person.id).padStart(2,'0')+'.webp');
+}
+for (const shot of roster.pages) check('play/portraits/'+shot.file);
 const waves = read('trials/endless/index.html');
 assert.doesNotMatch(waves,/localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch\s*\(|<script\s+src=|<iframe\b/i);
 assert.ok(waves.includes('../../media/updates/fate.webp'));
@@ -112,4 +134,32 @@ assert.equal(digest('media/roundhouse.mp4'),'80acd913e46311e9a6aa00c4cd2df022130
 assert.equal(digest('media/trailer.mp4'),'495b9d8cecd25a88d669a68f46c948d53f3b211843c7dcf13ad1f3b916188c3f');
 check('media/share.jpg');
 check('robots.txt');
+
+
+assert.equal(digest('play/index.html'),'f1a18e16d7331116d8cebbdd3c238fdb18c55cde3c61cc54d4cd4444433443a8');
+assert.equal(digest('play/crew/index.html'),'ffd8ce21af769e727b28ceba8dca1caf7a9b9207f73da65a7b779b39bae9b86b');
+assert.equal(digest('play/portraits/index.html'),'9485bfee79076ca08a76ed31df2bb19721f2ee702ccac21afc9ca5993a9b1a96');
+assert.equal(digest('play/portraits/quality.html'),'fa070f9751751e5aab804c78a3f0741e74915c465e93a4ec5f7aa98f619b07fd');
+
+// The inline player and film page play the same 53-second trailer.
+assert.equal((index.match(/data-film="homebound"/g) || []).length, 1);
+assert.ok(index.includes('href="homebound/"'));
+const film = read('homebound/index.html');
+assert.match(film, /<video[^>]*preload="none"/);
+assert.deepEqual([...film.matchAll(/data-frame="(\d+)"/g)].map(m => Number(m[1])), [0,100,400,640,930]);
+const poster = read('homebound/projection.js');
+assert.ok(film.includes('releases/download/v1.9.0/Last-Train-1.9.0-Homebound.mp4'));
+assert.equal((film.match(/releases\/download\/v1\.9\.0\/[^"]+\.mp4/g) || []).length, 1);
+assert.ok(index.includes('id="light-tour" src="homebound/wide.mp4"'));
+assert.ok(film.includes('id="direct" href="wide.mp4"'));
+assert.ok(!film.includes('data-cut=') && !poster.includes('data-cut'));
+const cues = lang => read('homebound/' + lang + '.vtt').split('\n').filter(s => s.includes(' --> '));
+assert.equal(cues('zh').length,21);
+assert.deepEqual(cues('en'),cues('zh'));
+assert.ok(statSync('homebound/wide.mp4').size < 32*1024*1024);
+assert.equal(digest('homebound/cover.png'),'d0e8ccca2c42bc80d8dd6892a8468a9da1d486ecd28f247e6b1c1b817c337435');
+assert.equal(digest('homebound/cover.webp'),'60f27e67f27b1e60df15c2a502ffa63c6539fb5aabbe2869c7efcd2e8e65c23d');
+assert.equal(digest('homebound/wide.mp4'),'c12db9562f7219ce1a54933b264f80f7f7c2d4b5e6fbe00d2f4f550901c8caf7');
+assert.equal(digest('homebound/zh.vtt'),'6379618d0a20c6869ff0f9d201e49b77873a2aed95111b44d40a082c62802c4a');
+assert.equal(digest('homebound/en.vtt'),'206c43d12a1bd0d643b1c3ab76031f0a2580e8913b3baba8caf4c79d893429b0');
 console.log('OK: ' + links.size + ' static targets, gallery, stable release URLs, game and trailer digests');

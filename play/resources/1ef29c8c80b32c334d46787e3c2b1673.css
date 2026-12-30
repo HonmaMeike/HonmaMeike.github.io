@@ -1,0 +1,1857 @@
+/* Rail Han, a subset of Noto Sans CJK SC (2.004), renamed for Last Train.
+© 2014-2021 Adobe (http://www.adobe.com/).
+Source https://github.com/notofonts/noto-cjk
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:'Rail Han';font-display:swap;src:url('data:font/woff;base64,__RAIL_IMAGE_2be8d7c5b26943c9f680f441351bf835__') format('woff')}
+
+      /* The three finishes share the same ink and surface contrast hierarchy.
+   Timing windows, rarity marks, alarms and painted scenery keep their own colours. */
+:root {
+  --paint-ink-rgb: 81, 37, 25;
+  --paint-ink: rgb(var(--paint-ink-rgb));
+  --paint-soft: #784632;
+  --paint-deep-rgb: 64, 30, 23;
+  --paint-deep: rgb(var(--paint-deep-rgb));
+  --paint-base-rgb: 100, 39, 24;
+  --paint-base: rgb(var(--paint-base-rgb));
+  --paint-dark-rgb: 169, 38, 7;
+  --paint-dark: rgb(var(--paint-dark-rgb));
+  --paint-action-rgb: 192, 51, 5;
+  --paint-action: rgb(var(--paint-action-rgb));
+  --paint-face-rgb: 217, 58, 3;
+  --paint-face: rgb(var(--paint-face-rgb));
+  --paint-light-rgb: 250, 104, 32;
+  --paint-light: rgb(var(--paint-light-rgb));
+  --paint-hot-rgb: 255, 142, 59;
+  --paint-hot: rgb(var(--paint-hot-rgb));
+  --paint-edge-rgb: 231, 161, 105;
+  --paint-edge: rgb(var(--paint-edge-rgb));
+  --paint-stripe-rgb: 255, 189, 121;
+  --paint-stripe: rgb(var(--paint-stripe-rgb));
+  --paint-wash-rgb: 255, 219, 182;
+  --paint-wash: rgb(var(--paint-wash-rgb));
+  --paint-glow-rgb: 255, 239, 217;
+  --paint-glow: rgb(var(--paint-glow-rgb));
+  --paint-milk-rgb: 255, 246, 236;
+  --paint-milk: rgb(var(--paint-milk-rgb));
+  --paint-paper-rgb: 255, 254, 250;
+  --paint-paper: rgb(var(--paint-paper-rgb));
+}
+:root[data-livery='orchid'] {
+  --paint-ink-rgb: 66, 36, 66;
+  --paint-ink: rgb(var(--paint-ink-rgb));
+  --paint-soft: #6d4674;
+  --paint-deep-rgb: 53, 30, 69;
+  --paint-deep: rgb(var(--paint-deep-rgb));
+  --paint-base-rgb: 80, 32, 98;
+  --paint-base: rgb(var(--paint-base-rgb));
+  --paint-dark-rgb: 103, 32, 133;
+  --paint-dark: rgb(var(--paint-dark-rgb));
+  --paint-action-rgb: 136, 44, 190;
+  --paint-action: rgb(var(--paint-action-rgb));
+  --paint-face-rgb: 166, 54, 214;
+  --paint-face: rgb(var(--paint-face-rgb));
+  --paint-light-rgb: 195, 94, 223;
+  --paint-light: rgb(var(--paint-light-rgb));
+  --paint-hot-rgb: 235, 140, 223;
+  --paint-hot: rgb(var(--paint-hot-rgb));
+  --paint-edge-rgb: 207, 157, 226;
+  --paint-edge: rgb(var(--paint-edge-rgb));
+  --paint-stripe-rgb: 244, 182, 240;
+  --paint-stripe: rgb(var(--paint-stripe-rgb));
+  --paint-wash-rgb: 247, 215, 247;
+  --paint-wash: rgb(var(--paint-wash-rgb));
+  --paint-glow-rgb: 244, 230, 255;
+  --paint-glow: rgb(var(--paint-glow-rgb));
+  --paint-milk-rgb: 255, 242, 255;
+  --paint-milk: rgb(var(--paint-milk-rgb));
+  --paint-paper-rgb: 255, 250, 255;
+  --paint-paper: rgb(var(--paint-paper-rgb));
+}
+:root[data-livery='carbon'] {
+  --paint-ink-rgb: 51, 44, 43;
+  --paint-ink: rgb(var(--paint-ink-rgb));
+  --paint-soft: #60534f;
+  --paint-deep-rgb: 40, 31, 32;
+  --paint-deep: rgb(var(--paint-deep-rgb));
+  --paint-base-rgb: 48, 41, 41;
+  --paint-base: rgb(var(--paint-base-rgb));
+  --paint-dark-rgb: 56, 49, 49;
+  --paint-dark: rgb(var(--paint-dark-rgb));
+  --paint-action-rgb: 65, 60, 62;
+  --paint-action: rgb(var(--paint-action-rgb));
+  --paint-face-rgb: 83, 77, 76;
+  --paint-face: rgb(var(--paint-face-rgb));
+  --paint-light-rgb: 141, 127, 123;
+  --paint-light: rgb(var(--paint-light-rgb));
+  --paint-hot-rgb: 228, 162, 96;
+  --paint-hot: rgb(var(--paint-hot-rgb));
+  --paint-edge-rgb: 188, 170, 157;
+  --paint-edge: rgb(var(--paint-edge-rgb));
+  --paint-stripe-rgb: 214, 203, 198;
+  --paint-stripe: rgb(var(--paint-stripe-rgb));
+  --paint-wash-rgb: 231, 223, 220;
+  --paint-wash: rgb(var(--paint-wash-rgb));
+  --paint-glow-rgb: 246, 241, 235;
+  --paint-glow: rgb(var(--paint-glow-rgb));
+  --paint-milk-rgb: 251, 248, 243;
+  --paint-milk: rgb(var(--paint-milk-rgb));
+  --paint-paper-rgb: 255, 253, 251;
+  --paint-paper: rgb(var(--paint-paper-rgb));
+}
+:root {
+  --grade-r: #ced7e5;
+  --grade-r-ink: #293448;
+  --grade-sr: #8042a0;
+  --grade-sr-ink: white;
+  --grade-ssr: #ffbf31;
+  --grade-ssr-ink: #4f2a06;
+  --paint-button: linear-gradient(155deg, var(--paint-face) 20%, var(--paint-action) 70%, var(--paint-dark));
+  --paint-banner: linear-gradient(
+    170deg,
+    var(--paint-light),
+    var(--paint-face) 44%,
+    var(--paint-action) 46%,
+    var(--paint-dark)
+  );
+  --paint-shine: linear-gradient(165deg, #ff8532 2%, #f64f14 43%, #d93508 46%, #ae1d05);
+  --paint-label: #ae2d0b;
+  --paint-pin: #f7a626;
+  --paint-card: linear-gradient(161deg, var(--paint-paper) 10%, var(--paint-glow));
+  --paint-hp: linear-gradient(90deg, #ff8052, #ce2511);
+  --paint-distance: linear-gradient(90deg, #ff7724, #bc3814);
+  --paint-brass: linear-gradient(150deg, #ffe6a0, #ffb942 75%, #ff9e31);
+}
+:root[data-livery='orchid'] {
+  --paint-shine: linear-gradient(165deg, #ff8dca, #cc58d8 43%, #a02cc4 45%, #702390);
+  --paint-label: #8d2477;
+  --paint-pin: #f277a1;
+  --paint-hp: linear-gradient(90deg, #ff91b9, #c41558);
+  --paint-distance: linear-gradient(90deg, #ba92ef, #7225ac);
+}
+:root[data-livery='carbon'] {
+  --paint-shine: linear-gradient(165deg, #966d5a, #59443e 43%, #3d3230 46%, #241d1e);
+  --paint-label: #78331f;
+  --paint-pin: #f89125;
+  --paint-distance: linear-gradient(90deg, #ffda66, #ec7213);
+}
+
+.fPrint[data-sheet='1'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_6a70f0e644bc6b03f74b09376be2eb57__);
+}
+.fPrint[data-sheet='2'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_16fd297ca7d2e386398eb5b3b5ad1a79__);
+}
+.fPrint[data-sheet='3'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_20f4c630a37f02da11b3dd20698d053e__);
+}
+.fPrint[data-sheet='4'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_54469684faebbad082cd23cf26871af5__);
+}
+.fPrint[data-sheet='5'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_d884ca319dda845ac86b1e817d861a65__);
+}
+.fPrint[data-sheet='6'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_745283052ff9d3a855dd2118dc32116f__);
+}
+.fPrint[data-sheet='7'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_fe683b419f5a0337974375e8d16fc057__);
+}
+.fPrint[data-sheet='8'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_03c43f838fc84fa27e96d1036152f1d0__);
+}
+.fPrint[data-sheet='9'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_e167cedd97a112ed9a81512566789241__);
+}
+.fPrint[data-sheet='10'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_ae0079aaf2d4ab4b18b89860eb91f216__);
+}
+.fPrint[data-sheet='11'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_b352eff621f221f7e8652ce5516e5c15__);
+}
+.fPrint[data-sheet='12'] {
+  background-image: url(data:image/webp;base64,__RAIL_IMAGE_6db83da68a589b39b52336aefe769a1a__);
+}
+.fTheme {
+  --gold: #ffd08c;
+  --soft: var(--paint-wash);
+  --signal-ink: var(--paint-wash);
+  --line: rgba(var(--paint-milk-rgb), 0.153);
+  --panel: var(--paint-base);
+  --bright: #ffdc9d;
+  --shadow: 0 12px 40px #030c185c;
+  --focus: #ffe8a6;
+  --edge-in: inset 0 1px 0 rgba(var(--paint-paper-rgb), 0.071);
+  --grain: repeating-linear-gradient(130deg, #d9e8ff06 0 1px, transparent 1px 8px);
+  font-variant-numeric: tabular-nums;
+  color: #f1f7ff;
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.45;
+  color-scheme: dark;
+}
+.fTheme :is(button, input, select):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+.fTheme button {
+  font-weight: 680;
+  touch-action: manipulation;
+}
+.fTheme svg {
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
+.fTheme [data-rank='0'] {
+  --rarity: #e5e7f3;
+  --shine: #565e76;
+}
+.fTheme [data-rank='1'] {
+  --rarity: #dfacff;
+  --shine: #8739bc;
+}
+.fTheme [data-rank='2'] {
+  --rarity: #ffda8d;
+  --shine: #c26524;
+}
+.fTheme small {
+  font-size: 0.84em;
+  color: var(--soft);
+}
+.fArt {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #283442;
+  isolation: isolate;
+}
+.fArt > .fPrint {
+  display: block;
+  position: absolute;
+  inset: auto 0 auto;
+  top: var(--crop, 33%);
+  width: 100%;
+  height: auto;
+  transform: translateY(calc(-1 * var(--crop, 33%)));
+  aspect-ratio: 1 / 2;
+  background-repeat: no-repeat;
+  transition: scale 0.28s;
+}
+.fCircle,
+.fBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 42px;
+  padding: 0.64em 1.18em;
+  border: 1px solid rgba(var(--paint-milk-rgb), 0.251);
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--paint-face), var(--paint-dark));
+  box-shadow:
+    var(--edge-in),
+    0 3px 6px #0307123b;
+  line-height: 1.25;
+  color: var(--paint-paper);
+  letter-spacing: 0.025em;
+}
+.fCircle {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 14px;
+}
+.fBtn.fGold,
+.fTheme .fGold {
+  color: #382415;
+  border-color: #ffe8b0;
+  background: linear-gradient(165deg, #ffe4a8 5%, #ffc567 65%, #ffa556);
+  box-shadow:
+    inset 0 1px 0 #ffffffe6,
+    0 3px 0 #9c542a,
+    0 5px 16px #fa9b4c29;
+}
+.fBtn.fMint {
+  color: var(--paint-base);
+  border-color: var(--paint-milk);
+  background: linear-gradient(165deg, var(--paint-milk), var(--paint-wash) 72%, var(--paint-stripe));
+  box-shadow: 0 3px var(--paint-light);
+}
+.fBtn.fGhost {
+  background: #121c2c6e;
+  color: var(--gold);
+  box-shadow: none;
+  border-color: #f8bf714d;
+}
+.fBtn.fSmall {
+  padding: 0.49em 0.76em;
+  font-size: 0.9em;
+  border-radius: 9px;
+  min-height: 36px;
+}
+.fGrid {
+  display: grid;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width, 142px), 1fr));
+  gap: clamp(9px, 1vw, 16px);
+  align-content: start;
+}
+.fTile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--paint-base);
+  border: 1px solid rgba(var(--paint-glow-rgb), 0.502);
+  box-shadow: 0 4px 11px #030a1540;
+  text-align: left;
+  color: #fff;
+  transition:
+    transform 0.23s,
+    border-color 0.2s;
+}
+.fTile[data-rank='2'] {
+  border-color: #fcbf73;
+}
+.fTile .fArt {
+  width: 100%;
+  aspect-ratio: 0.732;
+  --crop: 29%;
+}
+.fTile .fLegend {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.9em 0.7em 0.68em;
+  font-size: clamp(13px, 1vw, 17px);
+  background: linear-gradient(
+    transparent,
+    rgba(var(--paint-deep-rgb), 0.722) 38%,
+    #0a1422f5 70%,
+    var(--paint-base)
+  );
+  text-shadow: 0 1px 2px #172338;
+}
+.fLegend strong {
+  display: block;
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+.fLegend > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.81em;
+  color: var(--paint-milk);
+  font-weight: 450;
+}
+.fLegend small {
+  display: inline-block;
+  background: var(--rarity);
+  color: #17263a;
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  text-shadow: none;
+}
+.fTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font:
+    italic 950 13px/1.1 Arial,
+    sans-serif, 'Rail Han';
+  letter-spacing: 0.03em;
+  color: var(--rarity);
+  background: linear-gradient(135deg, #102034, #121a2ce6);
+  border: 1px solid var(--rarity);
+  border-radius: 7px;
+  padding: 4px 7px;
+  text-shadow: 0 1px 0 #111;
+}
+.fTile .fTag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  box-shadow: 0 2px 6px #11274424;
+}
+.fFilters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fFilters :is(select, .fSearch) {
+  background: #0b1522b8;
+  color: #e4edf8;
+  border: 1px solid rgba(var(--paint-glow-rgb), 0.224);
+  border-radius: 11px;
+  height: 42px;
+  min-width: 0;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.94em;
+}
+.fFilters select {
+  cursor: pointer;
+  padding-right: 6px;
+}
+.fFilters option {
+  background: var(--paint-base);
+}
+.fSearch {
+  display: flex;
+  flex: 1 1 190px;
+  align-items: center;
+  gap: 8px;
+  color: var(--soft);
+}
+.fSearch:focus-within {
+  border-color: var(--focus);
+}
+.fFilters input {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+}
+.fFilters input::placeholder {
+  color: #8fa4bf;
+}
+.fFilters input:focus-visible {
+  outline: 0;
+}
+.fDialog {
+  border: 1px solid #c6dffd42;
+  box-shadow:
+    0 26px 90px #030911bb,
+    inset 0 1px #fff2;
+  background: radial-gradient(circle at 0% 50%, #324358, transparent 62%), #122032;
+  color: #f8fbff;
+  max-width: calc(100vw - 24px);
+  width: 680px;
+  border-radius: 24px;
+  padding: clamp(14px, 2.1vw, 26px);
+  max-height: calc(100% - 28px);
+  overscroll-behavior: contain;
+}
+.fDialog::backdrop {
+  background: #030b17c4;
+  backdrop-filter: blur(7px);
+}
+.fDialog[open] {
+  animation: fEmerge 0.25s ease-out;
+}
+.fDialogTop,
+.fActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.fDialogTop {
+  margin-bottom: 16px;
+}
+.fDialogTop strong {
+  font-size: 1.28em;
+  letter-spacing: 0.04em;
+}
+.fActions {
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fActions .fBtn {
+  flex: 1 0 auto;
+}
+.fRecord {
+  display: grid;
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: center;
+}
+.fPaper {
+  position: relative;
+  align-self: center;
+  max-width: 240px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 18px;
+  border: 1px solid var(--rarity);
+  box-shadow: 0 7px 32px #0003;
+}
+.fPaper .fArt {
+  width: 100%;
+  aspect-ratio: 1/2;
+  border-radius: 14px;
+  --crop: 0%;
+}
+.fPaper > i {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #fff4d6;
+  background: #0b1829d9;
+  padding: 5px 7px;
+  font: italic bold 0.75em/1.1 Arial;
+  letter-spacing: 0.09em;
+  border-radius: 6px;
+}
+.fPaper {
+  cursor: zoom-in;
+}
+.fPaper > i span {
+  display: none;
+}
+.fPaper > b {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 6px;
+  background: #0b1829d9;
+  color: #fff;
+  border-radius: 8px;
+}
+.fExpanded .fRecord {
+  display: block;
+  text-align: center;
+}
+.fExpanded .fPaper {
+  cursor: zoom-out;
+  max-width: none;
+  width: min(calc((100vh - 218px) / 2), 100%, 480px);
+}
+.fExpanded .fPaper > i span {
+  display: inline;
+}
+.fExpanded .fBio,
+.fExpanded .fAssigned,
+.fExpanded .fReadLink,
+.fExpanded > .fNote {
+  display: none;
+}
+.fExpanded .fPaper > b {
+  display: none;
+}
+.fByline,
+.fSpec b,
+.fCert,
+.fCert span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.fByline {
+  color: var(--rarity);
+  font-size: 0.94em;
+  font-weight: 700;
+}
+.fBio h2 {
+  font-size: clamp(25px, 3vw, 42px);
+  letter-spacing: 0.05em;
+  margin: 0.08em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.fBio h2 small {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.fQuote {
+  color: #ebf1ff;
+  line-height: 1.65;
+  padding: 0.3em 0 0.4em;
+}
+.fSpec {
+  padding: 0.8em 0.95em;
+  margin-top: 10px;
+  background: #030a1554;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.fSpec b {
+  color: var(--bright);
+  font-size: 1.07em;
+}
+.fSpec > span {
+  display: block;
+  color: var(--paint-glow);
+  font-size: 0.91em;
+  margin-top: 0.32em;
+}
+.fSpec b small {
+  margin-left: auto;
+  font-weight: 500;
+}
+.fAbility.known {
+  border-color: rgba(var(--paint-wash-rgb), 0.361);
+  background: var(--paint-base);
+}
+.fAbility.known b {
+  color: var(--paint-glow);
+}
+.fAbility b small {
+  font-size: 0.77em;
+  letter-spacing: 0;
+}
+.fCert {
+  margin-top: 7px;
+}
+.fCert span {
+  font-size: 0.93em;
+  font-weight: 700;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: var(--paint-action);
+}
+.fNothing {
+  grid-column: 1/-1;
+  margin: 24px auto;
+  text-align: center;
+  color: var(--paint-glow);
+}
+@keyframes fEmerge {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .fTile:hover {
+    transform: translateY(-3px);
+    border-color: #fff;
+  }
+  .fTile:hover .fPrint {
+    scale: 1.045;
+  }
+  .fTheme :is(.fBtn, .fCircle):enabled:hover {
+    filter: brightness(1.13);
+    border-color: #ffe4a3;
+  }
+}
+@media (max-width: 700px) {
+  .fGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fFilters {
+    gap: 6px;
+  }
+  .fFilters :is(select, .fSearch) {
+    height: 38px;
+    padding: 0 6px;
+  }
+  .fFilters input {
+    font-size: 16px;
+  }
+  .fFilters input::placeholder {
+    font-size: 13px;
+  }
+  .fDialog {
+    border-radius: 19px;
+  }
+  .fTile {
+    border-radius: 11px;
+  }
+  .fTile .fLegend {
+    padding: 2.3em 7px 7px;
+    font-size: 12px;
+  }
+  .fTile .fTag {
+    top: 4px;
+    left: 4px;
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+}
+@media (max-width: 540px) {
+  .fGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fFilters .fSearch {
+    flex-basis: 100%;
+  }
+  .fFilters select {
+    flex-grow: 1;
+  }
+  .fRecord {
+    grid-template-columns: 1fr;
+  }
+  .fPaper {
+    width: min(37%, 154px, 20vh);
+    margin: auto;
+  }
+  .fBio h2 {
+    font-size: 26px;
+  }
+  .fQuote {
+    font-size: 13px;
+  }
+  .fSpec {
+    font-size: 13px;
+    padding: 8px 10px;
+    margin-top: 6px;
+  }
+  .fSpec b {
+    font-size: 14px;
+  }
+  .fCert span {
+    font-size: 12px;
+  }
+  .fDialogTop {
+    margin-bottom: 10px;
+  }
+  .fActions {
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .fActions .fBtn {
+    padding: 0.62em 0.7em;
+  }
+}
+@media (max-width: 540px) {
+  .fDialog .fRecord ~ .fActions {
+    position: sticky;
+    bottom: -14px;
+    z-index: 3;
+    gap: 6px;
+    margin: 12px -14px -14px;
+    padding: 9px 12px 12px;
+    background: rgba(var(--paint-base-rgb), 0.969);
+    border-top: 1px solid var(--line);
+  }
+  .fDialog .fRecord ~ .fActions .fBtn {
+    font-size: 13px;
+    padding: 7px 4px;
+    gap: 3px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .fExpanded .fPaper {
+    width: calc((100vh - 80px) / 2);
+  }
+  .fExpanded .fRecord {
+    margin-left: 4%;
+    text-align: left;
+  }
+  .fExpanded .fRecord ~ .fActions {
+    position: absolute;
+    bottom: 20%;
+    right: 5%;
+    width: 43%;
+  }
+  .fExpanded .fRecord ~ .fActions .fBtn {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .fTile .fTag {
+    font-size: 10px;
+  }
+  .fGrid {
+    gap: 6px;
+  }
+  .fLegend small {
+    font-size: 10px;
+    padding: 1px 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fTheme *,
+  .fTheme *::after,
+  .fTheme *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 541px) and (max-height: 550px) {
+  .fDialog {
+    padding: 12px 16px;
+  }
+  .fDialogTop {
+    margin-bottom: 6px;
+  }
+  .fDialogTop .fCircle {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .fRecord {
+    grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.55fr);
+    gap: 14px;
+  }
+  .fPaper {
+    max-width: max(90px, calc((100vh - 166px) / 2));
+    margin: auto;
+  }
+  .fPaper > i {
+    font-size: 9px;
+    top: 7px;
+    left: 8px;
+    padding: 3px;
+  }
+  .fBio {
+    font-size: 12px;
+  }
+  .fBio h2 {
+    display: inline-flex;
+    font-size: 20px;
+    margin-top: 3px;
+  }
+  .fQuote {
+    display: inline;
+    margin-left: 6px;
+  }
+  .fSpec {
+    font-size: 12px;
+    padding: 5px 8px;
+    margin-top: 5px;
+  }
+  .fSpec b {
+    display: inline-flex;
+    margin-right: 8px;
+  }
+  .fSpec b small {
+    margin-left: 5px;
+  }
+  .fSpec > span {
+    display: inline;
+    font-size: 12px;
+  }
+  .fCert {
+    margin-top: 4px;
+  }
+  .fActions {
+    margin-top: 9px;
+  }
+}
+
+/* Keep the original art toggle, and use a separate control to open the
+   turntable without giving up any of the journal's story or gift slots. */
+#fModal[data-kind='cmBook'] .cmPortrait .cmAdmire {
+  position: absolute;
+  top: calc(3% + 42px);
+  right: 5%;
+  z-index: 3;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #ffe9ad9e;
+  border-radius: 22px;
+  background: linear-gradient(158deg, #74362dde, #421d2bf0);
+  color: #fff3c7;
+  font-size: 13px;
+  gap: 4px;
+  box-shadow: 0 3px 12px #2b0c1d45;
+}
+#fModal .cmExhibit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #6f4235;
+  text-shadow: 0 2px 10px #310c0c;
+  color: #fff7e8;
+  container-type: size;
+}
+.cmExhibit::before,
+.cmExhibit::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+}
+.cmExhibit::before {
+  background: var(--rr-cabin) 58% 55% / cover;
+  filter: blur(5px) saturate(1.09);
+}
+.cmExhibit::after {
+  background:
+    linear-gradient(0deg, #2c1124e0, transparent 23%, transparent 78%, #23132a78),
+    radial-gradient(ellipse at 51% 47%, #ffe7b739, #6625110a 54%, #3318298f 90%);
+}
+#game #fModal .cmExhibit .cmActor {
+  position: relative;
+  grid-row: 1;
+  inset: auto;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#game .cmExhibit .cmActor:active {
+  cursor: grabbing;
+}
+#game .cmExhibit .cmActor.painted:before {
+  left: 28%;
+  width: 44%;
+  bottom: 1%;
+  height: 13%;
+  background: radial-gradient(ellipse closest-side, #201121c7, #34132f52 57%, transparent);
+}
+#game .cmExhibit .cmActor canvas {
+  touch-action: none;
+}
+.cmExhibitName {
+  position: absolute;
+  top: 6%;
+  left: 5%;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+  text-shadow: 0 2px 8px #200c1d;
+}
+.cmExhibitName small {
+  color: #ffe2ad;
+  font-size: clamp(12px, 1.8cqw, 16px);
+  font-weight: 700;
+}
+.cmExhibitName b {
+  font-size: clamp(23px, 4.35cqw, 46px);
+  letter-spacing: 0.06em;
+  line-height: 1.23;
+}
+#game #fModal .cmExhibit .cmChat {
+  inset: 4% 3% auto auto;
+  width: min(27%, 235px);
+  padding: 10px 14px;
+  border: 1px solid #fff0bb;
+  border-radius: 21px 21px 21px 4px;
+  background: #fff5ddea;
+  color: #522d28;
+  line-height: 1.45;
+  font-size: clamp(12px, 1.7cqw, 15px);
+  box-shadow: 0 6px 19px #34101d40;
+  pointer-events: none;
+  text-shadow: none;
+  transform: none;
+}
+#game .cmExhibit .cmChat:empty,
+#game .cmExhibit .cmChat:before {
+  display: none;
+}
+#game #fModal .cmExhibit .cmBtn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  color: #fff7df;
+  font-size: 14px;
+  gap: 5px;
+  border: 0;
+  border-radius: 44px;
+  background: transparent;
+  box-shadow: none;
+}
+#game #fModal .cmExhibit .cmBtn:is(.cmPrev, .cmNext) {
+  position: absolute;
+  top: 43%;
+  width: 46px;
+  height: 46px;
+  background: #371a26a6;
+  border: 1px solid #ffdc9c96;
+  box-shadow: 0 4px 22px #22081742;
+}
+.cmExhibit .cmPrev {
+  left: 3%;
+}
+.cmExhibit .cmNext {
+  right: 3%;
+}
+.cmExhibitFoot {
+  z-index: 2;
+  display: grid;
+  grid-row: 2;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 6px clamp(8px, 3cqh, 19px);
+}
+.cmExhibitFoot > small {
+  color: #fff2d2;
+  text-shadow: 0 1px 4px #2b1014;
+  font-size: clamp(11px, 1.62cqw, 14px);
+  line-height: 1.2;
+}
+.cmExhibitFoot > div {
+  display: flex;
+  border: 1px solid #f2c282a6;
+  background: #361628bf;
+  padding: 3px;
+  align-items: center;
+  border-radius: 40px;
+  gap: 2px;
+}
+.cmExhibitFoot output {
+  width: 3.12em;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffdf9e;
+  font-variant-numeric: tabular-nums;
+}
+#game #fModal .cmExhibit [data-f='cmSnapshot'] {
+  background: linear-gradient(148deg, #ffefb9, #ffb25e);
+  color: #5a2114;
+  font-weight: 800;
+  text-shadow: none;
+}
+#game #fModal .cmExhibit button:focus-visible {
+  outline: 2px solid #fff2bf;
+  outline-offset: -4px;
+}
+#game #fModal .cmExhibit .cmBtn:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #ffde85c2;
+}
+#game #fModal .cmExhibit .cmBtn:disabled {
+  opacity: 0.47;
+}
+@container (max-aspect-ratio: 4/5) {
+  .cmExhibitName {
+    top: 3%;
+    left: 5%;
+  }
+  #game #fModal .cmExhibit .cmActor {
+    inset: 6% 0 0;
+    height: 94%;
+  }
+  #game #fModal .cmExhibit .cmChat {
+    top: 2%;
+    width: 50%;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #game #fModal .cmExhibit .cmBtn:is(.cmPrev, .cmNext) {
+    background: #371a267a;
+  }
+}
+@container (max-height: 365px) {
+  .cmExhibitFoot {
+    padding-bottom: 4px;
+  }
+  .cmExhibitFoot > small {
+    display: none;
+  }
+  .cmExhibitName {
+    top: 4.6%;
+    gap: 0;
+  }
+  #game #fModal .cmExhibit .cmChat {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  #fModal[data-kind='cmBook'] .cmPortrait .cmAdmire {
+    top: auto;
+    bottom: 4%;
+    right: auto;
+    left: 3%;
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+/* The comparison is an original illustration on one side and the live
+   WebGL canvas on the other. Keep both independent of PNG export. */
+#game #fModal .fDialogTop .cmCompare {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: #481b2a7a;
+  border: 1px solid #ffe8b18a;
+  color: #ffefc7;
+  font-size: 13px;
+  font-weight: 730;
+  line-height: 1;
+  text-shadow: none;
+  cursor: pointer;
+}
+#game #fModal .fDialogTop .cmCompare[aria-pressed='true'] {
+  background: linear-gradient(#fff7dc, #ffcf77);
+  color: #753520;
+  border-color: #fff0b2;
+}
+#game #fModal .cmReference {
+  display: none;
+}
+#game #fModal .cmExhibit.paired .cmReference {
+  position: absolute;
+  display: block;
+  width: min(27cqw, 30cqh);
+  top: 44%;
+  right: 68.5%;
+  transform: translateY(-50%) rotate(-1.1deg);
+  aspect-ratio: 1/2;
+  box-shadow:
+    0 0 0 2px #ffe39f,
+    0 0 0 5px #693731,
+    0 10px 25px #24071b80;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+#game #fModal .cmReference > .fArt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  inset: auto;
+}
+#game #fModal .cmReference > .fArt > .fPrint {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  scale: 1;
+}
+#game #fModal .cmExhibit.paired .cmActor {
+  justify-self: end;
+  width: 67%;
+}
+@container (max-aspect-ratio: 2/1) {
+  #game #fModal .cmExhibit.paired .cmReference {
+    top: 48%;
+    width: min(28cqw, 25cqh);
+  }
+}
+@container (max-aspect-ratio: 5/4) {
+  #game #fModal .cmExhibit.paired .cmReference {
+    width: min(31cqw, 24cqh);
+    right: 65.5%;
+    top: 43%;
+  }
+  #game #fModal .cmExhibit.paired .cmActor {
+    width: 64%;
+  }
+  #game #fModal .cmExhibit.paired .cmBtn:is(.cmPrev, .cmNext) {
+    top: calc(75% - 44px);
+  }
+}
+@container (max-height:365px) {
+  #game #fModal .cmExhibit.paired .cmReference {
+    width: min(26cqw, 25cqh);
+    top: 47%;
+  }
+}
+@media (max-width: 440px), (max-height: 410px) {
+  #game #fModal .fDialogTop .cmCompare {
+    font-size: 12px;
+    padding: 0 8px;
+    height: 32px;
+  }
+  #game #fModal .fDialogTop .cmCompare svg {
+    display: none;
+  }
+}
+
+/* Keep the capture control on one line even on 320px phones. On tall
+   displays move the navigation into the space below the figure's hands. */
+#game #fModal .cmExhibit [data-f='cmSnapshot'] {
+  white-space: nowrap;
+}
+@container (max-width:355px) {
+  #game #fModal .cmExhibit .cmBtn {
+    padding: 0 7px;
+  }
+  #game #fModal .cmExhibit [data-f='cmSnapshot'] svg {
+    display: none;
+  }
+  .cmExhibitFoot > div {
+    gap: 0;
+  }
+}
+@container (max-aspect-ratio:4/5) and (min-height:400px) {
+  #game #fModal .cmExhibit .cmBtn:is(.cmPrev, .cmNext) {
+    top: auto;
+    bottom: calc(75px + 2cqh);
+  }
+}
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.fTheme {
+        --ink: #462417;
+        --soft: #724730;
+        --cocoa: #713717;
+        --red: #ac2b18;
+        --line: #a55f2b57;
+        --focus: #a53015;
+        --paper: url('data:image/webp;base64,__RAIL_IMAGE_8b8f4a45487ffd721e28fc7731e608eb__') center/460px auto, #fff1cc;
+        --sunset: linear-gradient(150deg, #ff862e, #ef4d16 45%, #ca2c14);
+        --pearl: linear-gradient(160deg, #fffefa, #fff7eb 50%, #ffebce);
+        --brass: linear-gradient(175deg, #fff5a0, #ffcf49 54%, #ffa527);
+        --post: repeating-linear-gradient(-48deg,
+          #d9381e 0 9px, #fff4d7 9px 14px, #c28b20 14px 23px, #fff4d7 23px 28px);
+        --lift: inset 0 1px #fff9ca, 0 2px #813d1a, 0 4px 7px #6f2e1433;
+        --serif: 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif, 'Rail Han';
+        color-scheme: light;
+        color: var(--ink);
+        background:
+          linear-gradient(110deg, #ed992f24, transparent 29% 70%, #ed992f24),
+          var(--paper);
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, 'Microsoft YaHei', sans-serif, 'Rail Han';
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+      }
+      h1, h2, p {
+        margin: 0;
+      }
+      .radioFace {
+        background-image: url('data:image/webp;base64,__RAIL_IMAGE_3ec0e66dc561d42fb1340bec06884472__');
+      }
+      main {
+        max-width: 1416px;
+        margin: auto;
+        padding: clamp(10px, 2vw, 32px) clamp(9px, 3.5vw, 48px) 36px;
+      }
+      .fTheme .fBtn,
+      .fTheme .fCircle {
+        color: var(--ink);
+        border-color: #bc723c;
+        background: var(--pearl);
+        box-shadow: var(--lift);
+      }
+      .fTheme .fGold, #select .fBtn {
+        --focus: #a53015;
+        background: var(--brass);
+        color: #532910;
+        border-color: #ad5716;
+      }
+
+      /* Five clickable prints sit between the masthead and the conductor. */
+      header {
+        --cover: url('data:image/webp;base64,__RAIL_IMAGE_ab12037c783459e5118c177a2fea34c6__');
+        display: grid;
+        grid-template-columns: 38% 38%;
+        align-items: center;
+        overflow: hidden;
+        min-height: clamp(188px, 18vw, 255px);
+        border-radius: 19px;
+        border: 1px solid #a96328;
+        background:
+          var(--post) left/7px 100% no-repeat,
+          linear-gradient(105deg, #fff3cc 5%, #fff7dcf7 30%, transparent 63%),
+          var(--cover) right 36% / 75% auto no-repeat,
+          var(--paper);
+        box-shadow: inset 0 0 0 3px #fff3c6, 0 3px #93491d, 0 7px 12px #923e1b33;
+      }
+      article {
+        padding: 16px 0 16px clamp(22px, 3vw, 50px);
+      }
+      article i {
+        display: inline-block;
+        padding: 5px 12px;
+        color: #fff;
+        background: linear-gradient(155deg, #eb5415, #b82b10 64%);
+        text-shadow: 0 1px #81290d;
+        border-radius: 5px;
+        font: italic 900 clamp(11px, 1vw, 15px)/1.2 Arial, sans-serif, 'Rail Han';
+        letter-spacing: .12em;
+      }
+      h1 {
+        font: 900 clamp(23px, 3.65vw, 54px)/1.25 var(--serif);
+        margin: .19em 0;
+        letter-spacing: .035em;
+        white-space: nowrap;
+        text-shadow: 0 2px #fff;
+      }
+      h1 em {
+        color: var(--red);
+        font: italic 900 1.17em/1 Arial, sans-serif, 'Rail Han';
+        letter-spacing: -.04em;
+        margin-right: .14em;
+      }
+      article p {
+        color: var(--soft);
+        font-weight: 600;
+        font-size: clamp(13px, 1.1vw, 16px);
+        line-height: 1.7;
+      }
+      #lineup {
+        position: relative;
+        align-self: stretch;
+        margin-right: 14%;
+      }
+      #lineup button {
+        position: absolute;
+        width: 23%;
+        left: calc(38.5% + var(--i) * 18.5%);
+        top: calc(12% + var(--i) * var(--i) * 3%);
+        transform: rotate(calc(var(--i) * 5deg));
+        aspect-ratio: 1/2;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 3px solid #fff6d7;
+        box-shadow: 0 0 0 1px #b46630, 0 4px 10px #50200f59;
+        transition: transform .2s;
+      }
+      #lineup button:is(:hover, :focus-visible) {
+        z-index: 2;
+        transform: translateY(-6%);
+      }
+      #lineup .fArt {
+        position: absolute;
+        inset: 0;
+        --crop: 0%;
+      }
+
+      /* Enamel filter bar. Native inputs keep the OS keyboard and pickers. */
+      #rail {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin-top: 16px;
+        border-radius: 14px;
+        background: var(--sunset);
+        border: 1px solid #b64415;
+        box-shadow: inset 0 1px #ffefb5a3, 0 3px #803714, 0 5px 9px #94421533;
+      }
+      #select {
+        flex: 1;
+        min-width: 0;
+      }
+      #select .fFilters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) repeat(4, minmax(0, 115px)) 78px;
+      }
+      #select :is(.fSearch, select, option) {
+        background: #fff9f0;
+        color: var(--ink);
+        border-color: #ecc379;
+        box-shadow: inset 0 2px 3px #9e5a3026;
+      }
+      #select select {
+        width: 100%;
+        padding-inline: 8px 4px;
+      }
+      #select .fBtn {
+        height: 100%;
+        padding-inline: 4px;
+        white-space: nowrap;
+      }
+      #select input::placeholder {
+        color: var(--soft);
+      }
+      #select .fSearch:focus-within {
+        outline: 2px solid #ffc537;
+      }
+      #total {
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 1px #842d0a;
+        white-space: nowrap;
+      }
+      .fNothing {
+        color: var(--soft);
+        font-weight: 600;
+        padding: 24px 10px;
+        background: linear-gradient(115deg, #fffce9, #ffebbc);
+        border: 1px dashed #b8783e;
+        border-radius: 12px;
+      }
+      .fNothing button {
+        margin: 6px 8px;
+      }
+      footer {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      /* Region dividers and enamel rarity badges. */
+      section h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 900 clamp(19px, 1.6vw, 25px)/1.3 var(--serif);
+        letter-spacing: .08em;
+        margin: 27px 0 13px;
+      }
+      section h2 i {
+        font: italic 900 .9em/1 Arial;
+        color: #fff9d8;
+        background: linear-gradient(#f35d31, #b42d18);
+        padding: 5px 9px;
+        border-radius: 7px;
+        letter-spacing: 0;
+        box-shadow: inset 0 0 0 1px #ffb147, 0 2px #92391c;
+      }
+      section h2 span {
+        height: 5px;
+        flex: 1;
+        border-block: 1px solid #bd824b88;
+      }
+      #pages h2 small {
+        font: 700 13px/1 system-ui, sans-serif, 'Rail Han';
+        letter-spacing: 0;
+        color: var(--cocoa);
+      }
+      #pages .fGrid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+      .fTheme [data-rank='0'] {
+        --rarity: #49566a;
+        --badge: #ced7e5;
+        --letter: #293448;
+      }
+      .fTheme [data-rank='1'] {
+        --rarity: #7d3c91;
+        --badge: #8042a0;
+        --letter: #fff;
+      }
+      .fTheme [data-rank='2'] {
+        --rarity: #84510a;
+        --badge: #ffbf31;
+        --letter: #4f2a06;
+      }
+      .fTile[data-rank] {
+        color: var(--ink);
+        border-color: var(--rarity);
+        background: #ffefb9;
+        box-shadow: 0 2px #ab603a87, 0 4px 8px #97391921;
+      }
+      .fArt {
+        background-color: #ffde91;
+      }
+      .fTile .fArt {
+        --crop: 19%;
+        aspect-ratio: .7;
+      }
+      .fTag {
+        color: var(--letter);
+        background: linear-gradient(155deg, #ffffffad, transparent 66%), var(--badge);
+        border-color: var(--rarity);
+        text-shadow: none;
+      }
+      [data-rank='1'] .fTag {
+        background-image: linear-gradient(155deg, #ffffff32, transparent 66%);
+        border-color: #f1caff;
+      }
+      .fTile .fLegend {
+        padding: 2.2em 8px 7px;
+        text-shadow: none;
+        background: linear-gradient(transparent, #fffaf0dc 36%, #fffaf0 56%, #ffebcb);
+      }
+      .fLegend strong {
+        letter-spacing: .05em;
+      }
+      .fLegend > span {
+        font-size: max(11px, .84em);
+        font-weight: 600;
+        color: var(--soft);
+      }
+      .fTile:hover {
+        box-shadow: 0 2px var(--rarity), 0 6px 10px #88391440;
+      }
+
+      /* Fixed controls frame a scrollable journal. The expanded print keeps
+         its native 1:2 aspect ratio and never inherits a colour effect. */
+      .fDialog {
+        --inset: clamp(12px, 2vw, 22px);
+        padding: 0;
+        color: var(--ink);
+        width: 740px;
+        border: 2px solid #994317;
+        border-radius: 18px;
+        box-shadow: inset 0 0 0 2px #ffd782, 0 10px 48px #3e160b73;
+        background: var(--paper);
+        overflow: hidden;
+      }
+      .fDialog::backdrop {
+        background: #41221194;
+      }
+      .fDialog[open] {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      .fDialogTop {
+        margin: 0;
+        color: #fffbe2;
+        padding: 7px var(--inset);
+        background:
+          linear-gradient(130deg, transparent 73%, #fff4ad36 73% 76%, transparent 76% 77%, #fff4ad27 77% 80%, transparent 80%),
+          linear-gradient(#f45f30, #ba2515);
+        border-bottom: 3px solid #ffca56;
+        text-shadow: 0 2px #802015;
+      }
+      .fDialogTop .fCircle {
+        --focus: #fff8d7;
+        background: #8d2119af;
+        color: #fff7d5;
+        border-color: #ffdc88;
+        border-radius: 50%;
+      }
+      .fDialog .fRecord {
+        padding: var(--inset);
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: #b87445 transparent;
+        margin: 0;
+      }
+      .fDialog .fRecord ~ .fActions {
+        position: static;
+        margin: 0;
+        border-top: 1px solid var(--line);
+        padding: 9px var(--inset) 12px;
+        background: var(--pearl);
+      }
+      .fDialog .fPaper {
+        background: linear-gradient(145deg, #ffffffbd, transparent 55%), var(--badge);
+        box-shadow: 0 4px 10px #7f3b2545;
+      }
+      .fPaper > i, .fPaper > b {
+        background: #682810e0;
+        color: #fff1c8;
+      }
+      .fBio h2 {
+        font-family: var(--serif);
+      }
+      .fQuote {
+        color: var(--red);
+        font-weight: 600;
+      }
+      .fSpec {
+        background: var(--pearl);
+        border-color: var(--line);
+      }
+      .fSpec > span {
+        color: var(--ink);
+      }
+      .fSpec b {
+        color: var(--cocoa);
+      }
+      .fBio .crewEntry {
+        background:
+          var(--post) top/100% 4px no-repeat,
+          linear-gradient(135deg, #fff8dc, #ffdf96);
+        padding-top: 12px;
+      }
+      .fBio .crewEntry b {
+        display: flex;
+        margin-right: 0;
+        color: var(--red);
+      }
+      .crewEntry b small {
+        font-size: .81em;
+      }
+      .crewEntry span + b {
+        margin-top: 6px;
+        border-top: 1px dashed var(--line);
+        padding-top: 6px;
+      }
+      .fCert span {
+        /* The shared profile supplies pastel equipment colours inline. */
+        color: var(--cocoa) !important;
+        background: #ffebcf;
+        border: 1px solid #c1884459;
+      }
+      .fDialog.fExpanded {
+        width: fit-content;
+        min-width: min(315px, 92vw);
+      }
+      .fExpanded .fPaper {
+        width: min(calc((100vh - 186px) / 2), calc(100vw - 68px), 480px);
+      }
+
+      @media (max-width: 1050px) {
+        #pages .fGrid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        #rail { gap: 8px; }
+      }
+      @media (max-width: 990px) {
+        #select .fFilters {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 6px;
+        }
+        #select .fSearch { grid-column: 1 / 4; }
+        #select .fBtn { grid-area: 1 / 4; }
+        #rail {
+          padding: 8px;
+          margin-top: 11px;
+        }
+        article p {
+          max-width: 15em;
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 760px) {
+        #total {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        header {
+          grid-template-columns: 42% 38%;
+          min-height: 158px;
+          background-size: 6px 100%, auto, auto 116%, auto;
+        }
+      }
+      @media (max-width: 590px) and (orientation: portrait), (max-width: 499px) {
+        main { padding-inline: 9px; }
+        header {
+          grid-template-columns: 100%;
+          grid-template-rows: auto clamp(88px, 24vw, 128px);
+          background:
+            var(--post) left/5px 100% no-repeat,
+            linear-gradient(110deg, #fff4d6 12%, #fff2cded 43%, transparent 66%),
+            linear-gradient(transparent 56%, #fff1cc 81%),
+            var(--cover) right top/auto 81% no-repeat,
+            var(--paper);
+        }
+        article {
+          padding: 12px 0 0 18px;
+        }
+        h1 { font-size: clamp(23px, 6.8vw, 36px); }
+        article p { font-size: clamp(11px, 3vw, 13px); }
+        #lineup {
+          width: 69%;
+          margin-left: 6%;
+        }
+        #lineup button {
+          border-width: 2px;
+          border-radius: 9px;
+        }
+        #pages .fGrid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        section h2 { margin: 20px 0 10px; }
+        .fTile .fLegend { padding-inline: 6px; }
+      }
+      @media (max-width: 520px) {
+        #select select { grid-column: span 2; }
+      }
+      @media (max-width: 540px) and (orientation: portrait) {
+        .fDialog:not(.fExpanded) .fRecord {
+          background-image:
+            linear-gradient(transparent 12%, #fff1cc 99%),
+            url('data:image/webp;base64,__RAIL_IMAGE_9e9c97d90cbdf7447bc508fe68704c0c__');
+          background-size: 100% calc((100vw - 28px) * .56);
+          background-attachment: local;
+          background-repeat: no-repeat;
+        }
+      }
+      @media (max-width: 540px) and (orientation: landscape) {
+        .fDialog:not(.fExpanded) .fRecord {
+          grid-template-columns: 24% minmax(0, 1fr);
+        }
+        .fDialog:not(.fExpanded) .fPaper {
+          width: 100%;
+        }
+        .fPaper > i {
+          font-size: 9px;
+          padding: 3px;
+          inset: 7px auto auto 7px;
+        }
+      }
+      @media (min-width: 541px), (orientation: landscape) {
+        .fDialog:not(.fExpanded) .fPaper {
+          position: sticky;
+          top: 0;
+          align-self: start;
+          margin: auto;
+        }
+      }
+      @media (min-width: 541px) and (max-height: 720px), (max-width: 540px) and (orientation: landscape) {
+        .fDialog:not(.fExpanded) .fPaper {
+          margin-block: 0;
+          max-width: max(70px, calc((100vh - 191px) / 2));
+        }
+      }
+      @media (max-height: 500px) {
+        #rail { position: relative; }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .fDialog.fExpanded {
+          width: min(96%, 490px);
+        }
+        .fDialog.fExpanded[open] {
+          grid-template-columns: 48% 52%;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        .fExpanded .fDialogTop { grid-column: 1 / -1; }
+        .fExpanded .fRecord { text-align: center; }
+        .fExpanded .fPaper { width: min(calc((100vh - 132px) / 2), 100%); }
+        .fDialog.fExpanded .fRecord ~ .fActions {
+          align-content: center;
+          width: auto;
+          background: transparent;
+          border: 0;
+        }
+      }
+      #fModal .fDialogTop .fModel {
+        min-height:34px;
+        padding:5px 12px;
+        font-size:14px;
+        margin-left:auto;
+        margin-right:10px;
+        background:#ffedb7;
+        border-color:#fff4db;
+        border-radius:30px;
+        color:#75340e;
+      }
+      .atlasDisplay[open] {
+        grid-template-rows:auto minmax(0,1fr);
+        width:min(1024px,calc(100vw - 14px));
+        height:min(920px,calc(100vh - 16px));
+        height:min(920px,calc(100dvh - 16px));
+        --rr-cabin:url('data:image/webp;base64,__RAIL_IMAGE_06052705afa8cab54110351870792123__');
+      }
+      .atlasDisplay button {
+        border:0;
+        padding:0;
+        background:none;
+        cursor:pointer;
+      }
+      .atlasDisplay .cmActor {overflow:hidden;isolation:isolate}
+      .atlasDisplay .cmActor canvas,.atlasDisplay .cmActor .fArt {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+      }
+      .atlasDisplay .cmActor.painted .fArt,.atlasDisplay .cmActor:not(.painted) canvas {display:none}
+      .atlasDisplay .cmChat {position:absolute;z-index:3}
+    

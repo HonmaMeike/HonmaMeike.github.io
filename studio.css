@@ -485,7 +485,7 @@ html[lang=en] .feature-text { padding:0 }
 /* Keep chapter and subtitle selection available when a mobile player
    collapses its own controls. */
 :is(#film,#roundhouse,#coach,#tide,#revival,#boarding) .close { width:44px; height:44px }
-:is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
+:is(#trailer,#garage-tour,#light-tour,#infinity-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { display:block; height:auto; aspect-ratio:16/9; object-fit:contain }
 .film-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px }
 .film-tools select {
   font:600 14px var(--body); padding:0 10px; min-height:44px; min-width:0; max-width:100%;
@@ -502,12 +502,12 @@ html[lang=en] .feature-text { padding:0 }
 }
 @media (max-width:455px) {
   .film-tools .fallback { justify-content:center; width:100% }
-  :is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 176px) }
+  :is(#trailer,#garage-tour,#light-tour,#infinity-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 176px) }
 }
 @media (max-height:600px) and (min-aspect-ratio:6/5) {
   :is(#film,#roundhouse,#coach,#tide,#revival,#boarding) { padding-right:50px; width:min(96vw,151svh + 50px) }
   :is(#film,#roundhouse,#coach,#tide,#revival,#boarding) .close { right:0 }
-  :is(#trailer,#garage-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 78px) }
+  :is(#trailer,#garage-tour,#light-tour,#infinity-tour,#coach-tour,#tide-tour,#rail-tour,#boarding-tour) { max-height:calc(100svh - 78px) }
   .film-tools { margin-top:6px }
   .film-tools .fallback { width:auto }
   .film-tools select { font-size:13px; padding-inline:5px }
@@ -523,4 +523,33 @@ html[lang=en] .feature-text { padding:0 }
   #download .downloads a { padding:10px 12px; gap:10px }
   #download .downloads a > .icon:first-child { flex:none; width:24px; height:24px }
   #download .downloads small { font-size:12px }
+}
+
+/* The album and the live turntable keep their own URLs. */
+.last-figures {grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,34px)}
+.last-figures a {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;color:#f8eedc}
+.last-figures img {display:block;grid-column:1/-1;width:100%;height:auto;border-radius:11px;box-shadow:0 0 0 1px #ffebc41c;transition:box-shadow .2s}
+.last-figures a:is(:focus-visible,:hover) img {box-shadow:0 0 0 2px #ffd298}
+.last-figures strong {font-size:clamp(17px,1.35vw,20px)}
+.last-figures small {display:block;line-height:1.55;margin-top:3px;color:#c1c7c0;font-size:14px}
+.last-figures .icon {color:#ebc28f;width:24px;height:24px}
+.grade-tile {position:relative;isolation:isolate;grid-column:1/-1;aspect-ratio:16/9;overflow:hidden;border-radius:11px}
+.last-figures .grade-tile img {position:absolute;inset:0;height:100%;object-fit:cover}
+.grade-tile img+img {clip-path:inset(0 0 0 50%)}
+.grade-tile::after {content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:#ffefd8;box-shadow:0 0 6px #2a1309}
+.last-figures a:is(:focus-visible,:hover) .grade-tile {box-shadow:0 0 0 2px #ffd298}
+@media(max-width:1000px){.last-figures {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .last-figures .grade-tile {grid-column:1}
+  .last-figures {grid-template-columns:1fr;gap:18px}
+  .last-figures a {grid-template-columns:min(32%,142px) 1fr auto;gap:12px}
+  .last-figures img {grid-column:1}
+  .last-figures small {font-size:12px}
+  .last-figures .icon {width:18px;height:18px}
+}
+#light .render-note {margin:10px auto;font-size:13px;line-height:1.45;color:#e0d4c2;text-align:center}
+#light-tour {max-height:calc(100svh - 196px)}
+@media (orientation:landscape) and (max-height:530px) {
+  #light .render-note {margin:4px auto;font-size:11px}
+  #light-tour {max-height:calc(100svh - 112px)}
 }

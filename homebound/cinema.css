@@ -1,0 +1,145 @@
+/* Homebound, a standalone screening page. */
+@font-face { font-family:Rail; src:url(../media/rail-han.woff) format("woff"); font-display:swap; font-weight:100 900 }
+:root {
+  color-scheme:dark;
+  --paper:#fff4de;
+  --gold:#ffbf69;
+  --ash:#d5bcaa;
+  --muted:#bd9c8e;
+  --charcoal:#170f13;
+  --rule:#ffdcb630;
+  --serif:"Songti SC",STSong,"Noto Serif CJK SC",serif;
+  --interface:Inter,system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Rail,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+* { box-sizing:border-box }
+html { background:#100c10; min-width:280px; color:var(--paper); font:16px/1.5 var(--interface) }
+body { margin:0; min-height:100svh; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); background:radial-gradient(ellipse 84% 66% at 22% 42%,#66261670,transparent 78%),radial-gradient(ellipse at 96% 20%,#9e422824,transparent 52%),linear-gradient(131deg,#140f14 7%,#1d1118 39%,#130f14 70%,#100c10) }
+body::before { content:""; position:fixed; z-index:0; pointer-events:none; inset:0; background:repeating-linear-gradient(114deg,transparent 0,transparent calc(17vw - 2px),#ffa04f05 calc(17vw - 2px),#ffa04f05 17vw) }
+body > * { position:relative }
+a, button, select { color:inherit; font:inherit; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button, select { border:0; background:transparent; padding:0; cursor:pointer }
+a, button { display:inline-flex; align-items:center; justify-content:center; gap:.65em; transition:color .17s,background .17s }
+button:active, a:active { color:var(--gold) }
+[hidden] { display:none!important }
+:focus-visible { outline:3px solid #ffbc5b; outline-offset:4px }
+::selection { background:#ffbd60; color:#190e12 }
+h1, p { margin:0 }
+.wrap { width:min(92%,1740px); margin-inline:auto }
+.ic { width:1.38em; height:1.38em; stroke:currentColor; stroke-width:1.78; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
+.head, .head nav, .ticket, .tools, footer, .projection, .downloads, .cc { display:flex; align-items:center }
+.head { min-height:clamp(72px,10svh,114px); justify-content:space-between; gap:14px; border-bottom:1px solid var(--rule) }
+.head nav { gap:clamp(15px,3vw,34px) }
+.brand { font-weight:760; font-size:clamp(15px,1.32vw,24px); line-height:1; letter-spacing:-.025em }
+.brand b { font-weight:440 }
+#language { font:650 13px var(--interface); min-width:37px; min-height:44px }
+.play { height:42px; padding-inline:24px 17px; color:#271117; background:linear-gradient(124deg,#ffe0a2,#ffaf4d); font-size:15px; font-weight:760; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px) }
+.play .ic { width:19px; height:19px; stroke-width:2.1 }
+main { padding-top:clamp(16px,3.2svh,52px) }
+article { --gutter:clamp(36px,4.4vw,78px); display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(300px,26.9%); grid-template-areas:"tools story" "movie story" "rail story"; gap:14px var(--gutter); padding-block:0 max(24px,4.4svh) }
+.tools { grid-area:tools; justify-content:space-between; width:100%; gap:14px }
+.projection { color:var(--gold); font-size:14px; font-weight:660; gap:8px; letter-spacing:.05em }
+.cc { color:var(--ash); font-weight:600; font-size:14px; min-height:40px; line-height:1.35; gap:8px }
+.cc { gap:7px }
+.cc span { font:bold 12px/.97 var(--interface); border:1.5px solid; border-radius:3px; padding:2px 3px }
+.cc select { height:38px; font-size:13px; font-weight:550; min-width:71px }
+.cc option { color:var(--paper); background:#22151a }
+.theatre { grid-area:movie; width:100%; min-width:0; position:relative }
+.screen { position:relative; width:100%; aspect-ratio:16/9; background:#090709; box-shadow:0 20px 110px #0008 }
+.screen::before, .screen::after { content:""; pointer-events:none; position:absolute; height:1px; left:0; right:0; background:linear-gradient(to right,#ffbb6500,#ffd79370 20%,#ffd7933e 80%,#ffba6200); z-index:3 }
+.screen::before { top:0 }
+.screen::after { bottom:0 }
+video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block }
+video::cue { font:500 92% var(--interface); color:white; background-color:#140c14d4 }
+#project { position:absolute; inset:0; width:100%; height:100%; background:linear-gradient(180deg,#1d0b1200 69%,#15081046); color:#321317 }
+#project span { display:grid; place-items:center; position:relative; width:clamp(58px,5.45vw,101px); aspect-ratio:1; border-radius:50%; background:linear-gradient(157deg,#fff8c9,#ffae51); box-shadow:0 0 28px #4a1108b5,0 0 0 1px #ffdf9440; transition:transform .22s }
+#project span::before { position:absolute; content:""; inset:-6px; border:1px solid #fff5bdc4; border-radius:50%; box-shadow:0 0 36px #ff9b36a1 }
+#project span svg { width:54%; fill:#3f1719 }
+.length { position:absolute; pointer-events:none; right:12px; bottom:10px; font:600 12px/1 var(--interface); color:white; font-variant-numeric:tabular-nums; padding:6px 8px; background:#170716bc; border-radius:4px }
+#project[hidden] + .length { display:none }
+#problem { text-align:center; line-height:1.75; font-size:14px; padding-top:13px }
+#problem a { color:var(--gold); text-decoration:underline }
+.track { grid-area:rail; display:flex; justify-content:space-between; gap:0; position:relative; padding-top:1px; width:100% }
+.track::before, .track::after { position:absolute; top:10px; width:100%; content:""; background:#f6d4a54f; height:1px }
+.track::after { width:var(--head,0%); background:linear-gradient(to right,#ffc36b,#ff9e38) }
+.track button { position:relative; z-index:2; display:flex; align-items:center; justify-content:start; flex-wrap:wrap; min-height:56px; gap:2px 8px; padding:21px 0 4px; font-size:14px; color:var(--ash) }
+.track button::before { content:""; position:absolute; background:#3e2123; border:1px solid #bf8d64; width:7px; height:7px; transform:rotate(45deg); top:5px; left:2px }
+.track button:last-child::before { left:auto; right:2px }
+.track small { font:600 12px/1.4 var(--interface); font-variant-numeric:tabular-nums; letter-spacing:.025em }
+.track button[aria-current] { color:var(--gold) }
+.track button[aria-current]::before { background:#ffb548; box-shadow:0 0 13px #e95415df; border-color:#ffe7ac }
+.story { grid-area:story; padding-block:26px 12px; min-width:0 }
+.ticket { gap:10px; font-size:clamp(13px,.98vw,17px); line-height:1.5; letter-spacing:.135em; font-weight:650; color:var(--gold) }
+.ticket svg { width:36px; height:24px }
+h1 { font:800 clamp(45px,4.3vw,76px)/1.25 var(--serif),Rail,var(--interface); letter-spacing:.01em; color:#fff4d9; margin:17px 0 10px; text-shadow:0 4px 23px #f67d2726 }
+:lang(en) h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(39px,3.71vw,66px); letter-spacing:-.04em }
+.edition { font-size:13px; font-weight:680; color:var(--muted); letter-spacing:.165em }
+.words { color:var(--paper); font-size:clamp(17px,1.28vw,23px); font-weight:600; margin:clamp(24px,4svh,54px) 0 10px }
+html[lang=zh-CN] .words { text-indent:-.54em }
+.synopsis { color:var(--ash); font-size:clamp(15px,1.08vw,19px); text-wrap:pretty; line-height:1.95; max-width:26em }
+.downloads { margin-top:clamp(20px,4svh,52px); padding-top:17px; align-items:stretch; flex-direction:column; border-top:1px solid var(--rule) }
+.downloads a, .downloads button { min-height:44px; justify-content:start; gap:12px; font-size:clamp(14px,1.05vw,17px); font-weight:560 }
+.downloads b { font:650 .82em var(--interface); color:var(--muted); font-variant-numeric:tabular-nums; margin-left:auto; letter-spacing:.085em }
+.downloads svg { color:var(--gold); width:20px; height:20px }
+#feedback { color:var(--gold); font-size:14px }
+#manual { display:block; width:100%; color:var(--ash); padding:5px; font-size:16px }
+footer { padding:clamp(20px,4svh,40px) 0; gap:20px 42px; justify-content:space-between; color:var(--muted); border-top:1px solid var(--rule); font-size:13px; line-height:1.9 }
+footer p { max-width:55em }
+footer div { display:flex; gap:28px; flex:none; align-items:center }
+footer a { padding:8px 0; color:var(--ash) }
+@media (hover:hover) {
+  a:hover, button:hover, select:hover { color:var(--gold) }
+  #project:hover span { transform:scale(1.1) }
+  .play:hover { background:#ffde92; color:#2a1315 }
+}
+@media (max-width:1000px) {
+  article { width:100%; grid-template-columns:100%; grid-template-areas:"tools" "movie" "rail" "story"; justify-items:center; gap:12px }
+  .story { justify-self:stretch; width:100%; padding:18px 0 7px }
+  .synopsis { max-width:42em }
+  .words { margin-top:22px }
+  .downloads { margin-top:16px; padding-top:10px }
+  footer { flex-wrap:wrap; gap:14px }
+}
+@media (max-width:680px) {
+  .wrap { width:92% }
+  .head { min-height:61px }
+  .brand { font-size:15px; gap:8px }
+  .brand img { width:33px; height:auto }
+  .head nav { gap:10px }
+  .play { font-size:13px; padding:0 12px 0 16px; height:36px; gap:4px }
+  #language { min-width:26px; font-size:12px }
+  main { padding-top:5px }
+  article { gap:9px; padding-bottom:14px }
+  .track button { flex-direction:column; align-items:center; gap:2px; font-size:13px }
+  .track button::before { left:calc(50% - 4px) }
+  .track button:first-child { align-items:flex-start }
+  .track button:first-child::before { left:2px }
+  .track button:last-child { align-items:flex-end }
+  .track small { font-size:11px }
+  .story { padding:18px 1% 8px }
+  h1 { margin:9px 0 6px; font-size:clamp(40px,11.8vw,54px) }
+  .ticket { font-size:12px }
+  .ticket svg { width:30px }
+  .projection { gap:7px; font-size:13px }
+  .cc { font-size:12px }
+  .length { right:7px; bottom:6px }
+  .length, .track small { font-size:11px }
+  footer { font-size:12px }
+}
+@media (max-width:395px) { .brand b { display:none } }
+@media (max-width:326px) {
+  .head nav,.brand { gap:6px }
+  .head .brand { font-size:13px }
+  .projection { gap:5px; font-size:12px }
+  .cc { gap:5px }
+  .play .ic { display:none }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .head { min-height:45px }
+  .head .brand img { width:34px; height:auto }
+  .head .play { height:33px }
+  main { padding-top:0 }
+  article { row-gap:5px }
+  article > :where(.tools,.theatre,.track) { width:min(100%,calc((100svh - 97px)*1.77778)) }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none!important } }
