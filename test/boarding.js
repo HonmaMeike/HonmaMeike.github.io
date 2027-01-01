@@ -6,10 +6,13 @@
   const status = view.querySelector('#railStatus')
   if (manifest.crew) {
     view.querySelector('strong').textContent = '乘务图鉴'
+    view.style.setProperty('--rail-land', "url('/media/gallery/light-platform.jpg')")
+    view.style.setProperty('--rail-focus', 'center')
+    view.style.setProperty('--rail-photo', "url('/play/portraits/front/13.webp')")
     const who = location.hash.match(/^#(?:compare|figure)-([1-9]|[1-7][0-9]|80)$/)
     if (who) view.style.setProperty('--rail-photo', "url('/play/portraits/front/" + who[1].padStart(2, '0') + ".webp')")
   } else {
-    document.title = '末日列车 · 流光铁道'
+    document.title = '末日列车 · 鸣钟归航'
   }
   const retry = view.querySelector('#railRetry')
   const progress = view.querySelector('progress')

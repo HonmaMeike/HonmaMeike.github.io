@@ -4,7 +4,7 @@
 
 [访问官网](https://honmameike.github.io/)　·　[在线试玩](https://honmameike.github.io/play/)　·　[游戏与更新](https://github.com/HonmaMeike/Goyyui)　·　[玩家反馈](https://github.com/HonmaMeike/Goyyui/issues)　·　[隐私政策](https://honmameike.github.io/privacy/)　·　[Privacy](https://honmameike.github.io/privacy/en/)
 
-这里是 HonmaMeike Studio 的官方网站。《末日列车》是一款 3D 放置塔防游戏。1.9.0「流光铁道」为 80 位乘客制作了可旋转的手办。打开站台相机，切换四档画质，转动镜头看看水手帽、编发和衣服上的刺绣。
+这里是 HonmaMeike Studio 的官方网站。《末日列车》是一款 3D 放置塔防游戏。2.0.0「鸣钟归航」带玩家沿着退潮露出的海上铁路，去旧港接回六十人。从整备站进入旧港，给灯塔或岸炮送电，再在站台停车驻防。
 
 - [看宣传片《带他们回家》](https://honmameike.github.io/homebound/)　全片 53 秒。点下方的「汐月」「怪潮」「岔道」「环轨」可跳转播放。按「CC」切换中英文字幕，也可下载 1080p 原片和原创配乐。
 - [四档画质对照](https://honmameike.github.io/play/portraits/quality.html)中左右拖动，即可比较两档画质下的汐月、朝歌和列车。
@@ -13,14 +13,15 @@
 
 ## 试玩和下载
 
-- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次进入约需加载 73 MB 的资源。图鉴和游戏共用约 31 MB 的模型、字体和立绘，浏览器可复用已有缓存。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
+- [浏览器试玩](https://honmameike.github.io/play/)需要支持 WebGL 2 的浏览器。首次进入约需加载 77 MB 的资源。图鉴和游戏共用约 31 MB 的模型、字体和立绘，浏览器可复用已有缓存。进入游戏后可以离线继续，离线重开请使用下面的安装包或网页版。
 - 从车站或巡航右上角的齿轮进入「设置与存档 → 界面配色」。默认珍珠白配日落橙，另有樱花粉配紫晶和瓷白配炭黑，本机保存偏好。
-- [Android 正式版 1.9.0](https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/Last-Train-1.9.0-Android.apk) 需要 Android 8 及以上版本。1.8.0、1.7.0 和 1.6.1 正式版可直接更新。首次切换签名须先备份。[存档迁移指南](https://github.com/HonmaMeike/Goyyui/blob/main/docs/ANDROID.md) · [完整校验表](https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/Last-Train-1.9.0-SHA256SUMS.txt)
-- [安卓并装预览版 1.9.0](https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/Last-Train-1.9.0-preview.apk) 使用独立存档。旧正式版玩家可先在这里导入完整备份、重开并核对进度，再移除旧正式版并安装新包。预览版玩家可直接并装正式版。
-- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/Last-Train-1.9.0-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
+- [Android 正式版 2.0.0](https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/Last-Train-2.0.0-Android.apk) 需要 Android 8 及以上版本。1.9.0、1.8.0、1.7.0 和 1.6.1 正式版可直接更新。首次切换签名须先备份。[存档迁移指南](https://github.com/HonmaMeike/Goyyui/blob/main/docs/ANDROID.md) · [完整校验表](https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/Last-Train-2.0.0-SHA256SUMS.txt)
+- [安卓并装预览版 2.0.0](https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/Last-Train-2.0.0-preview.apk) 使用独立存档。旧正式版玩家可先在这里导入完整备份、重开并核对进度，再移除旧正式版并安装新包。预览版玩家可直接并装正式版。
+- [离线网页版](https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/Last-Train-2.0.0-Play.zip)解压后打开 `Rail.html`。进度只保存在本机，设备与浏览器之间不自动同步。
 - [巨兽拆解图鉴](https://honmameike.github.io/trials/giants/)可旋转六台巨兽、试拆十二处部件、试听吼声与招式。页面提供中英文切换，独立于游戏存档。可直接打开[终末审判者](https://honmameike.github.io/trials/giants/?lang=en#arbiter)的英文图鉴。
 - [主炮与一键升级实测](https://honmameike.github.io/trials/firepower/)可以切换八款车头、六种预算与两种驾驶方式。对照数据取自 1.2.0 的 192 场固定条件挑战。页面独立加载，不读写存档。
 - [对照 1.0.1 和 1.1.0 的机械与声音](https://honmameike.github.io/trials/compare/)　·　可同步旋转 59 个型号、分段听主炮。对照页单独加载，不写入进度。
+- [试算救援人数与 24 趟行车对照](https://honmameike.github.io/trials/harbor/)　·　[开局跳站，两版对照](https://honmameike.github.io/trials/harbor/#jump)　·　[第一炮等几秒](https://honmameike.github.io/trials/harbor/#salvo)　·　[旧港行车手册](https://github.com/HonmaMeike/Goyyui/blob/main/docs/BELL.md)　·　[潮汐灯站](https://honmameike.github.io/media/audio/rail-music-harbor.mp3)　·　[第十三次心跳](https://honmameike.github.io/media/audio/rail-music-leviathan.mp3)
 - [听 45 秒游戏音效](https://honmameike.github.io/media/audio/engine-room.mp3)　·　[七页战术与装备图鉴 PDF](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Field-Guide.pdf)　·　[Blender 工程与无损音效](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.0/Last-Train-1.3.0-Workshop.zip)。进入游戏后点「编组 → 检阅」可逐台试射。
 - [五境通车路线卡](https://honmameike.github.io/media/first-trips.pdf)含 5 页带书签的手机路线图，可离线查看四程开局、桥头站和各站支援。
 - [五境今昔](https://honmameike.github.io/play/gallery/towns.html)收录五境十幅站镇原画。拖动分界线或按方向键，看看脚手架拆掉后钟楼、工坊和铁路的变化。支持中英文，页面单独加载，约 4.7 MB。
@@ -35,7 +36,7 @@
 - [36 秒护送实录](https://honmameike.github.io/media/revival.mp4)　·　[中英字幕](https://honmameike.github.io/#games)　·　[五境全线图 A3 PDF](https://honmameike.github.io/media/railway.pdf)　·　[1.5.0 更新说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.5.0)
 - [五境回响铁路实录](https://honmameike.github.io/media/meridian.mp4)　·　[1.4.0 说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.4.0-preview.1)
 - [22 秒车库实录](https://honmameike.github.io/media/roundhouse.mp4)　·　从编组到一键升级，进入官网「游戏」区点「车库实录」可选中英字幕。
-- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[1.9.0 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.9.0)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
+- [实机预告，含中英字幕和章节](https://honmameike.github.io/media/trailer.mp4)　·　[2.0.0 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v2.0.0)　·　[1.3.3 发布说明](https://github.com/HonmaMeike/Goyyui/releases/tag/v1.3.3)　·　[校验文件](https://github.com/HonmaMeike/Goyyui/releases/download/v1.3.3/Last-Train-1.3.3-SHA256SUMS.txt)
 
 ## 站点维护
 
@@ -61,6 +62,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 可选的浏览器回归使用 Playwright 1.62.1 和支持 H.264、WebGL 2 的 Chromium。保持上面的本地服务器运行，在已装好 Playwright 的环境中执行 `node test/browser.mjs`。可通过 `CHROME_PATH` 指定浏览器可执行文件。脚本会检查两种语言的 47 个视口、键盘与触屏操作、横屏查看截图、音视频切换、断网重试和试玩启动。
 
+也可运行 `node test/harbor.mjs` 复查旧港救援手册。脚本覆盖十种布局、180 个应变条件、16 组连续出车记录，14 个独立选站场景的两版对照，以及 54 组开炮时机测试。主炮对照的 864 趟记录来自游戏仓库的 `node tests/line-control.mjs`，按关卡、车况、最早开火时刻和操作节奏汇总到 `trials/harbor/trials.js` 的 `salvo` 字段。页面只读取随站点发布的汇总数据，不访问游戏进度。
+
 ### 更新在线试玩
 
 1. 核对正式版 ZIP 与校验文件。解压后把 `Rail.html`、`Crew-80.html` 的 SHA-256 更新到 `test/play-digests.json`，核对加载页版本与离线包地址。
@@ -72,7 +75,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## 商店和广告资料
 
 - 开发者网站为 `https://honmameike.github.io/`。简体中文隐私政策为 `https://honmameike.github.io/privacy/`，英文为 `https://honmameike.github.io/privacy/en/`。
-- 官网及《末日列车》1.9.0 网页版、安卓正式版和并装预览版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
+- 官网及《末日列车》2.0.0 网页版、安卓正式版和并装预览版均不接入广告。网站由 GitHub Pages 托管，主页没有第三方跟踪代码。
 - 尚未声明任何授权广告卖方。启用真实 AdMob 前，在控制台复制该账号提供的完整授权行，保存为站点根目录的 `app-ads.txt`，发布后验证 `https://honmameike.github.io/app-ads.txt` 直接返回 HTTP 200 和纯文本原文。填写开发者网站并在 AdMob 中核对抓取结果。请勿用应用 ID、广告单元 ID 或测试编号替代发布商编号。
 - 正式投放前按实际 SDK、地区和受众复核同意流程、商店数据安全表单和两种语言的隐私政策。
 

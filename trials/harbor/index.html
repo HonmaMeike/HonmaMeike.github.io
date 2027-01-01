@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fff8e7" />
+    <title>再等二十人吗？ · 旧港救援手册 · 末日列车 2.0.0</title>
+    <meta
+      name="description"
+      content="按车队秒伤、耐久和海况预估旧港救援人数。看同一条铁路上，原装车、战败整备和最佳配装的 24 趟行车记录。"
+    />
+    <link rel="canonical" href="https://honmameike.github.io/trials/harbor/" />
+    <meta property="og:title" content="再等二十人吗？ · 鸣钟归航" />
+    <meta property="og:image" content="https://honmameike.github.io/media/scene/bell-return.webp" />
+    <link rel="stylesheet" href="timetable.css" />
+    <script defer src="trials.js"></script>
+    <script defer src="timetable.js"></script>
+  </head>
+  <body>
+    <nav class="width" aria-label="手册导航">
+      <a class="brand" href="../../#last-train-feature">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <path
+              d="M12 19a12 12 0 0 1 24 0c0 7 1 11 5 15H7c4-4 5-8 5-15ZM21 41h6M24 4v2M5 13l-2 6m40-6 2 6"
+            />
+            <path d="M18 19a6 6 0 0 1 5-6" />
+          </g>
+        </svg>
+        <span>末日列车</span><small>2.0.0</small>
+      </a>
+      <a class="play" href="../../play/">回到整备站 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <main>
+      <header class="hero">
+        <img
+          src="../../media/scene/bell-return.webp"
+          alt="汐月摇响铜铃，列车穿过旧港的海浪，巨大的钟塔在身后升起"
+          width="1672"
+          height="941"
+        />
+        <div class="width">
+          <small>06:04　／　旧港　·　最后的站台</small>
+          <h1>再等二十人吗？</h1>
+          <p>拉响汽笛，最后一批人就能听见你。<br />海里的东西也会听见。</p>
+        </div>
+      </header>
+      <div class="width">
+        <div class="track" aria-label="本页内容">
+          <a href="#plan">撤离时机</a><a href="#alarm">鸣笛代价</a><a href="#rail">开局整备</a
+          ><a href="#salvo">主炮时机</a><a href="#endless">无尽追击</a>
+        </div>
+        <noscript
+          >开启 JavaScript 可查看计算结果和逐趟记录。初次出海可以选择初潮和「稳妥」，先护送 20
+          人回家。</noscript
+        >
+        <section id="plan">
+          <div class="heading">
+            <span>01</span>
+            <div>
+              <h2>这趟车能接多少人？</h2>
+              <p>按站台上的车况估算。只在本页试算，不会读取或改动你的存档。</p>
+            </div>
+          </div>
+          <div class="planner">
+            <form id="inputs" autocomplete="off">
+              <div class="pair">
+                <label
+                  >海况<select id="sea">
+                    <option value="0">I　初潮</option>
+                    <option value="1">II　暗涌</option>
+                    <option value="2">III　风暴</option>
+                    <option value="3">IV　怒海</option>
+                    <option value="4">V　灭世</option>
+                  </select></label
+                >
+                <label
+                  >全车秒伤<input
+                    type="number"
+                    id="power"
+                    min="0"
+                    max="999999999"
+                    value="105"
+                    inputmode="numeric"
+                    step="1"
+                    required
+                /></label>
+              </div>
+              <div id="presets" aria-label="试用不同的车队秒伤">
+                <button type="button" value="105">原装 105</button>
+                <button type="button" value="150">升级 150</button>
+                <button type="button" value="227">强化 227</button>
+              </div>
+              <label class="hull"
+                >车体耐久 <output id="percent" for="hp">100%</output>
+                <input type="range" id="hp" min="1" max="100" value="100" />
+              </label>
+              <fieldset>
+                <legend>自动指挥方案</legend>
+                <div class="options">
+                  <label><input type="radio" name="policy" value="early" /><span>稳妥</span></label>
+                  <label><input type="radio" name="policy" value="watch" checked /><span>应变</span></label>
+                  <label><input type="radio" name="policy" value="all" /><span>全员</span></label>
+                </div>
+              </fieldset>
+              <label class="first"><input type="checkbox" id="bonus" checked /> 本档首次归航</label>
+            </form>
+            <article class="ticket" aria-label="预计救援结果" aria-live="polite" aria-atomic="true">
+              <div class="stub"><span id="ticket-name">初潮　/　应变</span><span>OLD HARBOR</span></div>
+              <div class="estimate">
+                <div><span>预计接回</span> <b id="people">20</b> 人</div>
+                <div id="crowd" aria-hidden="true"></div>
+                <p id="explain"></p>
+              </div>
+              <div class="prize">
+                <small>成功归航后可领</small>
+                <dl>
+                  <div>
+                    <dt>铆币</dt>
+                    <dd id="coins">304</dd>
+                  </div>
+                  <div>
+                    <dt>星晶</dt>
+                    <dd id="stars">30</dd>
+                  </div>
+                  <div>
+                    <dt>合金</dt>
+                    <dd id="alloy">2</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="signal">
+            <strong id="warning"></strong
+            ><span
+              >站台上耐久会变，列车长会重新判断。想亲自接管，按 A 关掉自动，接够 20 人后可以按 R 撤离。40
+              人时按 V 鸣笛，等最后一批。</span
+            >
+          </div>
+        </section>
+        <section id="alarm">
+          <div class="heading">
+            <span>02</span>
+            <div>
+              <h2>鸣笛后还能平安回来吗？</h2>
+              <p>16 种初潮战况，每种车况都试两趟。一趟听列车长应变，一趟坚持等到 60 人。</p>
+            </div>
+          </div>
+          <div class="compare">
+            <figure>
+              <img
+                src="../../media/gallery/bell-last-call.jpg"
+                alt="站台上已有 40 人登车，等待撤离或鸣笛指令"
+                width="1152"
+                height="648"
+                loading="lazy"
+              />
+              <figcaption>第三程 · 最后的站台</figcaption>
+            </figure>
+            <div class="risks">
+              <div class="selector">
+                <label for="steps">每秒模拟步数</label>
+                <select id="steps">
+                  <option>30</option>
+                  <option selected>45</option>
+                  <option>60</option>
+                </select>
+              </div>
+              <div id="rescues" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="small">
+            条形表示 16 趟中成功满载归航的次数。两条供电路线各试 8
+            趟。附注列出同一车队改选「应变」的结果。模拟步长用于复测战斗，和屏幕帧率不同。
+          </p>
+        </section>
+        <section id="rail">
+          <div class="heading">
+            <span>03</span>
+            <div>
+              <h2>卡在第八站，先换什么？</h2>
+              <p>同样跑 24 趟，看看车库里那十张装备券能把列车送到哪里。每条线都用同一个开局，不花星晶。</p>
+            </div>
+          </div>
+          <div class="casebar">
+            <label for="sample">路网样本</label>
+            <button type="button" class="arrow" id="prev" aria-label="上一个路网">←</button>
+            <select id="sample"></select>
+            <button type="button" class="arrow" id="next" aria-label="下一个路网">→</button>
+            <span>纵轴为已通过的最远站次</span>
+          </div>
+          <div class="chart">
+            <svg id="history" viewBox="0 0 820 288" aria-hidden="true"></svg>
+            <div class="range-label">
+              <label for="trip">查看第 <output id="number" for="trip">24</output> 趟</label>
+              <input type="range" id="trip" min="1" max="24" value="24" aria-label="出车次数" />
+            </div>
+          </div>
+          <div id="table" aria-live="polite"></div>
+          <p class="small">
+            开局配装使用赠送的装备券。车厢、炮塔各五抽，点「一键最佳配装」和「一键升级」，再确认一次配装。后续保留默认战败整备。三队都选择推荐线路，避开可选并轨战。最远站次记已通关的最高纪录，战败不抹去最高纪录。
+          </p>
+          <article id="jump" aria-labelledby="jumpTitle">
+            <div class="jumpHead">
+              <h3 id="jumpTitle">开局跳关，能打赢吗？</h3>
+              <div class="calls">
+                <button type="button" class="arrow" id="jumpPrev" aria-label="上个测试关卡">←</button>
+                <select id="jumpStage" aria-label="选择测试关卡">
+                  <optgroup label="普通线路">
+                    <option value="1">第 1 站</option>
+                    <option value="3">第 3 站</option>
+                    <option value="5" selected>第 5 站</option>
+                    <option value="8">第 8 站</option>
+                    <option value="10">第 10 站</option>
+                    <option value="15">第 15 站</option>
+                    <option value="25">第 25 站</option>
+                    <option value="35">第 35 站</option>
+                    <option value="50">第 50 站</option>
+                  </optgroup>
+                  <optgroup label="狂潮 · 第 1 站">
+                    <option value="t1">狂潮 I</option>
+                    <option value="t2">狂潮 II</option>
+                    <option value="t3">狂潮 III</option>
+                    <option value="t4">狂潮 IV</option>
+                    <option value="t5">狂潮 V</option>
+                  </optgroup>
+                </select>
+                <button type="button" class="arrow" id="jumpNext" aria-label="下个测试关卡">→</button>
+              </div>
+            </div>
+            <p class="small">同一批新车分别在两版里直接发车。每盏灯代表一个开局，亮灯表示成功到站。</p>
+            <div
+              id="jumpBoard"
+              role="table"
+              aria-label="首趟到站次数"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <p id="jumpTip"></p>
+            <p class="small">
+              上表开启值守，每趟从原始进度开始。狂潮固定第 1
+              站、不鸣笛。手动集火和正常沿线成长会改变结果。
+            </p>
+          </article>
+          <article id="salvo" aria-labelledby="salvoTitle">
+            <div class="jumpHead">
+              <h3 id="salvoTitle">第一炮，等几秒？</h3>
+              <div class="salvoFilters">
+                <select id="salvoStage" aria-label="主炮测试站次">
+                  <option value="5">第 5 站</option>
+                  <option value="8">第 8 站</option>
+                  <option value="10">第 10 站</option>
+                </select>
+                <select id="salvoTrain" aria-label="主炮测试编组">
+                  <option value="0">原装车</option>
+                  <option value="1">一键升级</option>
+                </select>
+              </div>
+            </div>
+            <p>点选最早允许开炮的时间，看同一批新车里有几趟能到站。每组 16 趟。</p>
+            <label class="salvoClock"><input id="salvoClock" type="checkbox" checked />模拟反应快慢，每 1 到 1.2 秒操作一次</label>
+            <div id="salvoChart" role="group" aria-label="最早开炮时机和到站次数">
+              <button type="button" value="auto">自动</button>
+              <button type="button" value="1">1 秒</button>
+              <button type="button" value="3">3 秒</button>
+              <button type="button" value="5" aria-pressed="true">5 秒</button>
+              <button type="button" value="6">6 秒</button>
+            </div>
+            <div id="salvoDetail" aria-live="polite" aria-atomic="true">
+              <strong id="salvoCount"></strong>
+              <p id="salvoNote"></p>
+            </div>
+            <p class="small">
+              2.0.0 的战斗模拟，智能值守关闭。自动组由列车长指挥，手动组按同一套规则集火、开炮、觉醒和抢修。去掉勾选后每秒操作一次。抢修或等怪物靠近可能推迟第一炮。这些记录只用于比较战术。
+            </p>
+          </article>
+        </section>
+        <section id="endless">
+          <div class="heading">
+            <span>04</span>
+            <div>
+              <h2>无尽首领追击时，何时开炮？</h2>
+              <p>看见蓄力条上的金光，点「主炮」或按 Q。慢一点按，能给炮手多争取 3.35 秒。</p>
+            </div>
+          </div>
+          <div class="tactics">
+            <div class="window">
+              <h3>与首领交手 32 秒后</h3>
+              <div class="timing">
+                <span>直接打断</span><b>1.85 秒</b>
+                <div></div>
+              </div>
+              <div class="timing gold">
+                <span>最后 0.85 秒打断</span><b>5.2 秒</b>
+                <div></div>
+              </div>
+              <p>横条表示打断后到下一次预警的间隔。耐久见底时，先打断保命。</p>
+            </div>
+            <div>
+              <h3>一趟车能跑多远</h3>
+              <p>
+                同一套自动选卡，不鸣笛。原装车在第 10 波倒下，满编车在第 17
+                波破万。换路、变阵和手动操作会改变结果。
+              </p>
+              <dl id="endstat"></dl>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <p>《末日列车》2.0.0「鸣钟归航」　·　HonmaMeike Studio</p>
+          <p>
+            实测数据只代表指定车队与出击指令。<a
+              href="https://github.com/HonmaMeike/Goyyui/blob/main/docs/BALANCE.md"
+              >查看复测方法</a
+            >　<a href="https://github.com/HonmaMeike/Goyyui/releases/tag/v2.0.0">下载 2.0.0</a>
+          </p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

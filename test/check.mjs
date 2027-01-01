@@ -29,7 +29,7 @@ function checkLink(value, page) {
   }
   links.add(path);
 }
-for (const path of ['index.html','privacy/index.html','privacy/en/index.html','404.html','homebound/index.html']) {
+for (const path of ['index.html','privacy/index.html','privacy/en/index.html','404.html','homebound/index.html','trials/harbor/index.html']) {
   const html = read(path);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length, 'Duplicated IDs in ' + path);
@@ -53,12 +53,12 @@ for (const file of ['studio.css','info.css']) {
   for (const [, value] of read(file).matchAll(/url\("([^"]+)"\)/g)) checkLink(value,file);
 }
 const index = read('index.html');
-const release = 'https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/';
-for (const asset of ['Last-Train-1.9.0-Android.apk','Last-Train-1.9.0-preview.apk','Last-Train-1.9.0-Play.zip','Last-Train-1.9.0-SHA256SUMS.txt']) {
-  assert.ok(index.includes('href="' + release + asset + '"'), 'Missing 1.9.0 release asset ' + asset);
+const release = 'https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/';
+for (const asset of ['Last-Train-2.0.0-Android.apk','Last-Train-2.0.0-preview.apk','Last-Train-2.0.0-Play.zip','Last-Train-2.0.0-SHA256SUMS.txt']) {
+  assert.ok(index.includes('href="' + release + asset + '"'), 'Missing 2.0.0 release asset ' + asset);
 }
-assert.ok(!index.includes('Last-Train-1.9.0.apk'));
-for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('1.9.0'));
+assert.ok(!index.includes('Last-Train-2.0.0.apk'));
+for (const lang of ['','en/']) assert.ok(read('privacy/' + lang + 'index.html').includes('2.0.0'));
 for(const file of ['Field-Guide.pdf','Workshop.zip']){
   assert.ok(index.includes('/v1.3.0/Last-Train-1.3.0-'+file));
 }
@@ -81,6 +81,7 @@ assert.doesNotMatch(read('play/gallery/towns.html'), /\b(?:localStorage|sessionS
 assert.equal(digest('play/gallery/index.html'),'ebed11a41f1ad43c6c1d0f84035a29a8d1f0f066a45addb5ac6d67077f876952');
 import { verifyPlay } from './prepare-play.mjs';
 verifyPlay();
+assert.ok(index.includes('href="trials/harbor/"'));
 assert.ok(index.includes('href="trials/endless/"'));
 assert.ok(index.includes('href="play/crew/#compare-13"'));
 assert.ok(index.includes('href="play/portraits/"'));
@@ -136,11 +137,14 @@ check('media/share.jpg');
 check('robots.txt');
 
 
-assert.equal(digest('play/index.html'),'f1a18e16d7331116d8cebbdd3c238fdb18c55cde3c61cc54d4cd4444433443a8');
-assert.equal(digest('play/crew/index.html'),'ffd8ce21af769e727b28ceba8dca1caf7a9b9207f73da65a7b779b39bae9b86b');
+assert.equal(digest('play/index.html'),'0e706d7e8deaec6d15485e0f9aaf6f10748afe2ba8140d203d635bdabbecbab9');
+assert.equal(digest('play/crew/index.html'),'0f02e485771ed0ae5b6d7d95e1fd856cc229d98f86739de0e3f557129f421fb5');
 assert.equal(digest('play/portraits/index.html'),'9485bfee79076ca08a76ed31df2bb19721f2ee702ccac21afc9ca5993a9b1a96');
 assert.equal(digest('play/portraits/quality.html'),'fa070f9751751e5aab804c78a3f0741e74915c465e93a4ec5f7aa98f619b07fd');
 
+assert.equal(digest('media/audio/rail-music-harbor.mp3'),'a894edc47ca401c3058b4e72b807e74587f82f5f438a4ad3f56cf539b338b78c');
+assert.equal(digest('media/audio/rail-music-leviathan.mp3'),'56382d43ec8cb0a89786af5eaea62a47a6e51ee27f79ffac9a7b5252bfdc2b16');
+assert.equal(digest('media/scene/bell-return.webp'),'d60dec34f10aa4eaa77c5d3bbc0ffaa4c6aeb3c08f19ac05bc63ce4e7edbc76f');
 // The inline player and film page play the same 53-second trailer.
 assert.equal((index.match(/data-film="homebound"/g) || []).length, 1);
 assert.ok(index.includes('href="homebound/"'));

@@ -5,7 +5,7 @@
     html[data-boarding],html[data-boarding] body{margin:0!important;background:#422332!important}
     html[data-boarding] body>:not(#railBoarding){display:none!important}
     #railBoarding,#railBoarding *{box-sizing:border-box;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif,RailLobby;letter-spacing:normal;text-shadow:none}
-    #railBoarding{position:fixed;display:grid;inset:0;z-index:2147483647;color:#fff8e6;background:#422332 url('/media/gallery/light-platform.jpg') center 40%/cover no-repeat;isolation:isolate;align-content:end;overflow:auto;overscroll-behavior:contain;padding:clamp(20px,7vw,110px) max(6vw,env(safe-area-inset-right)) max(7vh,env(safe-area-inset-bottom),26px) max(6vw,env(safe-area-inset-left));text-align:left;line-height:1.42}
+    #railBoarding{position:fixed;display:grid;inset:0;z-index:2147483647;color:#fff8e6;background:#422332 var(--rail-land,url('/media/scene/bell-return.webp')) center 40%/cover no-repeat;isolation:isolate;align-content:end;overflow:auto;overscroll-behavior:contain;padding:clamp(20px,7vw,110px) max(6vw,env(safe-area-inset-right)) max(7vh,env(safe-area-inset-bottom),26px) max(6vw,env(safe-area-inset-left));text-align:left;line-height:1.42}
     #railBoarding::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#271225 0%,#2f152aba 21%,#3d142508 72%),linear-gradient(55deg,#2e1427a6,transparent 55%);z-index:-1}
     #railBoarding .railTicket{width:min(472px,100%);min-width:0}
     #railBoarding small{display:flex;color:#ffda95;align-items:center;gap:10px;font:700 11px/1.5 system-ui;letter-spacing:.22em}
@@ -23,7 +23,7 @@
     #railBoarding a{color:#fff1d7;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:40px}
     #railBoarding :focus-visible{outline:3px solid #fff;outline-offset:3px}
     @media(max-aspect-ratio:4/5){
-      #railBoarding{background:#2f1929 var(--rail-photo,url('/play/portraits/front/13.webp')) center top/auto 84% no-repeat}
+      #railBoarding{background:#2f1929 var(--rail-photo,url('/media/scene/bell-return.webp')) var(--rail-focus,91%) top/auto 84% no-repeat}
       #railBoarding::before{background:linear-gradient(0deg,#261123 0%,#33182d 17%,#311728ce 24%,transparent 52%)}
     }
     @media(max-height:440px){
@@ -35,13 +35,13 @@
     }
   </style>
   <div class="railTicket">
-    <small>LAST TRAIN　/　1.9.0</small>
-    <strong>流光铁道</strong>
+    <small>LAST TRAIN　/　2.0.0</small>
+    <strong>鸣钟归航</strong>
     <div class="railPass"><span id="railStatus" role="status">正在准备站台…</span><output aria-live="off">0%</output></div>
     <progress value="0" max="100" aria-label="已校验的游戏资源"></progress>
     <div class="railLinks">
       <button id="railRetry" type="button" hidden>重试</button>
-      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v1.9.0/Last-Train-1.9.0-Play.zip" target="_blank" rel="noopener">下载离线版</a>
+      <a href="https://github.com/HonmaMeike/Goyyui/releases/download/v2.0.0/Last-Train-2.0.0-Play.zip" target="_blank" rel="noopener">下载离线版</a>
       <a href="/">返回工作室</a>
     </div>
     <noscript>请开启 JavaScript，再打开此页面。</noscript>

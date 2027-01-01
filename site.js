@@ -125,6 +125,16 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Both views of the screenshots share a single current image.
 const gallery = [
+  ['bell-toll.jpg', '打断噬钟者的钟声', 'Silence the bell'],
+  ['bell-orders.jpg', '旧港的求救信号', 'Distress call from the old harbor'],
+  ['bell-engine5.jpg', '蜂后号化身空中母舰', 'Queen Bee takes flight'],
+  ['bell-electricity.jpg', '灯塔还是岸炮', 'Lighthouse or shore battery'],
+  ['bell-quay.jpg', '在旧港停车布防', 'Hold the platform'],
+  ['bell-last-call.jpg', '再等二十人', 'Twenty more aboard'],
+  ['bell-convoy.jpg', '岸炮掩护撤离', 'Fire support from shore'],
+  ['bell-echo.jpg', '三枚钟面，只有一颗真心', 'Three faces, one heart'],
+  ['bell-storm.jpg', '躲开最后的巨浪', 'Outrun the wave'],
+  ['bell-home.jpg', '六十人平安抵达', 'All sixty made it home'],
   ['light-platform.jpg', '夕阳下的站台', 'Last light at the station'],
   ['light-xiyue.jpg', '汐月的水手帽', 'Xiyue’s sailor cap'],
   ['light-qiaohe.jpg', '乔禾的小搭档', 'Qiaohe’s little helper'],
@@ -343,6 +353,19 @@ function showCue() {
 // controls seek to each cannon even on those hosts. Fetch only on request.
 const directReel = reel.src;
 let reelData, playRequest = 0;
+const scores = all('.bell-music audio');
+for (const player of [reel, ...scores]) {
+  player.addEventListener('play', () => {
+    if (player.paused) return;
+    if (document.hidden || !listening.open) { player.pause(); return; }
+    if (player !== reel) {
+      // A delayed sound-effects fetch must not restart over the selected music.
+      playRequest++;
+      reel.removeAttribute('aria-busy');
+    }
+    for (const other of [reel, ...scores]) if (player !== other) other.pause();
+  });
+}
 async function loadReel() {
   if (!/^https?:$/.test(location.protocol)) return directReel;
   try {
@@ -392,12 +415,16 @@ sound.addEventListener('click', () => {
   updateMusic();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { trailer.pause(); garageTour.pause(); lightTour.pause(); infinityTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); }
+  if (document.hidden) { trailer.pause(); garageTour.pause(); lightTour.pause(); infinityTour.pause(); coachTour.pause(); tideTour.pause(); railTour.pause(); boardingTour.pause(); reel.pause(); scores.forEach(a => a.pause()); }
   updateMusic();
 });
 for (const [dialog,media] of [[film,trailer],[roundhouse,garageTour],[light,lightTour],[infinity,infinityTour],[coach,coachTour],[tide,tideTour],[revival,railTour],[boarding,boardingTour],[listening,reel]]) {
   dialog.addEventListener('close', () => {
     if (media === reel) {
+      for (const score of scores) {
+        score.pause();
+        if (score.readyState) score.currentTime = 0;
+      }
       playRequest++;
       reel.removeAttribute('aria-busy');
     }

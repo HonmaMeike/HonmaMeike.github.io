@@ -27,7 +27,7 @@ async function visit(mobile) {
   assert.ok(!fileRequests.some(url => /(\.mp3|\.mp4|\/play\/|\/trials\/(?:compare|firepower|giants)\/)$/.test(url)), 'Unexpected media preload');
   assert.equal(new URL(await p.locator('.chosen').evaluate(el => el.currentSrc)).pathname,
     mobile ? '/media/preview/portrait.webp' : '/media/scene/spark.webp');
-  assert.equal(await p.locator('#shot-picker option').count(),74);
+  assert.equal(await p.locator('#shot-picker option').count(),84);
   return p;
 }
 
@@ -48,9 +48,9 @@ async function desktop() {
   assert.equal(await p.locator('a[href="media/railway.pdf"]').count(),1);
   assert.equal(await p.locator('#download[open] .downloads a').count(), 4);
   assert.match(await p.locator('#download .panel').innerText(), /完整备份|full backup/);
-  assert.match(await p.locator('#download .downloads a').first().getAttribute('href'), /1\.9\.0-Android\.apk$/);
+  assert.match(await p.locator('#download .downloads a').first().getAttribute('href'), /2\.0\.0-Android\.apk$/);
   assert.ok(await p.locator('#download a[href$="/docs/ANDROID.md"]').isVisible());
-  for (const name of ['Last-Train-1.9.0-Android.apk','Last-Train-1.9.0-Play.zip','Last-Train-1.9.0-preview.apk']) {
+  for (const name of ['Last-Train-2.0.0-Android.apk','Last-Train-2.0.0-Play.zip','Last-Train-2.0.0-preview.apk']) {
     assert.equal(await p.locator('#download[open] a[href$="' + name + '"]').count(), 1);
   }
   await p.keyboard.press('Escape');
@@ -250,7 +250,14 @@ async function desktop() {
   await p.waitForSelector('[data-cue="11"][aria-current="true"]');
   assert.ok(await p.locator('#reel').evaluate(a => a.currentTime >= 11 && !a.paused));
   assert.equal(await p.locator('#listen a[href="trials/compare/"]').count(),1);
+  for (const [id, duration] of [['bell-harbor',66.21],['bell-leviathan',49.23]]) {
+    await p.locator('#'+id).evaluate(a => a.play());
+    await p.waitForFunction(id => document.getElementById(id).currentTime > .2, id);
+    assert.ok(await p.locator('#'+id).evaluate((a,s) => Math.abs(a.duration-s)<.12, duration));
+    assert.deepEqual(await p.locator('#listen audio').evaluateAll(rows => rows.filter(a => !a.paused).map(a => a.id)), [id]);
+  }
   await p.click('#listen .close');
+  await p.waitForFunction(() => [...document.querySelectorAll('#listen audio')].every(a => a.paused && a.currentTime < .1));
   await p.waitForFunction(() => document.querySelector('#reel').paused && !document.querySelector('#theme').paused);
   await p.click('#sound');
   await p.click('#language');
@@ -259,8 +266,8 @@ async function desktop() {
   assert.equal(await p.locator('html').getAttribute('lang'),'en');
   await p.click('#nav [href="#games"]');
   await p.click('.shot');
-  assert.equal(await p.locator('#viewer .caption').textContent(),'Last light at the station');
-  for (const title of ['Xiyue’s sailor cap', 'Qiaohe’s little helper', 'Luolan’s saxophone', 'The conductor’s coat', 'Xingyu’s planet', 'The golden phoenix', 'One last photo', 'Choose a line', 'Into the ice', 'Pair two tactics', 'Starfall', 'Furnace Tyrant', 'Interrupt the Leviathan', 'Abandoned arsenal', 'Storm Sovereign', 'God of Decay', 'Void Whale', '10,000 in the horde', 'The final phase', 'Cash out after wave 30', 'Damage by car', 'Interrupt Eclipse', 'Pick a tactic', 'A horn in the snow', 'Eclipse arrives', 'Beyond 10,000', 'Bring the loot home', 'First departure', 'Choose a lesson', 'Engine upgrade', 'Fire the main gun', 'Choose a stage', 'First clear', 'The Railbreaker', 'Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
+  assert.equal(await p.locator('#viewer .caption').textContent(),'Silence the bell');
+  for (const title of ['Distress call from the old harbor', 'Queen Bee takes flight', 'Lighthouse or shore battery', 'Hold the platform', 'Twenty more aboard', 'Fire support from shore', 'Three faces, one heart', 'Outrun the wave', 'All sixty made it home', 'Last light at the station', 'Xiyue’s sailor cap', 'Qiaohe’s little helper', 'Luolan’s saxophone', 'The conductor’s coat', 'Xingyu’s planet', 'The golden phoenix', 'One last photo', 'Choose a line', 'Into the ice', 'Pair two tactics', 'Starfall', 'Furnace Tyrant', 'Interrupt the Leviathan', 'Abandoned arsenal', 'Storm Sovereign', 'God of Decay', 'Void Whale', '10,000 in the horde', 'The final phase', 'Cash out after wave 30', 'Damage by car', 'Interrupt Eclipse', 'Pick a tactic', 'A horn in the snow', 'Eclipse arrives', 'Beyond 10,000', 'Bring the loot home', 'First departure', 'Choose a lesson', 'Engine upgrade', 'Fire the main gun', 'Choose a stage', 'First clear', 'The Railbreaker', 'Evacuation order', 'Field guide', 'The horde', 'Flank attack', 'Missile barrage', 'Reactor overload', 'Raid cleared', 'Dawn Bell Viaduct', 'Track puzzle', 'Express route', 'Spark departs', 'Freight shield', 'Aurora Crossing', 'Canopy Trestle', 'Fifteen stamps', 'Five lands', 'Railway map', 'Frostcrest Ridge', 'Xuening’s notes', 'Central Station', 'On the snow line', 'Parallel pursuit', 'Peak League', 'Ring boss', 'Battle results', 'Radio desk', 'Clock tower arrival', 'Ember tickets', 'Sunburst ticket', 'Crew assignments', 'Train formation', 'Roundhouse', 'Vehicle index', 'Upgrade preview', 'Crew quarters', 'Sunset controls', 'Orchid recruitment', 'Charcoal cruise', 'Giant inspection']) {
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#viewer .caption').textContent(),title);
     await p.locator('#viewer .game-shot').evaluate(el => el.decode());
@@ -325,10 +332,10 @@ async function gestures() {
   await p.waitForFunction(() => document.querySelector('#infinity-tour').paused);
   await p.setViewportSize({width:390,height:844});
   assert.equal(await p.locator('#shot-picker').inputValue(),'0');
-  await p.selectOption('#shot-picker','19');
+  await p.selectOption('#shot-picker','29');
   await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '永夜君王的终夜');
   await p.selectOption('#shot-picker','0');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '夕阳下的站台');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '打断噬钟者的钟声');
   await p.tap('[data-dialog=coach]');
   await p.waitForFunction(() => document.querySelector('#coach-tour').currentTime > .15);
   await p.setViewportSize({width:568,height:320});
@@ -389,7 +396,7 @@ async function gestures() {
   await p.setViewportSize({width:390,height:844});
   await p.locator('.gallery').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
   await swipe('.shot');
-  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '汐月的水手帽');
+  await p.waitForFunction(() => document.querySelector('.gallery .caption').textContent === '旧港的求救信号');
   assert.equal(await p.locator('dialog[open]').count(),0);
   await p.waitForTimeout(650); // end the swipe gesture before the next tap
   await p.tap('.shot');
@@ -397,7 +404,7 @@ async function gestures() {
   await p.setViewportSize({width:844,height:390});
   await p.locator('#viewer img').evaluate(img => img.decode());
   await swipe('#viewer img');
-  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '乔禾的小搭档');
+  await p.waitForFunction(() => document.querySelector('#viewer .caption').textContent === '蜂后号化身空中母舰');
   await p.tap('#viewer .close');
   await p.setViewportSize({width:390,height:844});
   const [game] = await Promise.all([p.context().waitForEvent('page'), p.tap('.feature [data-play]')]);
@@ -625,7 +632,7 @@ async function compare() {
 }
 
 async function feedCheck() {
-  const versions = ['1.8.0', '1.9.0', '1.9.1'];
+  const versions = ['1.8.0', '1.9.0', '2.0.0', '2.0.1'];
   for (const version of versions) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const p = await ctx.newPage();
@@ -648,13 +655,13 @@ async function feedCheck() {
         await p.waitForFunction(() => document.documentElement.lang === 'en');
       }
       const links = p.locator('#download .downloads a');
-      if (version === '1.9.1') {
-        assert.equal(await links.first().getAttribute('href'), 'https://example.org/1.9.1.apk');
+      if (version === '2.0.1') {
+        assert.equal(await links.first().getAttribute('href'), 'https://example.org/2.0.1.apk');
         assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes(version));
       } else {
         assert.equal(await links.count(), 4);
-        assert.match(await links.first().getAttribute('href'), /1\.9\.0-Android\.apk$/);
-        assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes('1.9.0'));
+        assert.match(await links.first().getAttribute('href'), /2\.0\.0-Android\.apk$/);
+        assert((await p.locator('#studio-last-train .portfolio-meta span').first().innerText()).includes('2.0.0'));
         assert.equal(await p.locator('#download a[href$="SHA256SUMS.txt"]').count(), 1);
       }
     }

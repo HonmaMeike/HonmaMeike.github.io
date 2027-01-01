@@ -59,7 +59,7 @@ async function open(crew) {
   assert.equal(await p.evaluate(() => localStorage.length), 0)
   const partial = await p.locator('#railBoarding progress').evaluate((el) => el.value)
   assert(partial > 0 && partial < 100)
-  assert.equal(hits.size, crew ? 10 : 23)
+  assert.equal(hits.size, crew ? 10 : 24)
   for (const [width, height] of [[320, 568], [568, 320], [320, 320], [844, 390], [opts.width, opts.height]]) {
     await p.setViewportSize({ width, height })
     assert(await p.locator('#railBoarding').evaluate((el) => {
@@ -96,6 +96,14 @@ async function open(crew) {
     await p.tap('[data-guide-act="menu"]')
     await p.tap('[data-ui="lesson-route"]')
     await p.tap('[data-guide-act="skip"]')
+    // The harbor artwork and deployable 3D locomotives use the same checked packs.
+    await p.tap('[data-ui=st-bell]')
+    await p.tap('[data-ui=st-bellForm]')
+    await p.tap('[data-ui=st-bellHead5]')
+    assert.equal(await p.locator('.brProfile h2').innerText(), '空中母舰')
+    await shot('carrier')
+    await p.tap('[data-ui=st-bellCenter]')
+    await p.tap('[data-ui=st-close]')
     await p.locator('[data-ui="st-camera"]:visible').first().tap()
     await p.tap('[data-ui=st-optics]')
     await p.tap('[data-ui=st-shot5]')
